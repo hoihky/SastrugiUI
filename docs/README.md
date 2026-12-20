@@ -19,6 +19,7 @@ Product and engineering documentation for evolving SastrugiUI into a commercial-
 | [Virtual tree](./virtual-tree.html) | SastrugiVirtualTreeView MVVM patterns. |
 | [Primitives polish](./primitives-polish.html) | Tooltips, popovers, loading button states. |
 | [Rename strategy](./rename-strategy.html) | Sastrugi brand migration notes. |
+| [Afire AI-native](./pages/afire-ai-native.md) | Docking role for Afire Studio Agent workspace (pointer to afire plan). |
 | [Legacy sunset](./legacy-sunset.html) | Spotify alias deprecation timeline (1.x). |
 | [Avalonia 12 upgrade](./avalonia-12-upgrade.html) | Avalonia 12 migration notes. |
 
