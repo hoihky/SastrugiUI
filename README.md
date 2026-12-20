@@ -4,6 +4,8 @@
 
 **SastrugiUI** is a cross-platform UI library for [.NET](https://dotnet.microsoft.com/) built on [Avalonia](https://avaloniaui.net/). It provides a cohesive design system, a growing catalog of styled controls, and optional data and diagram modules for line-of-business and productivity apps.
 
+> **Rename notice:** The project name changed from **SkyUI** to **SastrugiUI** on **20 Dec 2026**.
+
 The default **ContentFirstDark** preset is a content-first dark theme: near-black surfaces, semantic tokens, and a functional accent color so your data—not chrome—stays in focus. Light and high-contrast palettes are included.
 
 ## What you get
