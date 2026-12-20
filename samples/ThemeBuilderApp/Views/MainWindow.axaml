@@ -1,94 +1,94 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:sky="https://skyui.dev"
-        xmlns:vm="using:SkyUI.Samples.ThemeBuilderApp.ViewModels"
-        x:Class="SkyUI.Samples.ThemeBuilderApp.Views.MainWindow"
+        xmlns:sastrugi="https://sastrugiui.dev"
+        xmlns:vm="using:SastrugiUI.Samples.ThemeBuilderApp.ViewModels"
+        x:Class="SastrugiUI.Samples.ThemeBuilderApp.Views.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="SkyUI Theme Builder"
+        Title="SastrugiUI Theme Builder"
         Width="1024"
         Height="720"
         MinWidth="800"
         MinHeight="560"
-        Background="{DynamicResource SkyBackgroundBrush}"
-        FontFamily="{DynamicResource SkyFontFamilyUi}">
+        Background="{DynamicResource SastrugiBackgroundBrush}"
+        FontFamily="{DynamicResource SastrugiFontFamilyUi}">
   <Grid ColumnDefinitions="320,*">
     <Border Grid.Column="0"
             Padding="20"
-            Background="{DynamicResource SkySurfaceBrush}"
-            BorderBrush="{DynamicResource SkyBorderBrush}"
+            Background="{DynamicResource SastrugiSurfaceBrush}"
+            BorderBrush="{DynamicResource SastrugiBorderBrush}"
             BorderThickness="0,0,1,0">
       <StackPanel Spacing="20">
-        <TextBlock Classes="sky-section-title" Text="Theme builder" />
-        <TextBlock Classes="sky-body"
-                   Text="Configure variant, density, and accent via SkyTheme APIs — no theme XAML copied into your app."
+        <TextBlock Classes="sastrugi-section-title" Text="Theme builder" />
+        <TextBlock Classes="sastrugi-body"
+                   Text="Configure variant, density, and accent via SastrugiTheme APIs — no theme XAML copied into your app."
                    TextWrapping="Wrap"
-                   Foreground="{DynamicResource SkyTextSecondaryBrush}" />
+                   Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
 
-        <sky:SkyFormField Label="Theme variant" IsRequired="True">
-          <ComboBox Classes="sky"
+        <sastrugi:SastrugiFormField Label="Theme variant" IsRequired="True">
+          <ComboBox Classes="sastrugi"
                     ItemsSource="{Binding ThemeVariants}"
                     SelectedItem="{Binding ThemeVariant}" />
-        </sky:SkyFormField>
+        </sastrugi:SastrugiFormField>
 
-        <sky:SkyFormField Label="Density">
-          <ComboBox Classes="sky"
+        <sastrugi:SastrugiFormField Label="Density">
+          <ComboBox Classes="sastrugi"
                     ItemsSource="{Binding DensityOptions}"
                     SelectedItem="{Binding Density}" />
-        </sky:SkyFormField>
+        </sastrugi:SastrugiFormField>
 
-        <sky:SkyFormField Label="Accent color"
+        <sastrugi:SastrugiFormField Label="Accent color"
                           Hint="Hex value, e.g. #7C3AED">
-          <TextBox Classes="sky"
+          <TextBox Classes="sastrugi"
                    Text="{Binding AccentHex}"
                    PlaceholderText="#RRGGBB" />
-        </sky:SkyFormField>
+        </sastrugi:SastrugiFormField>
       </StackPanel>
     </Border>
 
     <Grid Grid.Column="1" RowDefinitions="*,Auto">
       <ScrollViewer Grid.Row="0" Padding="24">
         <StackPanel Spacing="20">
-          <TextBlock Classes="sky-feature-heading" Text="Live preview" />
+          <TextBlock Classes="sastrugi-feature-heading" Text="Live preview" />
 
           <StackPanel Orientation="Horizontal" Spacing="8">
-            <Button Classes="sky sky-primary" Content="Primary" />
-            <Button Classes="sky sky-outlined" Content="Outlined" />
-            <Button Classes="sky sky-subtle" Content="Subtle" />
+            <Button Classes="sastrugi sastrugi-primary" Content="Primary" />
+            <Button Classes="sastrugi sastrugi-outlined" Content="Outlined" />
+            <Button Classes="sastrugi sastrugi-subtle" Content="Subtle" />
           </StackPanel>
 
-          <sky:SkyCard Header="Form sample" IsHoverable="True">
+          <sastrugi:SastrugiCard Header="Form sample" IsHoverable="True">
             <StackPanel Spacing="12">
-              <sky:SkyFormField Label="Display name">
-                <TextBox Classes="sky" PlaceholderText="Your name" />
-              </sky:SkyFormField>
-              <CheckBox Classes="sky" Content="Enable notifications" />
+              <sastrugi:SastrugiFormField Label="Display name">
+                <TextBox Classes="sastrugi" PlaceholderText="Your name" />
+              </sastrugi:SastrugiFormField>
+              <CheckBox Classes="sastrugi" Content="Enable notifications" />
             </StackPanel>
-          </sky:SkyCard>
+          </sastrugi:SastrugiCard>
 
-          <sky:SkyNavigationView Header="Navigation sample" MinHeight="180">
-            <sky:SkyNavigationViewItem Label="Overview" IconKind="Home">
-              <TextBlock Classes="sky-body" Text="Overview content" Margin="8" />
-            </sky:SkyNavigationViewItem>
-            <sky:SkyNavigationViewItem Label="Reports" IconKind="List">
-              <TextBlock Classes="sky-body" Text="Reports content" Margin="8" />
-            </sky:SkyNavigationViewItem>
-          </sky:SkyNavigationView>
+          <sastrugi:SastrugiNavigationView Header="Navigation sample" MinHeight="180">
+            <sastrugi:SastrugiNavigationViewItem Label="Overview" IconKind="Home">
+              <TextBlock Classes="sastrugi-body" Text="Overview content" Margin="8" />
+            </sastrugi:SastrugiNavigationViewItem>
+            <sastrugi:SastrugiNavigationViewItem Label="Reports" IconKind="List">
+              <TextBlock Classes="sastrugi-body" Text="Reports content" Margin="8" />
+            </sastrugi:SastrugiNavigationViewItem>
+          </sastrugi:SastrugiNavigationView>
         </StackPanel>
       </ScrollViewer>
 
       <Border Grid.Row="1"
               Padding="20,12"
-              Background="{DynamicResource SkySurfaceBrush}"
-              BorderBrush="{DynamicResource SkyBorderBrush}"
+              Background="{DynamicResource SastrugiSurfaceBrush}"
+              BorderBrush="{DynamicResource SastrugiBorderBrush}"
               BorderThickness="0,1,0,0">
         <StackPanel Orientation="Horizontal" Spacing="8">
-          <Button x:Name="ShowDialogButton" Classes="sky sky-outlined" Content="Show dialog" />
-          <Button x:Name="ShowSheetButton" Classes="sky sky-outlined" Content="Show sheet" />
-          <Button x:Name="ShowSnackbarButton" Classes="sky sky-primary" Content="Show snackbar" />
+          <Button x:Name="ShowDialogButton" Classes="sastrugi sastrugi-outlined" Content="Show dialog" />
+          <Button x:Name="ShowSheetButton" Classes="sastrugi sastrugi-outlined" Content="Show sheet" />
+          <Button x:Name="ShowSnackbarButton" Classes="sastrugi sastrugi-primary" Content="Show snackbar" />
         </StackPanel>
       </Border>
 
-      <sky:SkyDialogHost x:Name="PreviewDialog"
+      <sastrugi:SastrugiDialogHost x:Name="PreviewDialog"
                          Grid.Row="0"
                          Grid.RowSpan="2"
                          Title="Dialog preview"
@@ -96,13 +96,13 @@
                          SecondaryButtonText="Cancel"
                          DialogContent="Modal dialog with scrim and motion tokens." />
 
-      <sky:SkySheetHost x:Name="PreviewSheet"
+      <sastrugi:SastrugiSheetHost x:Name="PreviewSheet"
                         Grid.Row="0"
                         Grid.RowSpan="2"
                         Title="Sheet preview"
                         SheetContent="Bottom sheet slides up using shared motion tokens." />
 
-      <sky:SkySnackbarHost x:Name="PreviewSnackbar"
+      <sastrugi:SastrugiSnackbarHost x:Name="PreviewSnackbar"
                            Grid.Row="0"
                            Grid.RowSpan="2"
                            VerticalAlignment="Bottom"

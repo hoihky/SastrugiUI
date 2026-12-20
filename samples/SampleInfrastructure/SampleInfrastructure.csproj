@@ -1,9 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <RootNamespace>SkyUI.Samples.Infrastructure</RootNamespace>
-    <AssemblyName>SkyUI.Samples.Infrastructure</AssemblyName>
-    <Description>Shared MVVM primitives for SkyUI sample applications.</Description>
+    <RootNamespace>SastrugiUI.Samples.Infrastructure</RootNamespace>
+    <AssemblyName>SastrugiUI.Samples.Infrastructure</AssemblyName>
+    <Description>Shared MVVM primitives for SastrugiUI sample applications.</Description>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
 

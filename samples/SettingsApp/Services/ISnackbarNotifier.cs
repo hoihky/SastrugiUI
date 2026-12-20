@@ -1,9 +1,9 @@
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
-/// <summary>Facade over <see cref="SkySnackbarHost"/> for view models.</summary>
+/// <summary>Facade over <see cref="SastrugiSnackbarHost"/> for view models.</summary>
 public interface ISnackbarNotifier
 {
-    void Show(string message, SkyFeedbackVariant variant = SkyFeedbackVariant.Neutral);
+    void Show(string message, SastrugiFeedbackVariant variant = SastrugiFeedbackVariant.Neutral);
 }

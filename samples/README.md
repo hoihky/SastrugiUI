@@ -1,6 +1,6 @@
-# SkyUI sample applications
+# SastrugiUI sample applications
 
-Reference apps that consume SkyUI from a **local NuGet feed** (not published to nuget.org).
+Reference apps that consume SastrugiUI from a **local NuGet feed** (not published to nuget.org).
 
 ## Prerequisites
 
@@ -17,25 +17,25 @@ chmod +x scripts/pack-local.sh
 ```
 
 Packages are written to `artifacts/packages` at version **0.1.0-local**.  
-The root `nuget.config` registers this folder as the `skyui-local` source.
+The root `nuget.config` registers this folder as the `sastrugiui-local` source.
 
-If you use `-p:UseSkyUIProjectReferences=false` and see missing types (e.g. `SkySheetHost`), repack and clear the cached local package:
+If you use `-p:UseSastrugiUIProjectReferences=false` and see missing types (e.g. `SastrugiSheetHost`), repack and clear the cached local package:
 
 ```bash
 ./scripts/pack-local.sh
-rm -rf ~/.nuget/packages/skyui
-dotnet restore samples/ThemeBuilderApp/ThemeBuilderApp.csproj --force-evaluate -p:UseSkyUIProjectReferences=false
+rm -rf ~/.nuget/packages/sastrugiui
+dotnet restore samples/ThemeBuilderApp/ThemeBuilderApp.csproj --force-evaluate -p:UseSastrugiUIProjectReferences=false
 ```
 
 ## Build samples
 
-Inside the repository, samples use **project references** to SkyUI (via `SkyUI.SampleReferences.props`) so they always compile against the latest source — including new controls like `SkySheetHost`.
+Inside the repository, samples use **project references** to SastrugiUI (via `SastrugiUI.SampleReferences.props`) so they always compile against the latest source — including new controls like `SastrugiSheetHost`.
 
 To validate the **NuGet-only** workflow instead:
 
 ```bash
 ./scripts/pack-local.sh
-dotnet build samples/ThemeBuilderApp/ThemeBuilderApp.csproj -p:UseSkyUIProjectReferences=false
+dotnet build samples/ThemeBuilderApp/ThemeBuilderApp.csproj -p:UseSastrugiUIProjectReferences=false
 ```
 
 ## Build samples (all)
@@ -58,9 +58,9 @@ dotnet run --project samples/ThemeBuilderApp
 
 | App | Demonstrates |
 |-----|----------------|
-| **SettingsApp** | `SkyNavigationView`, `SkyFormField`, validators, theme/density/accent, snackbar, JSON settings persistence |
-| **CrudListDetail** | Master-detail layout, `SkyVirtualDataGrid`, `IVirtualGridDataSource` adapter, repository pattern, CRUD MVVM |
-| **ThemeBuilderApp** | Live theme builder: variant, density, accent via `SkyTheme` APIs (no XAML copy) |
+| **SettingsApp** | `SastrugiNavigationView`, `SastrugiFormField`, validators, theme/density/accent, snackbar, JSON settings persistence |
+| **CrudListDetail** | Master-detail layout, `SastrugiVirtualDataGrid`, `IVirtualGridDataSource` adapter, repository pattern, CRUD MVVM |
+| **ThemeBuilderApp** | Live theme builder: variant, density, accent via `SastrugiTheme` APIs (no XAML copy) |
 
 Both apps use:
 

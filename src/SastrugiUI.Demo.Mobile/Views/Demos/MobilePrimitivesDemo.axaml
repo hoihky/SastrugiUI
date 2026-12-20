@@ -1,0 +1,38 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Mobile.Views.Demos.MobilePrimitivesDemo">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="16" Margin="16">
+      <TextBlock Classes="sastrugi-feature-heading" Text="Mobile primitives" />
+      <TextBlock TextWrapping="Wrap"
+                 Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                 Text="Safe area, touch targets, action sheets, and bottom sheets tuned for phone layouts." />
+
+      <Border Classes="sastrugi-card" Padding="14">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Touch targets (44pt minimum)" FontWeight="SemiBold" />
+          <Button x:Name="SmallButton" Classes="sastrugi sastrugi-subtle" Content="Small label" Padding="8,4" />
+          <Button x:Name="TouchButton" Classes="sastrugi sastrugi-primary" Content="Ensured touch target" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="sastrugi-card" Padding="14">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Action sheet" FontWeight="SemiBold" />
+          <Button x:Name="ActionSheetButton" Classes="sastrugi sastrugi-outlined" Content="Show action sheet" />
+          <TextBlock x:Name="ActionSheetResult"
+                     Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                     TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
+      <Border Classes="sastrugi-card" Padding="14">
+        <StackPanel Spacing="10">
+          <TextBlock Text="Bottom sheet" FontWeight="SemiBold" />
+          <Button x:Name="SheetButton" Classes="sastrugi sastrugi-outlined" Content="Open filter sheet" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

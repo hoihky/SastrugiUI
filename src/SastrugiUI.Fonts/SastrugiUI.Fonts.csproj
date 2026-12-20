@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0</TargetFrameworks>
+    <RootNamespace>SastrugiUI.Fonts</RootNamespace>
+    <AssemblyName>SastrugiUI.Fonts</AssemblyName>
+    <Description>SastrugiUI typography: Inter + Noto Sans SC (CJK) and DESIGN.md text roles.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI.Fonts</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\Fonts\**\*" />
+    <AvaloniaResource Include="Themes\**\*.axaml" />
+  </ItemGroup>
+
+</Project>

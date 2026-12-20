@@ -1,6 +1,6 @@
 using Avalonia.Controls;
 
-namespace SkyUI.Samples.SettingsApp.Views;
+namespace SastrugiUI.Samples.SettingsApp.Views;
 
 public partial class ProfileSettingsView : UserControl
 {

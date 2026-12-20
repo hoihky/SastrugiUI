@@ -1,0 +1,131 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.AppTemplatesDemo"
+             x:DataType="vm:AppTemplatesDemoViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24">
+                <TextBlock Classes="sastrugi-feature-heading" Text="App templates" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="Composite page scaffolds for settings, list-detail, and form-first apps. Drop in navigation or form content and bind commands from your view model." />
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="SastrugiSettingsPage" />
+                    <Border BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            ClipToBounds="True"
+                            Height="320">
+                        <sastrugi:SastrugiSettingsPage SaveCommand="{Binding SaveSettingsCommand}"
+                                             ResetCommand="{Binding ResetSettingsCommand}"
+                                             SaveButtonText="Save settings"
+                                             ResetButtonText="Reset">
+                            <sastrugi:SastrugiSettingsPage.NavigationContent>
+                                <sastrugi:SastrugiNavigationView Header="Settings" Height="280">
+                                    <sastrugi:SastrugiNavigationViewItem Label="Profile" IconKind="Settings">
+                                        <StackPanel Spacing="12" Margin="8" MaxWidth="420">
+                                            <sastrugi:SastrugiFormField Label="Display name">
+                                                <TextBox Classes="sastrugi" Text="{Binding ProfileName}" />
+                                            </sastrugi:SastrugiFormField>
+                                            <sastrugi:SastrugiFormField Label="Email">
+                                                <TextBox Classes="sastrugi" Text="{Binding ProfileEmail}" />
+                                            </sastrugi:SastrugiFormField>
+                                        </StackPanel>
+                                    </sastrugi:SastrugiNavigationViewItem>
+                                    <sastrugi:SastrugiNavigationViewItem Label="Appearance" IconKind="Sliders">
+                                        <TextBlock Classes="sastrugi-body-secondary"
+                                                   Margin="8"
+                                                   Text="Theme and density options go here." />
+                                    </sastrugi:SastrugiNavigationViewItem>
+                                </sastrugi:SastrugiNavigationView>
+                            </sastrugi:SastrugiSettingsPage.NavigationContent>
+                        </sastrugi:SastrugiSettingsPage>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="SastrugiListDetailPage" />
+                    <Border BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            ClipToBounds="True"
+                            Height="360">
+                        <sastrugi:SastrugiListDetailPage x:Name="ListDetailPage"
+                                               Title="Customers"
+                                               Subtitle="Browse and edit records"
+                                               CommandBarTitle="Workspace"
+                                               StatusText="{Binding StatusText}"
+                                               StatusLeftContent="Connected"
+                                               StatusRightContent="3 records"
+                                               IsDrawerOpen="{Binding IsDrawerOpen, Mode=TwoWay}"
+                                               DrawerTitle="Filters"
+                                               DrawerPlacement="Right"
+                                               DrawerWidth="260"
+                                               OpenPaneLength="200">
+                            <sastrugi:SastrugiListDetailPage.HeaderActionContent>
+                                <Button Classes="sastrugi sastrugi-subtle"
+                                        Content="Filters"
+                                        Command="{Binding OpenDrawerCommand}" />
+                            </sastrugi:SastrugiListDetailPage.HeaderActionContent>
+                            <sastrugi:SastrugiCommandBarItem Label="New"
+                                                   IconKind="Add"
+                                                   Command="{Binding NewItemCommand}" />
+                            <sastrugi:SastrugiListDetailPage.PaneContent>
+                                <ListBox ItemsSource="{Binding Customers}" />
+                            </sastrugi:SastrugiListDetailPage.PaneContent>
+                            <sastrugi:SastrugiListDetailPage.DetailContent>
+                                <TextBlock Classes="sastrugi-body"
+                                           Text="{Binding DetailText}"
+                                           TextWrapping="Wrap"
+                                           VerticalAlignment="Center" />
+                            </sastrugi:SastrugiListDetailPage.DetailContent>
+                            <sastrugi:SastrugiListDetailPage.DrawerContent>
+                                <StackPanel Spacing="12">
+                                    <TextBox Classes="sastrugi" PlaceholderText="Search customers" />
+                                    <Button Classes="sastrugi sastrugi-primary"
+                                            Content="Apply"
+                                            HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </sastrugi:SastrugiListDetailPage.DrawerContent>
+                        </sastrugi:SastrugiListDetailPage>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="SastrugiFormPage" />
+                    <Border BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8"
+                            ClipToBounds="True"
+                            Height="360">
+                        <sastrugi:SastrugiFormPage Title="Edit profile"
+                                         Subtitle="Update account details"
+                                         IsBackButtonVisible="True"
+                                         SubmitCommand="{Binding SubmitFormCommand}"
+                                         CancelCommand="{Binding CancelFormCommand}"
+                                         SubmitButtonText="Save profile"
+                                         CancelButtonText="Cancel">
+                            <StackPanel Spacing="16" MaxWidth="480">
+                                <sastrugi:SastrugiFormField Label="Display name" IsRequired="True">
+                                    <TextBox Classes="sastrugi" Text="{Binding ProfileName}" />
+                                </sastrugi:SastrugiFormField>
+                                <sastrugi:SastrugiFormField Label="Email" IsRequired="True">
+                                    <TextBox Classes="sastrugi" Text="{Binding ProfileEmail}" />
+                                </sastrugi:SastrugiFormField>
+                                <sastrugi:SastrugiFormField Label="Bio">
+                                    <TextBox Classes="sastrugi"
+                                             AcceptsReturn="True"
+                                             Height="96"
+                                             Text="Product designer based in Seattle." />
+                                </sastrugi:SastrugiFormField>
+                            </StackPanel>
+                        </sastrugi:SastrugiFormPage>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Avalonia 12 upgrade · SkyUI</title>
+  <title>Avalonia 12 upgrade · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,13 +126,13 @@
           <header class="doc-header">
             <h1>Avalonia 12 upgrade</h1>
           </header>
-          <div class="doc-body"><p>SkyUI targets <strong>Avalonia 12.1.1</strong> on <strong>.NET 10</strong> (central version in <code>Directory.Build.props</code>).</p>
+          <div class="doc-body"><p>SastrugiUI targets <strong>Avalonia 12.1.1</strong> on <strong>.NET 10</strong> (central version in <code>Directory.Build.props</code>).</p>
 <h2 id="evaluation-11.3.12-12.1.1">Evaluation (11.3.12 → 12.1.1)</h2>
 <table class="table">
 <thead>
 <tr>
 <th>Area</th>
-<th>Impact on SkyUI</th>
+<th>Impact on SastrugiUI</th>
 </tr>
 </thead>
 <tbody>
@@ -146,11 +146,11 @@
 </tr>
 <tr>
 <td><strong><code>Avalonia.Diagnostics</code></strong></td>
-<td>Removed from <code>SkyUI.Demo</code>. Use <a href="https://docs.avaloniaui.net/docs/tools/developer-tools/installation">Avalonia Plus Dev Tools</a> + <code>AvaloniaUI.DiagnosticsSupport</code> if licensed.</td>
+<td>Removed from <code>SastrugiUI.Demo</code>. Use <a href="https://docs.avaloniaui.net/docs/tools/developer-tools/installation">Avalonia Plus Dev Tools</a> + <code>AvaloniaUI.DiagnosticsSupport</code> if licensed.</td>
 </tr>
 <tr>
 <td><strong>C# <code>Binding</code></strong></td>
-<td><code>Binding(path, mode)</code> ctor removed; use <code>{ Mode = … }</code> initializer (fixed in <code>SkyAccordionItem</code>). Other <code>new Binding(path) { … }</code> usages remain valid (<code>Binding</code> → reflection binding).</td>
+<td><code>Binding(path, mode)</code> ctor removed; use <code>{ Mode = … }</code> initializer (fixed in <code>SastrugiAccordionItem</code>). Other <code>new Binding(path) { … }</code> usages remain valid (<code>Binding</code> → reflection binding).</td>
 </tr>
 <tr>
 <td><strong>Clipboard / DnD</strong></td>
@@ -170,7 +170,7 @@
 <p>All Avalonia packages use <code>$(AvaloniaVersion)</code>:</p>
 <ul>
 <li><code>Avalonia</code>, <code>Avalonia.Desktop</code>, <code>Avalonia.Themes.Fluent</code> (demo)</li>
-<li><code>Avalonia.Fonts.Inter</code> (<code>SkyUI.Fonts</code>)</li>
+<li><code>Avalonia.Fonts.Inter</code> (<code>SastrugiUI.Fonts</code>)</li>
 </ul>
 <h2 id="optional-dev-tools-debug">Optional: Dev Tools (Debug)</h2>
 <p>If you have Avalonia Plus:</p>
@@ -186,7 +186,7 @@ this.AttachDeveloperTools();
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

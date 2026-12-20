@@ -3,7 +3,7 @@ title: Video timeline roadmap
 order: 56
 ---
 
-`VideoTimeline` is a multi-track sequencing control in `SkyUI.Controls`. It supports scrubbing, zoom, clip move/trim, markers, clipboard editing, and basic playback. This document defines the path from the current prototype to a control suitable for **video editors** and **sprite animation editors**.
+`VideoTimeline` is a multi-track sequencing control in `SastrugiUI.Controls`. It supports scrubbing, zoom, clip move/trim, markers, clipboard editing, and basic playback. This document defines the path from the current prototype to a control suitable for **video editors** and **sprite animation editors**.
 
 ## Current state (v1)
 
@@ -37,7 +37,7 @@ Architecture: `VideoTimeline` is a thin Avalonia host (~350 lines). Editing, ren
 ## Target architecture
 
 ```text
-SkyUI.Controls.Timeline
+SastrugiUI.Controls.Timeline
 ├── Model/
 │   ├── TimelineProject.cs      Tracks, clips, markers, keyframes, duration
 │   ├── TimelineTrack.cs        (+ TimelineTrackItem compat alias)
@@ -93,9 +93,9 @@ SkyUI.Controls.Timeline
 | Theme tokens | Replace hardcoded lane separator colors |
 | Scroll stability | Preserve offsets across rebuild; incremental lane virtualization on vertical scroll |
 | Ruler drag scrub | Press + drag on ruler updates playhead |
-| Themed headless tests | Clipboard paste and template wiring verified with Sky theme |
+| Themed headless tests | Clipboard paste and template wiring verified with Sastrugi theme |
 
-**Exit criteria:** Demo shows snap toggle, split, undo/redo; 70+ unit tests and themed headless coverage; no regressions in other SkyUI controls. **Met.**
+**Exit criteria:** Demo shows snap toggle, split, undo/redo; 70+ unit tests and themed headless coverage; no regressions in other SastrugiUI controls. **Met.**
 
 ### Phase 2 — Time modes and transport (foundation done)
 
@@ -159,7 +159,7 @@ Both share Phase 1 (snap, undo, split, stable selection) and the command/undo pi
 
 ## Demo and docs
 
-- `SkyUI.Demo` → **Video timeline** page exercises the control.
+- `SastrugiUI.Demo` → **Video timeline** page exercises the control.
 - After each phase, update this roadmap and `current-state.md`.
 - Regenerate HTML: `./docs/build-docs.sh` (requires sibling MDWeb repo).
 

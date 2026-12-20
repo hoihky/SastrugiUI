@@ -1,8 +1,8 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.ThemeBuilderApp.Views;
+namespace SastrugiUI.Samples.ThemeBuilderApp.Views;
 
 public partial class MainWindow : Window
 {
@@ -20,7 +20,7 @@ public partial class MainWindow : Window
     private void OnShowSheetClick(object? sender, RoutedEventArgs e) => PreviewSheet.Show();
 
     private void OnShowSnackbarClick(object? sender, RoutedEventArgs e) =>
-        PreviewSnackbar.Enqueue("Theme applied successfully.", SkyFeedbackVariant.Success);
+        PreviewSnackbar.Enqueue("Theme applied successfully.", SastrugiFeedbackVariant.Success);
 
     private void OnDialogPrimaryAction(object? sender, RoutedEventArgs e) => PreviewDialog.Close();
 }

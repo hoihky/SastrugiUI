@@ -1,0 +1,101 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SastrugiUI.Demo.Views.AppearanceSettingsPanel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                  VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="20">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Theme"
+                           FontSize="12"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                <ComboBox x:Name="ThemeCombo"
+                          Classes="sastrugi"
+                          HorizontalAlignment="Stretch"
+                          SelectedIndex="1">
+                    <ComboBoxItem Content="Dark" Tag="Dark" />
+                    <ComboBoxItem Content="Light" Tag="Light" />
+                    <ComboBoxItem Content="High contrast" Tag="HighContrast" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Density"
+                           FontSize="12"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                <ComboBox x:Name="DensityCombo"
+                          Classes="sastrugi"
+                          HorizontalAlignment="Stretch"
+                          SelectedIndex="0">
+                    <ComboBoxItem Content="Comfortable" Tag="Comfortable" />
+                    <ComboBoxItem Content="Compact" Tag="Compact" />
+                </ComboBox>
+                <TextBlock TextWrapping="Wrap"
+                           FontSize="11"
+                           LineHeight="16"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                           Text="sastrugi:SastrugiThemeProperties.Density on Application, or SastrugiTheme.Apply with Density = Compact." />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Accent"
+                           FontSize="12"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                <Border x:Name="AccentPreview"
+                        Height="10"
+                        CornerRadius="5"
+                        Background="{DynamicResource SastrugiAccentBrush}" />
+                <TextBox x:Name="AccentHexBox"
+                         Classes="sastrugi"
+                         PlaceholderText="#RRGGBB"
+                         Text="#9333EA" />
+                <WrapPanel Orientation="Horizontal">
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Aurora violet"
+                            Tag="#9333EA"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#9333EA" />
+                    </Button>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Blue"
+                            Tag="#0B57D0"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#0B57D0" />
+                    </Button>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Violet"
+                            Tag="#7C3AED"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#7C3AED" />
+                    </Button>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Rose"
+                            Tag="#E11D48"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#E11D48" />
+                    </Button>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Amber"
+                            Tag="#F59E0B"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#F59E0B" />
+                    </Button>
+                </WrapPanel>
+                <Button Classes="sastrugi sastrugi-subtle"
+                        HorizontalAlignment="Stretch"
+                        HorizontalContentAlignment="Center"
+                        Content="Use theme default accent"
+                        Click="OnAccentResetClick" />
+                <TextBlock TextWrapping="Wrap"
+                           FontSize="11"
+                           LineHeight="16"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                           Text="Set sastrugi:SastrugiThemeProperties.AccentOverride on Application, or call SastrugiTheme.Apply with AccentColor. Any #RRGGBB works." />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

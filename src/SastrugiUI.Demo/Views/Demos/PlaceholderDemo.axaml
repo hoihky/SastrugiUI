@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.PlaceholderDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="12">
+            <TextBlock Classes="sastrugi-feature-heading" Text="SastrugiPlaceholderControl" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Text="Sample control from the SastrugiUI library (not MUI-themed)." />
+            <sastrugi:SastrugiPlaceholderControl Width="280" Height="96"
+                Background="{DynamicResource SastrugiAccentBrush}" />
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SastrugiUI.Diagram</RootNamespace>
+    <AssemblyName>SastrugiUI.Diagram</AssemblyName>
+    <Description>SastrugiUI interactive diagram surface and edge routers.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI.Diagram</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SastrugiUI.Core\SastrugiUI.Core.csproj" />
+    <ProjectReference Include="..\SastrugiUI\SastrugiUI.csproj" />
+  </ItemGroup>
+
+</Project>

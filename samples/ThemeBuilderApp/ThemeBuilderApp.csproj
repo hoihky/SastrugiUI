@@ -1,12 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>SkyUI.Samples.ThemeBuilderApp</RootNamespace>
-    <AssemblyName>SkyUI.ThemeBuilderApp</AssemblyName>
+    <RootNamespace>SastrugiUI.Samples.ThemeBuilderApp</RootNamespace>
+    <AssemblyName>SastrugiUI.ThemeBuilderApp</AssemblyName>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <IsPackable>false</IsPackable>
-    <SkyUIPackageVersion>0.1.0-local</SkyUIPackageVersion>
+    <SastrugiUIPackageVersion>0.1.0-local</SastrugiUIPackageVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,7 +16,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
   </ItemGroup>
 
-  <Import Project="..\SkyUI.SampleReferences.props" />
+  <Import Project="..\SastrugiUI.SampleReferences.props" />
 
   <ItemGroup>
     <ProjectReference Include="..\SampleInfrastructure\SampleInfrastructure.csproj" />

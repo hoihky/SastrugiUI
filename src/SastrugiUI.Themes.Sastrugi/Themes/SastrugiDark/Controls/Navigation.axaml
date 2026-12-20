@@ -1,0 +1,112 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls"
+                    xmlns:icons="using:SastrugiUI.Icons">
+  <DataTemplate x:Key="SastrugiNavigationViewItemTemplate" x:DataType="controls:SastrugiNavigationViewItem">
+    <StackPanel Orientation="Horizontal" Spacing="10">
+      <icons:SastrugiIcon Kind="{Binding IconKind}"
+                     Size="Medium"
+                     VerticalAlignment="Center"
+                     IsVisible="{Binding IconKind, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Text="{Binding Label}"
+                 Classes="sastrugi-nav-link"
+                 VerticalAlignment="Center" />
+    </StackPanel>
+  </DataTemplate>
+
+  <DataTemplate x:Key="SastrugiBottomNavigationViewItemTemplate" x:DataType="controls:SastrugiNavigationViewItem">
+    <StackPanel Spacing="4" HorizontalAlignment="Center">
+      <icons:SastrugiIcon Kind="{Binding IconKind}"
+                     Size="Medium"
+                     HorizontalAlignment="Center"
+                     IsVisible="{Binding IconKind, Converter={x:Static ObjectConverters.IsNotNull}}" />
+      <TextBlock Text="{Binding Label}"
+                 Classes="sastrugi-nav-link"
+                 FontSize="11"
+                 HorizontalAlignment="Center"
+                 TextAlignment="Center" />
+    </StackPanel>
+  </DataTemplate>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiNavigationView}" TargetType="controls:SastrugiNavigationView">
+    <Setter Property="Background" Value="{DynamicResource SastrugiChromeGradientBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Name="PART_Root"
+              ColumnDefinitions="Auto,*"
+              RowDefinitions="*,Auto">
+          <Border Name="PART_SideNavHost"
+                  Grid.Column="0"
+                  Grid.Row="0"
+                  Background="{DynamicResource SastrugiChromeGradientBrush}"
+                  BorderBrush="{DynamicResource SastrugiSelectedBorderBrush}"
+                  BorderThickness="0,0,1,0">
+            <DockPanel LastChildFill="True">
+              <ContentPresenter Name="PART_Header"
+                                DockPanel.Dock="Top"
+                                Content="{TemplateBinding Header}"
+                                Margin="12,12,12,8" />
+              <ListBox Name="PART_SideNavList"
+                       Classes="sastrugi sastrugi-nav"
+                       ItemTemplate="{StaticResource SastrugiNavigationViewItemTemplate}"
+                       BorderThickness="0"
+                       Background="Transparent" />
+            </DockPanel>
+          </Border>
+          <ContentPresenter Name="PART_Content"
+                            Grid.Column="1"
+                            Grid.Row="0"
+                            Content="{TemplateBinding Content}"
+                            Margin="16" />
+          <Border Name="PART_BottomNavHost"
+                  Grid.Row="1"
+                  Grid.ColumnSpan="2"
+                  IsVisible="False"
+                  Background="{DynamicResource SastrugiSurfaceBrush}"
+                  BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                  BorderThickness="0,1,0,0"
+                  Padding="0,4">
+            <ListBox Name="PART_BottomNavList"
+                     Classes="sastrugi sastrugi-nav sastrugi-bottom-nav"
+                     ItemTemplate="{StaticResource SastrugiBottomNavigationViewItemTemplate}"
+                     BorderThickness="0"
+                     Background="Transparent" />
+          </Border>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiTabView}"
+                TargetType="controls:SastrugiTabView"
+                BasedOn="{StaticResource {x:Type TabControl}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiBreadcrumb}" TargetType="controls:SastrugiBreadcrumb">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="4" />
+      </ItemsPanelTemplate>
+    </Setter>
+    <Setter Property="ItemTemplate">
+      <DataTemplate x:DataType="controls:SastrugiBreadcrumbItem">
+        <StackPanel Orientation="Horizontal" Spacing="6">
+          <TextBlock Classes="sastrugi-breadcrumb-sep"
+                     Text="{Binding $parent[controls:SastrugiBreadcrumb].Separator}"
+                     Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                     VerticalAlignment="Center" />
+          <Button Classes="sastrugi sastrugi-subtle"
+                  Content="{Binding Title}"
+                  Command="{Binding Command}"
+                  Padding="4,2"
+                  IsVisible="{Binding !IsCurrent}" />
+          <TextBlock Classes="sastrugi-nav-link-bold"
+                     Text="{Binding Title}"
+                     VerticalAlignment="Center"
+                     IsVisible="{Binding IsCurrent}" />
+        </StackPanel>
+      </DataTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- High-contrast palette (WCAG AAA-style; system HC variant). -->
+  <Color x:Key="SastrugiPaletteBackground">#000000</Color>
+  <Color x:Key="SastrugiPaletteSurface">#000000</Color>
+  <Color x:Key="SastrugiPaletteSurfaceElevated">#000000</Color>
+  <Color x:Key="SastrugiPaletteCard">#000000</Color>
+  <Color x:Key="SastrugiPaletteCardMid">#000000</Color>
+  <Color x:Key="SastrugiPaletteTextPrimary">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteTextSecondary">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteTextSecondaryBright">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteTextLight">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteAccent">#FFFF00</Color>
+  <Color x:Key="SastrugiPaletteAccentPressed">#FFFF00</Color>
+  <Color x:Key="SastrugiPaletteOnAccent">#000000</Color>
+  <Color x:Key="SastrugiPaletteDanger">#FF6B6B</Color>
+  <Color x:Key="SastrugiPaletteWarning">#FFB347</Color>
+  <Color x:Key="SastrugiPaletteInfo">#6EC1FF</Color>
+  <Color x:Key="SastrugiPaletteBorder">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteBorderStrong">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteSeparator">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteLightPill">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteLightPillText">#000000</Color>
+  <Color x:Key="SastrugiPaletteHoverTint">#33FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteListHover">#33FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteSelectedTint">#66FFFF00</Color>
+  <Color x:Key="SastrugiPaletteSelectedBorder">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteDisabledForeground">#B0B0B0</Color>
+  <Color x:Key="SastrugiPaletteDisabledBorder">#808080</Color>
+  <Color x:Key="SastrugiPaletteAvatarFallback">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteBadgeNeutral">#000000</Color>
+  <Color x:Key="SastrugiPaletteFocusRing">#FFFF00</Color>
+  <Color x:Key="SastrugiPaletteScrim">#CC000000</Color>
+</ResourceDictionary>

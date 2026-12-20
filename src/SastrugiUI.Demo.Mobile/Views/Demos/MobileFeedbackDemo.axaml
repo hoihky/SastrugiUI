@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Mobile.Views.Demos.MobileFeedbackDemo">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel Spacing="16" Margin="16">
+      <TextBlock Classes="sastrugi-feature-heading" Text="Feedback" />
+      <TextBlock TextWrapping="Wrap"
+                 Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                 Text="Alerts, banners, snackbars, and message boxes for mobile workflows." />
+
+      <sastrugi:SastrugiAlert Title="Heads up"
+                    Message="Flight AA204 departs in 30 minutes."
+                    IsCloseable="True" />
+
+      <sastrugi:SastrugiBanner Title="Offline mode"
+                     Message="Changes will sync when you reconnect."
+                     IsOpen="True"
+                     IsCloseable="True" />
+
+      <Button x:Name="SnackbarButton" Classes="sastrugi sastrugi-outlined" Content="Show snackbar" />
+      <Button x:Name="MessageButton" Classes="sastrugi sastrugi-primary" Content="Show message box" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

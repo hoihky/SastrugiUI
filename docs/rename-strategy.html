@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rename strategy (Sky brand) · SkyUI</title>
+  <title>Rename strategy (Sastrugi brand) · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0 is-active">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -124,29 +124,29 @@
       <main class="content">
         <article class="doc">
           <header class="doc-header">
-            <h1>Rename strategy (Sky brand)</h1>
+            <h1>Rename strategy (Sastrugi brand)</h1>
           </header>
           <div class="doc-body"><h2 id="goals">Goals</h2>
 <ol>
-<li><strong>Public brand</strong> is <strong>Sky</strong> — style classes (<code>sky</code>), semantic brushes (<code>Sky*</code>), packages (<code>SkyUI.*</code>).</li>
+<li><strong>Public brand</strong> is <strong>Sastrugi</strong> — style classes (<code>sastrugi</code>), semantic brushes (<code>Sastrugi*</code>), packages (<code>SastrugiUI.*</code>).</li>
 <li><strong>Internal paths</strong> describe what they are, not a third-party product.</li>
-<li><strong>Backward compatibility</strong> — old <code>Themes/Sky/</code> URIs and <code>Spotify*</code> resource keys keep working via shims.</li>
+<li><strong>Backward compatibility</strong> — old <code>Themes/Sastrugi/</code> URIs and <code>Spotify*</code> resource keys keep working via shims.</li>
 </ol>
 <h2 id="layout-current">Layout (current)</h2>
-<pre><code class="language-text">SkyUI.Themes.Sky/
+<pre><code class="language-text">SastrugiUI.Themes.Sastrugi/
 Themes/
-  SkyTheme.axaml                    ← public entry (unchanged URI)
-  SkyDark/                          ← palettes, resources, control templates
-    SkyPalette.{Dark,Light,HighContrast}.axaml
-    SkyResources.*
-    SkyLegacyBrushAliases.axaml     ← was SkySpotifyLegacyResources
+  SastrugiTheme.axaml                    ← public entry (unchanged URI)
+  SastrugiDark/                          ← palettes, resources, control templates
+    SastrugiPalette.{Dark,Light,HighContrast}.axaml
+    SastrugiResources.*
+    SastrugiLegacyBrushAliases.axaml     ← was SastrugiSpotifyLegacyResources
     Controls/
     Presets/
       ContentFirstDark/
         ContentFirstDark.axaml      ← default visual preset
-        SkyPreset.Primitives.axaml
-        SkyPreset.Focus.axaml
-  Sky/                              ← legacy redirects only (do not add new files here)
+        SastrugiPreset.Primitives.axaml
+        SastrugiPreset.Focus.axaml
+  Sastrugi/                              ← legacy redirects only (do not add new files here)
 </code></pre>
 <h2 id="preset-id">Preset ID</h2>
 <table class="table">
@@ -160,12 +160,12 @@ Themes/
 <tbody>
 <tr>
 <td><code>ContentFirstDark</code></td>
-<td><code>SkyPresetUris.ContentFirstDark</code></td>
+<td><code>SastrugiPresetUris.ContentFirstDark</code></td>
 <td>Default immersive dark UI (pill geometry, content-first surfaces)</td>
 </tr>
 </tbody>
 </table>
-<p><code>SkyPresetUris.Theme</code> and <code>SkyTheme.IncludeUri</code> still point at <code>Themes/SkyTheme.axaml</code>, which loads ContentFirstDark.</p>
+<p><code>SastrugiPresetUris.Theme</code> and <code>SastrugiTheme.IncludeUri</code> still point at <code>Themes/SastrugiTheme.axaml</code>, which loads ContentFirstDark.</p>
 <h2 id="what-to-use-in-new-code">What to use in new code</h2>
 <table class="table">
 <thead>
@@ -176,41 +176,41 @@ Themes/
 </thead>
 <tbody>
 <tr>
-<td><code>Classes=&quot;sky&quot;</code></td>
+<td><code>Classes=&quot;sastrugi&quot;</code></td>
 <td><code>Classes=&quot;spotify&quot;</code></td>
 </tr>
 <tr>
-<td><code>{DynamicResource SkyAccentBrush}</code></td>
+<td><code>{DynamicResource SastrugiAccentBrush}</code></td>
 <td><code>{DynamicResource SpotifyAccentGreenBrush}</code></td>
 </tr>
 <tr>
-<td><code>SkyThemeUris.Theme</code></td>
-<td>Hard-coded <code>Themes/Sky/…</code> paths</td>
+<td><code>SastrugiThemeUris.Theme</code></td>
+<td>Hard-coded <code>Themes/Sastrugi/…</code> paths</td>
 </tr>
 <tr>
-<td><code>SkyPresetUris.ContentFirstDark</code></td>
-<td><code>SkyPresetUris.Dark</code> (obsolete alias)</td>
+<td><code>SastrugiPresetUris.ContentFirstDark</code></td>
+<td><code>SastrugiPresetUris.Dark</code> (obsolete alias)</td>
 </tr>
 <tr>
-<td><code>Themes/SkyDark/…</code> when referencing palette files</td>
-<td><code>Themes/Sky/…</code> (shim only)</td>
+<td><code>Themes/SastrugiDark/…</code> when referencing palette files</td>
+<td><code>Themes/Sastrugi/…</code> (shim only)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="legacy-compatibility">Legacy compatibility</h2>
 <ul>
-<li><strong><code>Themes/Sky/**</code></strong> — thin XAML shims that <code>ResourceInclude</code> / <code>StyleInclude</code> the <code>SkyDark</code> or <code>ContentFirstDark</code> targets.</li>
-<li><strong><code>Spotify*</code> brushes</strong> — defined in <code>SkyLegacyBrushAliases.axaml</code>; shim file <code>SkySpotifyLegacyResources.axaml</code> remains under <code>Themes/Sky/</code>.</li>
-<li><strong><code>spotify*</code> style classes</strong> — still matched in <code>SkyPreset.Primitives.axaml</code> alongside <code>sky*</code>.</li>
-<li><strong><code>SkyThemeClasses.LegacySpotify</code></strong> — documents deprecated class names.</li>
+<li><strong><code>Themes/Sastrugi/**</code></strong> — thin XAML shims that <code>ResourceInclude</code> / <code>StyleInclude</code> the <code>SastrugiDark</code> or <code>ContentFirstDark</code> targets.</li>
+<li><strong><code>Spotify*</code> brushes</strong> — defined in <code>SastrugiLegacyBrushAliases.axaml</code>; shim file <code>SastrugiSpotifyLegacyResources.axaml</code> remains under <code>Themes/Sastrugi/</code>.</li>
+<li><strong><code>spotify*</code> style classes</strong> — still matched in <code>SastrugiPreset.Primitives.axaml</code> alongside <code>sastrugi*</code>.</li>
+<li><strong><code>SastrugiThemeClasses.LegacySpotify</code></strong> — documents deprecated class names.</li>
 </ul>
 <h2 id="future-presets">Future presets</h2>
-<p>Add siblings under <code>Themes/SkyDark/Presets/</code> (e.g. <code>ContentFirstLight</code>) and new <code>SkyPresetIds</code> constants. Keep <code>Themes/SkyTheme.axaml</code> as the default bundle or expose separate includes per preset.</p>
+<p>Add siblings under <code>Themes/SastrugiDark/Presets/</code> (e.g. <code>ContentFirstLight</code>) and new <code>SastrugiPresetIds</code> constants. Keep <code>Themes/SastrugiTheme.axaml</code> as the default bundle or expose separate includes per preset.</p>
 <h2 id="design.md">DESIGN.md</h2>
-<p><code>src/SkyUI.Themes.Sky/DESIGN.md</code> remains an <strong>internal visual reference</strong> for ContentFirstDark (historically Spotify-inspired). It is not user-facing product branding.</p>
+<p><code>src/SastrugiUI.Themes.Sastrugi/DESIGN.md</code> remains an <strong>internal visual reference</strong> for ContentFirstDark (historically Spotify-inspired). It is not user-facing product branding.</p>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

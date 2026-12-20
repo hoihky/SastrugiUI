@@ -1,0 +1,178 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls"
+                    xmlns:icons="using:SastrugiUI.Icons">
+  <ControlTheme x:Key="{x:Type controls:SastrugiPagination}" TargetType="controls:SastrugiPagination">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+          <Button Name="PART_FirstButton"
+                  Classes="sastrugi sastrugi-outlined"
+                  Content="First"
+                  Command="{Binding FirstPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+          <Button Name="PART_PreviousButton"
+                  Classes="sastrugi sastrugi-outlined"
+                  Content="Prev"
+                  Command="{Binding PreviousPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+          <TextBlock VerticalAlignment="Center"
+                     Classes="sastrugi-body-secondary">
+            <TextBlock.Text>
+              <MultiBinding StringFormat="Page {0} of {1}">
+                <Binding Path="CurrentPage" RelativeSource="{RelativeSource TemplatedParent}" />
+                <Binding Path="PageCount" RelativeSource="{RelativeSource TemplatedParent}" />
+              </MultiBinding>
+            </TextBlock.Text>
+          </TextBlock>
+          <Button Name="PART_NextButton"
+                  Classes="sastrugi sastrugi-outlined"
+                  Content="Next"
+                  Command="{Binding NextPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+          <Button Name="PART_LastButton"
+                  Classes="sastrugi sastrugi-outlined"
+                  Content="Last"
+                  Command="{Binding LastPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDataPager}" TargetType="controls:SastrugiDataPager">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+          <StackPanel Grid.Column="0"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      VerticalAlignment="Center">
+            <TextBlock Text="{TemplateBinding PageSizeLabel}"
+                       Classes="sastrugi-body-secondary"
+                       VerticalAlignment="Center"
+                       IsVisible="{Binding PageSizeLabel, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <ComboBox Name="PART_PageSizeCombo"
+                      Classes="sastrugi"
+                      MinWidth="72"
+                      VerticalAlignment="Center" />
+          </StackPanel>
+
+          <TextBlock Grid.Column="1"
+                     Text="{Binding SummaryText, RelativeSource={RelativeSource TemplatedParent}}"
+                     Classes="sastrugi-body-secondary"
+                     VerticalAlignment="Center"
+                     HorizontalAlignment="Center" />
+
+          <StackPanel Grid.Column="2"
+                      Orientation="Horizontal"
+                      Spacing="8"
+                      VerticalAlignment="Center">
+            <Button Name="PART_FirstButton"
+                    Classes="sastrugi sastrugi-outlined"
+                    Content="First"
+                    Command="{Binding FirstPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+            <Button Name="PART_PreviousButton"
+                    Classes="sastrugi sastrugi-outlined"
+                    Content="Prev"
+                    Command="{Binding PreviousPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+            <TextBlock VerticalAlignment="Center" Classes="sastrugi-body-secondary">
+              <TextBlock.Text>
+                <MultiBinding StringFormat="Page {0} of {1}">
+                  <Binding Path="CurrentPage" RelativeSource="{RelativeSource TemplatedParent}" />
+                  <Binding Path="PageCount" RelativeSource="{RelativeSource TemplatedParent}" />
+                </MultiBinding>
+              </TextBlock.Text>
+            </TextBlock>
+            <Button Name="PART_NextButton"
+                    Classes="sastrugi sastrugi-outlined"
+                    Content="Next"
+                    Command="{Binding NextPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+            <Button Name="PART_LastButton"
+                    Classes="sastrugi sastrugi-outlined"
+                    Content="Last"
+                    Command="{Binding LastPageCommand, RelativeSource={RelativeSource TemplatedParent}}" />
+          </StackPanel>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiKpiTile}" TargetType="controls:SastrugiKpiTile">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="MinWidth" Value="180" />
+    <Setter Property="MinHeight" Value="120" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="ValueTemplate">
+      <DataTemplate>
+        <TextBlock Text="{Binding}"
+                   Classes="sastrugi-feature-heading"
+                   FontSize="28" />
+      </DataTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                BoxShadow="{DynamicResource SastrugiElevation1}">
+          <Grid RowDefinitions="Auto,*,Auto" RowSpacing="8">
+            <TextBlock Grid.Row="0"
+                       Text="{TemplateBinding Label}"
+                       Classes="sastrugi-body-secondary"
+                       FontSize="12"
+                       IsVisible="{Binding Label, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <StackPanel Grid.Row="1" Spacing="4">
+              <ContentPresenter Content="{TemplateBinding Value}"
+                                ContentTemplate="{TemplateBinding ValueTemplate}" />
+              <TextBlock Name="PART_Delta"
+                         Text="{TemplateBinding Delta}"
+                         FontSize="13"
+                         FontWeight="SemiBold"
+                         IsVisible="{Binding Delta, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+            <ContentPresenter Name="PART_SparklinePresenter"
+                              Grid.Row="2"
+                              Content="{TemplateBinding SparklineContent}"
+                              ContentTemplate="{TemplateBinding SparklineTemplate}"
+                              MinHeight="36"
+                              IsVisible="{Binding SparklineContent, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiLoadingOverlay}" TargetType="controls:SastrugiLoadingOverlay">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid>
+          <ContentPresenter Name="PART_ContentPresenter"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+          <Panel Name="PART_Overlay"
+                 Background="{DynamicResource SastrugiScrimBrush}"
+                 IsVisible="False">
+            <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center"
+                        Spacing="12">
+              <controls:SastrugiProgressRing IsIndeterminate="True" />
+              <TextBlock Text="{TemplateBinding LoadingText}"
+                         Foreground="{DynamicResource SastrugiTextPrimaryBrush}"
+                         HorizontalAlignment="Center"
+                         IsVisible="{Binding LoadingText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            </StackPanel>
+          </Panel>
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

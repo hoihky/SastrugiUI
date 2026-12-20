@@ -1,0 +1,90 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <!-- Keyboard focus rings (WCAG 2.4.7); uses SastrugiFocusRingBrush / SastrugiFocusRingThickness tokens. -->
+
+  <Style Selector="Button.sastrugi:focus-visible, Button.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="TextBox.sastrugi:focus-visible, TextBox.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="ComboBox.sastrugi:focus-visible, ComboBox.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="CheckBox.sastrugi:focus-visible, CheckBox.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+  </Style>
+
+  <Style Selector="ToggleSwitch.sastrugi:focus-visible, ToggleSwitch.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusMedium}" />
+  </Style>
+
+  <Style Selector="ListBox.sastrugi:focus-visible, ListBox.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="ListBox.sastrugi ListBoxItem:focus-visible, ListBox.spotify ListBoxItem:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="RadioButton.sastrugi:focus-visible, RadioButton.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+  </Style>
+
+  <Style Selector="Slider.sastrugi:focus-visible, Slider.spotify:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+  </Style>
+
+  <Style Selector="Menu.sastrugi > MenuItem:focus-visible,
+                   controls|SastrugiMenuBar > MenuItem:focus-visible,
+                   ContextMenu.sastrugi MenuItem:focus-visible,
+                   controls|SastrugiContextMenu MenuItem:focus-visible,
+                   MenuFlyoutPresenter.sastrugi MenuItem:focus-visible,
+                   MenuItem.sastrugi:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="CalendarDatePicker.sastrugi:focus-visible,
+                   controls|SastrugiDatePicker:focus-visible,
+                   TimePicker.sastrugi:focus-visible,
+                   controls|SastrugiTimePicker:focus-visible,
+                   Calendar.sastrugi CalendarDayButton:focus-visible,
+                   controls|SastrugiCalendar CalendarDayButton:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiExpander:focus-visible /template/ ToggleButton#PART_ToggleButton">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDialogHost /template/ Button:focus-visible,
+                 controls|SastrugiSheetHost /template/ Button:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiNavigationView /template/ ListBoxItem:focus-visible">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiFocusRingBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFocusRingThickness}" />
+  </Style>
+</Styles>

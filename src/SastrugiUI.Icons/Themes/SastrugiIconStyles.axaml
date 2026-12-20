@@ -1,0 +1,24 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:icons="using:SastrugiUI.Icons">
+  <Style Selector="icons|SastrugiIcon">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Medium}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="icons|SastrugiIcon.sastrugi-icon-16">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Small}" />
+  </Style>
+  <Style Selector="icons|SastrugiIcon.sastrugi-icon-20">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Medium}" />
+  </Style>
+  <Style Selector="icons|SastrugiIcon.sastrugi-icon-24">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Large}" />
+  </Style>
+
+  <Style Selector="Button.sastrugi-has-icon icons|SastrugiIcon">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Small}" />
+  </Style>
+  <Style Selector="ListBoxItem.sastrugi-has-icon icons|SastrugiIcon">
+    <Setter Property="Size" Value="{x:Static icons:SastrugiIconSize.Medium}" />
+  </Style>
+</Styles>

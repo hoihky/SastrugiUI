@@ -1,8 +1,8 @@
 > **Disclaimer:** This project is an experimental, work-in-progress prototype built with the help of "vibe coding". Things will break. Features are currently missing, and the build scripts might not work at all. Please be aware that it may not be stable enough for production use now.
 
-# SkyUI
+# SastrugiUI
 
-**SkyUI** is a cross-platform UI library for [.NET](https://dotnet.microsoft.com/) built on [Avalonia](https://avaloniaui.net/). It provides a cohesive design system, a growing catalog of styled controls, and optional data and diagram modules for line-of-business and productivity apps.
+**SastrugiUI** is a cross-platform UI library for [.NET](https://dotnet.microsoft.com/) built on [Avalonia](https://avaloniaui.net/). It provides a cohesive design system, a growing catalog of styled controls, and optional data and diagram modules for line-of-business and productivity apps.
 
 The default **ContentFirstDark** preset is a content-first dark theme: near-black surfaces, semantic tokens, and a functional accent color so your data—not chrome—stays in focus. Light and high-contrast palettes are included.
 
@@ -10,18 +10,18 @@ The default **ContentFirstDark** preset is a content-first dark theme: near-blac
 
 | Layer | Packages | Purpose |
 |-------|----------|---------|
-| **Design system** | `SkyUI.Core`, `SkyUI.Themes.Sky`, `SkyUI.Fonts`, `SkyUI.Icons` | Semantic tokens, dark/light/HC palettes, typography, icons, density |
-| **Essentials** | `SkyUI` | Buttons, forms, navigation, menus, pickers, lists, layout, feedback, and more |
-| **Data** | `SkyUI.Data` | Virtual data grid, filter editor |
-| **Diagram** | `SkyUI.Diagram` | Diagram surface with pluggable edge routing |
+| **Design system** | `SastrugiUI.Core`, `SastrugiUI.Themes.Sastrugi`, `SastrugiUI.Fonts`, `SastrugiUI.Icons` | Semantic tokens, dark/light/HC palettes, typography, icons, density |
+| **Essentials** | `SastrugiUI` | Buttons, forms, navigation, menus, pickers, lists, layout, feedback, and more |
+| **Data** | `SastrugiUI.Data` | Virtual data grid, filter editor |
+| **Diagram** | `SastrugiUI.Diagram` | Diagram surface with pluggable edge routing |
 
-Controls are consumed as `Sky*` types (for example `SkyCard`, `SkyDatePicker`, `SkyNavigationView`) or as Avalonia primitives with `Classes="sky"`. XAML xmlns: `https://skyui.dev`.
+Controls are consumed as `Sastrugi*` types (for example `SastrugiCard`, `SastrugiDatePicker`, `SastrugiNavigationView`) or as Avalonia primitives with `Classes="sastrugi"`. XAML xmlns: `https://sastrugiui.dev`.
 
 ### Essentials catalog (highlights)
 
 - **Primitives** — tooltips, popovers, loading buttons, consistent disabled states
-- **Forms** — `SkyFormField`, validation, radio groups, sliders, search/password inputs
-- **Navigation** — `SkyNavigationView`, tabs, breadcrumbs, responsive breakpoints
+- **Forms** — `SastrugiFormField`, validation, radio groups, sliders, search/password inputs
+- **Navigation** — `SastrugiNavigationView`, tabs, breadcrumbs, responsive breakpoints
 - **Menus** — menu bar, context menu, flyouts, keyboard accelerators
 - **Pickers** — date/time pickers, calendar, culture-aware formatting
 - **Lists** — virtual tree view with optional checkboxes
@@ -29,7 +29,7 @@ Controls are consumed as `Sky*` types (for example `SkyCard`, `SkyDatePicker`, `
 - **Feedback** — dialogs, snackbars, banners, progress ring, skeleton
 - **Mobile (early)** — safe area, keyboard inset, touch targets, action sheet, bottom sheet host
 
-See the interactive gallery in `SkyUI.Demo` for every control and variant (including a **Mobile** page). Sample iOS host: `SkyUI.Demo.iOS` (`net10.0-ios`).
+See the interactive gallery in `SastrugiUI.Demo` for every control and variant (including a **Mobile** page). Sample iOS host: `SastrugiUI.Demo.iOS` (`net10.0-ios`).
 
 ## Requirements
 
@@ -43,13 +43,13 @@ Add project references (or future NuGet packages) for the assemblies you need, t
 ```xml
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:sky="https://skyui.dev"
+             xmlns:sastrugi="https://sastrugiui.dev"
              x:Class="MyApp.App"
              RequestedThemeVariant="Dark">
 
     <Application.Styles>
         <FluentTheme />
-        <StyleInclude Source="avares://SkyUI.Themes.Sky/Themes/SkyTheme.axaml" />
+        <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml" />
     </Application.Styles>
 </Application>
 ```
@@ -57,36 +57,36 @@ Add project references (or future NuGet packages) for the assemblies you need, t
 Use a control:
 
 ```xml
-<sky:SkyCard Header="Settings" IsHoverable="True">
-    <Button Classes="sky sky-primary" Content="Save" />
-</sky:SkyCard>
+<sastrugi:SastrugiCard Header="Settings" IsHoverable="True">
+    <Button Classes="sastrugi sastrugi-primary" Content="Save" />
+</sastrugi:SastrugiCard>
 ```
 
 Optional accent override:
 
 ```xml
-<Application sky:SkyThemeProperties.AccentOverride="#1ED760" ...>
+<Application sastrugi:SastrugiThemeProperties.AccentOverride="#1ED760" ...>
 ```
 
 For data controls, swap the style include:
 
 ```xml
-<StyleInclude Source="avares://SkyUI.Data/Themes/SkyTheme.WithData.axaml" />
+<StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
 ```
 
-Constants are also available in code: `SkyThemeUris.Theme`, `SkyThemeUris.ThemeWithData`.
+Constants are also available in code: `SastrugiThemeUris.Theme`, `SastrugiThemeUris.ThemeWithData`.
 
 ## Local NuGet packages and sample apps
 
-SkyUI libraries can be packed to a **local feed** (not published to nuget.org):
+SastrugiUI libraries can be packed to a **local feed** (not published to nuget.org):
 
 ```bash
 ./scripts/pack-local.sh
 ```
 
-Packages are written to `artifacts/packages` at version **0.1.0-local**. The root `nuget.config` registers this folder as the `skyui-local` source.
+Packages are written to `artifacts/packages` at version **0.1.0-local**. The root `nuget.config` registers this folder as the `sastrugiui-local` source.
 
-Reference apps that consume SkyUI via `PackageReference`:
+Reference apps that consume SastrugiUI via `PackageReference`:
 
 | Sample | Demonstrates |
 |--------|----------------|
@@ -105,8 +105,8 @@ See [samples/README.md](samples/README.md) for architecture notes (MVVM, DI, SOL
 ## Build and run
 
 ```bash
-dotnet build SkyUI.slnx
-dotnet run --project src/SkyUI.Demo
+dotnet build SastrugiUI.slnx
+dotnet run --project src/SastrugiUI.Demo
 ```
 
 Run tests:
@@ -119,19 +119,19 @@ dotnet test
 
 ```text
 src/
-  SkyUI.Core/           Tokens, theme attached properties
-  SkyUI/                Essentials controls
-  SkyUI.Themes.Sky/     Default Sky theme (Dark / Light / HighContrast)
-  SkyUI.Fonts/          Inter + Noto Sans SC typography
-  SkyUI.Icons/          Icon set and button icon helpers
-  SkyUI.Data/           Virtual grid + filter editor
-  SkyUI.Diagram/        Diagram surface
-  SkyUI.Demo/           Control gallery
-  SkyUI.Demo.Mobile/    Shared mobile demo shell
-  SkyUI.Demo.iOS/       iOS host (net10.0-ios)
+  SastrugiUI.Core/           Tokens, theme attached properties
+  SastrugiUI/                Essentials controls
+  SastrugiUI.Themes.Sastrugi/     Default Sastrugi theme (Dark / Light / HighContrast)
+  SastrugiUI.Fonts/          Inter + Noto Sans SC typography
+  SastrugiUI.Icons/          Icon set and button icon helpers
+  SastrugiUI.Data/           Virtual grid + filter editor
+  SastrugiUI.Diagram/        Diagram surface
+  SastrugiUI.Demo/           Control gallery
+  SastrugiUI.Demo.Mobile/    Shared mobile demo shell
+  SastrugiUI.Demo.iOS/       iOS host (net10.0-ios)
 tests/
-  SkyUI.UnitTests/
-  SkyUI.HeadlessTests/
+  SastrugiUI.UnitTests/
+  SastrugiUI.HeadlessTests/
 samples/
   SettingsApp/          Settings shell (NuGet-consuming reference app)
   CrudListDetail/       List-detail CRUD (NuGet-consuming reference app)
@@ -148,7 +148,7 @@ docs/                   Product docs, roadmap, control guides
 | [docs/pages/current-state.html](docs/pages/current-state.html) | Repository inventory |
 | [docs/pages/development-roadmap.html](docs/pages/development-roadmap.html) | Phased product plan |
 | [docs/pages/design-tokens.html](docs/pages/design-tokens.html) | Token layer and theming API |
-| [src/SkyUI.Themes.Sky/DESIGN.md](src/SkyUI.Themes.Sky/DESIGN.md) | Visual specification (ContentFirstDark) |
+| [src/SastrugiUI.Themes.Sastrugi/DESIGN.md](src/SastrugiUI.Themes.Sastrugi/DESIGN.md) | Visual specification (ContentFirstDark) |
 
 Control guides (menus, pickers, layout, primitives, and more) live under `docs/pages/`.
 

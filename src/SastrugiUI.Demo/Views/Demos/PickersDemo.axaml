@@ -1,0 +1,83 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.PickersDemo"
+             x:DataType="vm:PickersDemoViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24" MaxWidth="560">
+                <TextBlock Classes="sastrugi-feature-heading" Text="Pickers" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="SastrugiDatePicker, SastrugiCalendar, and SastrugiTimePicker apply sastrugi styling and culture-aware formatting via the Culture property." />
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Culture" />
+                    <ComboBox Classes="sastrugi"
+                              Width="280"
+                              HorizontalAlignment="Left"
+                              ItemsSource="{Binding Cultures}"
+                              SelectedItem="{Binding SelectedCulture}">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate x:DataType="vm:PickersDemoViewModel+CultureOption">
+                                <TextBlock Text="{Binding Label}" />
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               TextWrapping="Wrap"
+                               Text="Switch culture to update date patterns, first day of week, and 12/24-hour clock." />
+                </StackPanel>
+
+                <sastrugi:SastrugiFormField Label="Appointment date"
+                                  Hint="Calendar dropdown with culture-specific format">
+                    <sastrugi:SastrugiDatePicker SelectedDate="{Binding SelectedDate}"
+                                       Culture="{Binding Culture}"
+                                       PlaceholderText="Select a date"
+                                       Width="280"
+                                       HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiFormField Label="Appointment time"
+                                  Hint="{Binding ClockHint}">
+                    <sastrugi:SastrugiTimePicker SelectedTime="{Binding SelectedTime}"
+                                       Culture="{Binding Culture}"
+                                       Width="280"
+                                       HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Calendar month view" />
+                    <sastrugi:SastrugiCalendar SelectedDate="{Binding SelectedDate}"
+                                     Culture="{Binding Culture}"
+                                     Width="320"
+                                     HorizontalAlignment="Left" />
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="SastrugiFilePicker" />
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               TextWrapping="Wrap"
+                               Text="Wrapper over Avalonia storage pickers with consistent options across platforms." />
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <Button Classes="sastrugi sastrugi-outlined" Content="Open file" Click="OnOpenFileClick" />
+                        <Button Classes="sastrugi sastrugi-outlined" Content="Save file" Click="OnSaveFileClick" />
+                        <Button Classes="sastrugi sastrugi-outlined" Content="Open folder" Click="OnOpenFolderClick" />
+                    </StackPanel>
+                    <TextBlock x:Name="FilePickerResultText" Classes="sastrugi-body-secondary" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <StackPanel Spacing="6">
+                    <TextBlock Classes="sastrugi-section-title" Text="Formatted values" />
+                    <TextBlock Classes="sastrugi-body"
+                               Text="{Binding FormattedDate, StringFormat=Short date: {0}}" />
+                    <TextBlock Classes="sastrugi-body"
+                               Text="{Binding FormattedLongDate, StringFormat=Long date: {0}}" />
+                    <TextBlock Classes="sastrugi-body"
+                               Text="{Binding FormattedTime, StringFormat=Time: {0}}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

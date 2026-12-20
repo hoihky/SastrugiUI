@@ -1,10 +1,10 @@
-using SkyUI.DataGrid;
-using SkyUI.Samples.CrudListDetail.Models;
-using SkyUI.Samples.CrudListDetail.Services;
+using SastrugiUI.DataGrid;
+using SastrugiUI.Samples.CrudListDetail.Models;
+using SastrugiUI.Samples.CrudListDetail.Services;
 
-namespace SkyUI.Samples.CrudListDetail.Data;
+namespace SastrugiUI.Samples.CrudListDetail.Data;
 
-/// <summary>Adapter between <see cref="ICustomerRepository"/> and <see cref="SkyVirtualDataGrid"/>.</summary>
+/// <summary>Adapter between <see cref="ICustomerRepository"/> and <see cref="SastrugiVirtualDataGrid"/>.</summary>
 public sealed class CustomerGridDataSource : IVirtualGridDataSource
 {
     private readonly ICustomerRepository repository;
@@ -43,16 +43,16 @@ public sealed class CustomerGridDataSource : IVirtualGridDataSource
         StructureChanged?.Invoke(this, EventArgs.Empty);
     }
 
-    public void ApplySort(SkyDataGridColumn? column, SkyDataGridSortDirection direction)
+    public void ApplySort(SastrugiDataGridColumn? column, SastrugiDataGridSortDirection direction)
     {
-        if (direction == SkyDataGridSortDirection.None || string.IsNullOrEmpty(column?.BindingPath))
+        if (direction == SastrugiDataGridSortDirection.None || string.IsNullOrEmpty(column?.BindingPath))
         {
             RefreshAsync().GetAwaiter().GetResult();
             return;
         }
 
         var path = column.BindingPath;
-        rows = direction == SkyDataGridSortDirection.Ascending
+        rows = direction == SastrugiDataGridSortDirection.Ascending
             ? rows.OrderBy(row => GetSortValue(row, path), StringComparer.OrdinalIgnoreCase).ToList()
             : rows.OrderByDescending(row => GetSortValue(row, path), StringComparer.OrdinalIgnoreCase).ToList();
 

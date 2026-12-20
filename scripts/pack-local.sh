@@ -15,12 +15,12 @@ pack() {
     /p:ContinuousIntegrationBuild=true
 }
 
-pack src/SkyUI.Core/SkyUI.Core.csproj
-pack src/SkyUI.Fonts/SkyUI.Fonts.csproj
-pack src/SkyUI.Icons/SkyUI.Icons.csproj
-pack src/SkyUI/SkyUI.csproj
-pack src/SkyUI.Themes.Sky/SkyUI.Themes.Sky.csproj
-pack src/SkyUI.Data/SkyUI.Data.csproj
-pack src/SkyUI.Diagram/SkyUI.Diagram.csproj
+pack src/SastrugiUI.Core/SastrugiUI.Core.csproj
+pack src/SastrugiUI.Fonts/SastrugiUI.Fonts.csproj
+pack src/SastrugiUI.Icons/SastrugiUI.Icons.csproj
+pack src/SastrugiUI/SastrugiUI.csproj
+pack src/SastrugiUI.Themes.Sastrugi/SastrugiUI.Themes.Sastrugi.csproj
+pack src/SastrugiUI.Data/SastrugiUI.Data.csproj
+pack src/SastrugiUI.Diagram/SastrugiUI.Diagram.csproj
 
 echo "Local packages written to $OUT (version 0.1.0-local)"

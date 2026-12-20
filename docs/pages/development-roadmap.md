@@ -3,7 +3,7 @@ title: Development roadmap
 order: 30
 ---
 
-Phased plan to evolve SkyUI from the [current state](current-state.md) toward a **production-ready toolkit for realistic desktop and mobile applications**, addressing gaps in [gap-analysis.md](gap-analysis.md).
+Phased plan to evolve SastrugiUI from the [current state](current-state.md) toward a **production-ready toolkit for realistic desktop and mobile applications**, addressing gaps in [gap-analysis.md](gap-analysis.md).
 
 Durations assume a small core team; workstreams within a phase can run in parallel where noted.
 
@@ -11,10 +11,10 @@ Durations assume a small core team; workstreams within a phase can run in parall
 
 | Pillar | Description |
 |--------|-------------|
-| **Sky Design System** | Semantic tokens, themes (dark/light/high contrast), icons, spacing, typography, motion |
-| **Sky Essentials** | Broad control catalog and app shell patterns with consistent API and documentation |
-| **Sky Data / Pro** | Virtual grid, filter builder, tree checklist, diagram, scheduling/timeline |
-| **Sky Platform** | Desktop, iOS, Android, and browser validated with touch and adaptive layout |
+| **Sastrugi Design System** | Semantic tokens, themes (dark/light/high contrast), icons, spacing, typography, motion |
+| **Sastrugi Essentials** | Broad control catalog and app shell patterns with consistent API and documentation |
+| **Sastrugi Data / Pro** | Virtual grid, filter builder, tree checklist, diagram, scheduling/timeline |
+| **Sastrugi Platform** | Desktop, iOS, Android, and browser validated with touch and adaptive layout |
 
 **Positioning:** Cross-platform .NET apps that need **data-heavy UI**, **diagram/media** tooling, and **credible mobile UX** — built on Avalonia.
 
@@ -22,28 +22,28 @@ Durations assume a small core team; workstreams within a phase can run in parall
 
 ## Progress snapshot
 
-SkyUI has moved beyond an early prototype. The roadmap below is **forward-looking** from this baseline.
+SastrugiUI has moved beyond an early prototype. The roadmap below is **forward-looking** from this baseline.
 
 ### Largely complete
 
 | Area | Status |
 |------|--------|
 | **Design system** | Semantic tokens, Dark / Light / High contrast, density, accent override, Inter + Noto fonts, icon set |
-| **Navigation shell** | `SkyNavigationView` (expanded / compact / bottom), `SkyTabView`, `SkyBreadcrumb` |
-| **Forms (core)** | `SkyFormField`, validators, search/password, radio group, slider |
-| **Menus** | `SkyMenuBar`, `SkyContextMenu`, `SkyMenuFlyout`, accelerators |
-| **Pickers** | `SkyDatePicker`, `SkyCalendar`, `SkyTimePicker`, culture formatting |
-| **Feedback** | `SkyDialogHost`, `SkySnackbarHost`, `SkyAlert`, `SkyBanner`, progress, skeleton |
-| **Layout** | `SkyCard`, `SkyDivider`, `SkyExpander`, `SkyResponsiveGrid`, breakpoints |
-| **Lists** | `CheckedListBox`, `SkyVirtualTreeView` |
-| **Primitives** | `SkyTooltip`, `SkyPopover`, loading button state |
-| **Data / diagram (v1)** | `SkyVirtualDataGrid`, `FilterEditor`, `DiagramSurface`, `VideoTimeline` |
+| **Navigation shell** | `SastrugiNavigationView` (expanded / compact / bottom), `SastrugiTabView`, `SastrugiBreadcrumb` |
+| **Forms (core)** | `SastrugiFormField`, validators, search/password, radio group, slider |
+| **Menus** | `SastrugiMenuBar`, `SastrugiContextMenu`, `SastrugiMenuFlyout`, accelerators |
+| **Pickers** | `SastrugiDatePicker`, `SastrugiCalendar`, `SastrugiTimePicker`, culture formatting |
+| **Feedback** | `SastrugiDialogHost`, `SastrugiSnackbarHost`, `SastrugiAlert`, `SastrugiBanner`, progress, skeleton |
+| **Layout** | `SastrugiCard`, `SastrugiDivider`, `SastrugiExpander`, `SastrugiResponsiveGrid`, breakpoints |
+| **Lists** | `CheckedListBox`, `SastrugiVirtualTreeView` |
+| **Primitives** | `SastrugiTooltip`, `SastrugiPopover`, loading button state |
+| **Data / diagram (v1)** | `SastrugiVirtualDataGrid`, `FilterEditor`, `DiagramSurface`, `VideoTimeline` |
 | **Tests** | Unit + headless suites (**550+** tests; Professional themed headless coverage) |
 | **Professional (Tier A)** | Property grid, color picker, image viewer, tree, tags, dual range, rich text (live preview), stepper, wizard — **Phase 2.5 closed**; docking → [Phase 2.6](#phase-26--docking--document-host-after-3a) |
 | **Docs** | Static site, SDK guide, control guides |
-| **Mobile (early)** | `SkySafeArea`, `SkyKeyboardInset`, `SkyTouchTarget`, `SkyActionSheet`, `SkySheetHost`; desktop Mobile gallery page; `SkyUI.Demo.Mobile` + `SkyUI.Demo.iOS` (`net10.0-ios`) |
-| **Essentials wave 2** | App shell (`SkyCommandBar`, `SkySplitView`, `SkyDrawer`, `SkyPageHeader`), extended forms, `SkyMessageBox`, data presentation helpers — see Phase 2 status below |
-| **Stability** | `SkyActionSheet` dismiss/concurrency hardening; `CheckedListBox` selection persistence + detach cleanup; drag-reorder capture-loss handling |
+| **Mobile (early)** | `SastrugiSafeArea`, `SastrugiKeyboardInset`, `SastrugiTouchTarget`, `SastrugiActionSheet`, `SastrugiSheetHost`; desktop Mobile gallery page; `SastrugiUI.Demo.Mobile` + `SastrugiUI.Demo.iOS` (`net10.0-ios`) |
+| **Essentials wave 2** | App shell (`SastrugiCommandBar`, `SastrugiSplitView`, `SastrugiDrawer`, `SastrugiPageHeader`), extended forms, `SastrugiMessageBox`, data presentation helpers — see Phase 2 status below |
+| **Stability** | `SastrugiActionSheet` dismiss/concurrency hardening; `CheckedListBox` selection persistence + detach cleanup; drag-reorder capture-loss handling |
 
 ### Still blocking realistic apps
 
@@ -51,7 +51,7 @@ SkyUI has moved beyond an early prototype. The roadmap below is **forward-lookin
 |-----|----------------|
 | **No CI / NuGet publish** | Cannot ship or adopt as a dependency in production pipelines |
 | **Grid / filter v1 limits** | No resize, multi-select, in-grid filter, grouping, async paging — LOB apps stall here |
-| **Mobile incomplete** | P0 primitives landed in `SkyUI`; FAB, pull-to-refresh, CI compile matrix, and on-device validation still open |
+| **Mobile incomplete** | P0 primitives landed in `SastrugiUI`; FAB, pull-to-refresh, CI compile matrix, and on-device validation still open |
 | **Production hardening** | No CI gate, no published NuGet, limited on-device mobile QA, accessibility audit incomplete for new shell controls |
 
 ---
@@ -59,26 +59,26 @@ SkyUI has moved beyond an early prototype. The roadmap below is **forward-lookin
 ## Target package architecture
 
 ```text
-SkyUI.Core          Tokens, shared interfaces, attached properties
-SkyUI               Essentials controls + default theme hooks
-SkyUI.Themes.Sky    Default dark/light/high-contrast theme resources
-SkyUI.Icons         Icon font or SVG set
-SkyUI.Data          Grid, filter (optional split from core)
-SkyUI.Diagram       Diagram surface and routers (optional split)
-SkyUI.Mobile        Touch, safe area, sheets (optional; may merge into SkyUI initially)
+SastrugiUI.Core          Tokens, shared interfaces, attached properties
+SastrugiUI               Essentials controls + default theme hooks
+SastrugiUI.Themes.Sastrugi    Default dark/light/high-contrast theme resources
+SastrugiUI.Icons         Icon font or SVG set
+SastrugiUI.Data          Grid, filter (optional split from core)
+SastrugiUI.Diagram       Diagram surface and routers (optional split)
+SastrugiUI.Mobile        Touch, safe area, sheets (optional; may merge into SastrugiUI initially)
 ```
 
-Dependency direction: `Core` → `SkyUI` → (`Data`, `Diagram`, `Mobile`); `Themes` and `Icons` plug into `SkyUI`.
+Dependency direction: `Core` → `SastrugiUI` → (`Data`, `Diagram`, `Mobile`); `Themes` and `Icons` plug into `SastrugiUI`.
 
 ---
 
 ## Phase 0 — Foundation (4–8 weeks remaining)
 
-**Goal:** Operate SkyUI as a shippable product.
+**Goal:** Operate SastrugiUI as a shippable product.
 
 | Workstream | Features | Status |
 |------------|----------|--------|
-| Repository layout | `SkyUI.slnx`, demo, unit + headless tests | Done |
+| Repository layout | `SastrugiUI.slnx`, demo, unit + headless tests | Done |
 | CI/CD | Build on PR; `dotnet format`; analyzers; test gate; **GitHub Pages** deploy from `docs/` | **Todo** |
 | Packaging | `PackageId`, authors, repository URL, README in package, symbol packages, **0.x semver** | **Partial** (local feed via `scripts/pack-local.sh`; not published to nuget.org) |
 | Documentation v1 | README, install guide, control index, screenshots | Partial |
@@ -89,7 +89,7 @@ Dependency direction: `Core` → `SkyUI` → (`Data`, `Diagram`, `Mobile`); `The
 
 - Green CI on every PR; docs site deploys on merge to `main`.
 - Publishable NuGet package (even if unlisted initially).
-- At least one sample app references SkyUI from NuGet, not project reference. **Done** (`samples/SettingsApp`, `samples/CrudListDetail` via local `skyui-local` feed).
+- At least one sample app references SastrugiUI from NuGet, not project reference. **Done** (`samples/SettingsApp`, `samples/CrudListDetail` via local `sastrugiui-local` feed).
 
 ---
 
@@ -121,41 +121,41 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 | Control / pattern | Description | Desktop | Mobile | Status |
 |-------------------|-------------|:-------:|:------:|--------|
-| **SkyCommandBar** | Primary toolbar with icon buttons, labels, overflow menu | ✓ | ✓ | **Done** |
-| **SkyStatusBar** | Bottom status line (connection, selection count, progress) | ✓ | — | **Done** |
-| **SkySplitView** | Master-detail pane with collapsible list + detail | ✓ | ✓ | **Done** |
-| **SkyDrawer** | Slide-in panel for filters, settings, nav (overlay on narrow width) | ✓ | ✓ | **Done** |
-| **SkyPageHeader** | Title, subtitle, back button, action slots | ✓ | ✓ | **Done** |
-| **App templates** | `SkySettingsPage`, `SkyListDetailPage`, `SkyFormPage` XAML/C# scaffolds | ✅ | ✅ | **Done** |
+| **SastrugiCommandBar** | Primary toolbar with icon buttons, labels, overflow menu | ✓ | ✓ | **Done** |
+| **SastrugiStatusBar** | Bottom status line (connection, selection count, progress) | ✓ | — | **Done** |
+| **SastrugiSplitView** | Master-detail pane with collapsible list + detail | ✓ | ✓ | **Done** |
+| **SastrugiDrawer** | Slide-in panel for filters, settings, nav (overlay on narrow width) | ✓ | ✓ | **Done** |
+| **SastrugiPageHeader** | Title, subtitle, back button, action slots | ✓ | ✓ | **Done** |
+| **App templates** | `SastrugiSettingsPage`, `SastrugiListDetailPage`, `SastrugiFormPage` XAML/C# scaffolds | ✅ | ✅ | **Done** |
 
 ### P0 — Forms and input (LOB blocker)
 
 | Control | Description | Status |
 |---------|-------------|--------|
-| **SkyAutocomplete** | Typeahead with async `ItemsSource`, free text, FormField integration | **Done** |
-| **SkyComboBoxField** | `SkyFormField` wrapper around styled ComboBox with validation | **Done** |
-| **SkyNumericUpDown** | Decimal/integer with min/max, step, culture formatting | **Done** |
-| **SkyDateRangePicker** | Start/end date with presets (today, this week, custom) | **Done** |
-| **SkyValidationSummary** | Form-level error list; links to first invalid field | **Done** |
-| **SkyEmptyState** | Illustration + title + action for empty lists, grids, search | **Done** |
-| **SkyMaskedTextBox** | Phone, credit card, custom mask; pairs with `SkyFormField` | **Done** |
+| **SastrugiAutocomplete** | Typeahead with async `ItemsSource`, free text, FormField integration | **Done** |
+| **SastrugiComboBoxField** | `SastrugiFormField` wrapper around styled ComboBox with validation | **Done** |
+| **SastrugiNumericUpDown** | Decimal/integer with min/max, step, culture formatting | **Done** |
+| **SastrugiDateRangePicker** | Start/end date with presets (today, this week, custom) | **Done** |
+| **SastrugiValidationSummary** | Form-level error list; links to first invalid field | **Done** |
+| **SastrugiEmptyState** | Illustration + title + action for empty lists, grids, search | **Done** |
+| **SastrugiMaskedTextBox** | Phone, credit card, custom mask; pairs with `SastrugiFormField` | **Done** |
 
 ### P1 — Data presentation (beyond raw grid)
 
 | Control | Description | Status |
 |---------|-------------|--------|
-| **SkyDataPager** | Page size, first/prev/next/last, total count; binds to grid or list | **Done** |
-| **SkyPagination** | Generic pagination for any `ItemsSource` | **Done** |
-| **SkyKpiTile** | Metric card (value, delta, sparkline slot) for dashboards | **Done** |
-| **SkyLoadingOverlay** | Semi-transparent blocker over panel/window during async work | **Done** |
+| **SastrugiDataPager** | Page size, first/prev/next/last, total count; binds to grid or list | **Done** |
+| **SastrugiPagination** | Generic pagination for any `ItemsSource` | **Done** |
+| **SastrugiKpiTile** | Metric card (value, delta, sparkline slot) for dashboards | **Done** |
+| **SastrugiLoadingOverlay** | Semi-transparent blocker over panel/window during async work | **Done** |
 
 ### P1 — Dialogs and system integration
 
 | Feature | Description | Status |
 |---------|-------------|--------|
-| **SkyMessageBox** | Static `ShowAsync` API: info/warning/error/confirm; maps to `SkyDialogHost` | **Done** |
-| **SkyFilePicker** | Styled wrapper over Avalonia storage pickers; consistent API across platforms | **Done** |
-| **SkyClipboard** | Helper for copy/paste text and tabular data from grid selection | **Done** |
+| **SastrugiMessageBox** | Static `ShowAsync` API: info/warning/error/confirm; maps to `SastrugiDialogHost` | **Done** |
+| **SastrugiFilePicker** | Styled wrapper over Avalonia storage pickers; consistent API across platforms | **Done** |
+| **SastrugiClipboard** | Helper for copy/paste text and tabular data from grid selection | **Done** |
 
 ### P2 — Lists and trees (productivity)
 
@@ -169,13 +169,13 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 ### Per-control definition of done
 
 - Theme AXAML (all interaction states + disabled).
-- Demo page in `SkyUI.Demo`.
+- Demo page in `SastrugiUI.Demo`.
 - Headless or unit tests for open/close, validation, selection.
 - Accessibility: name, keyboard, `:focus-visible`.
 
 ### Exit criteria
 
-- **Settings sample app** built only from SkyUI packages: nav + form fields + save snackbar. **Done** (`samples/SettingsApp`)
+- **Settings sample app** built only from SastrugiUI packages: nav + form fields + save snackbar. **Done** (`samples/SettingsApp`)
 - **List-detail sample app**: split view + virtual grid or list + detail form. **Done** (`samples/CrudListDetail`)
 - Essentials catalog published on doc site with desktop/mobile applicability notes. **Partial** (SDK guide + topic pages; mobile guide added)
 
@@ -185,7 +185,7 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 **Status:** **Closed** (Tier A complete except docking, deferred to Phase 2.6). Tier B–E remain planned; use the tables below as the backlog.
 
-**Goal:** Expand Essentials toward IDE, creative, and admin tooling. **Tier A (except docking)** shipped in `SkyUI.Controls.Professional` with Sky theme, demo page, unit tests, and themed headless tests.
+**Goal:** Expand Essentials toward IDE, creative, and admin tooling. **Tier A (except docking)** shipped in `SastrugiUI.Controls.Professional` with Sastrugi theme, demo page, unit tests, and themed headless tests.
 
 **Legend:** `Done` · `In progress` · `Planned` · `Deferred`
 
@@ -193,80 +193,80 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 | Control | Desktop | Mobile | Priority | Status |
 |---------|:-------:|:------:|:--------:|--------|
-| **SkyPropertyGrid** | ✓ | ✓ | P0 | **Done** |
-| **SkyColorPicker** | ✓ | ✓ | P0 | **Done** |
-| **SkyRichTextBox** | ✓ | — | P0 | **Done** (markdown storage + toolbar + **live WYSIWYG preview**) |
-| **SkyImageViewer** | ✓ | ✓ | P0 | **Done** |
-| **SkyTreeView** | ✓ | ✓ | P0 | **Done** (explorer-style) |
-| **SkyTagEditor** | ✓ | ✓ | P0 | **Done** |
-| **SkyDualRangeSlider** | ✓ | ✓ | P0 | **Done** |
-| **SkyStepper** | ✓ | ✓ | P0 | **Done** |
-| **SkyWizard** | ✓ | ✓ | P0 | **Done** |
-| **SkyDockManager** / **SkyDockPanel** | ✓ | — | P1 | **Deferred** → Phase 2.6 |
-| **SkyDocumentWell** | ✓ | — | P1 | **Deferred** → Phase 2.6 |
+| **SastrugiPropertyGrid** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiColorPicker** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiRichTextBox** | ✓ | — | P0 | **Done** (markdown storage + toolbar + **live WYSIWYG preview**) |
+| **SastrugiImageViewer** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiTreeView** | ✓ | ✓ | P0 | **Done** (explorer-style) |
+| **SastrugiTagEditor** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiDualRangeSlider** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiStepper** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiWizard** | ✓ | ✓ | P0 | **Done** |
+| **SastrugiDockManager** / **SastrugiDockPanel** | ✓ | — | P1 | **Deferred** → Phase 2.6 |
+| **SastrugiDocumentWell** | ✓ | — | P1 | **Deferred** → Phase 2.6 |
 
 ### Tier B — Shell & command surfaces (wave 3B)
 
 | Control | Priority | Status |
 |---------|:--------:|--------|
-| **SkyCommandPalette** | P1 | **Done** |
-| **SkySplitButton** / **SkyDropDownButton** | P1 | **Done** |
-| **SkyNotificationCenter** | P1 | **Done** |
-| **SkyToolWindow** chrome | P2 | Planned |
-| **SkyRibbon** | P3 | Planned |
+| **SastrugiCommandPalette** | P1 | **Done** |
+| **SastrugiSplitButton** / **SastrugiDropDownButton** | P1 | **Done** |
+| **SastrugiNotificationCenter** | P1 | **Done** |
+| **SastrugiToolWindow** chrome | P2 | Planned |
+| **SastrugiRibbon** | P3 | Planned |
 
 ### Tier C — Data & visualization (extends Phase 4)
 
 | Control | Priority | Status |
 |---------|:--------:|--------|
-| **SkyChart** | P1 | Planned (Phase 4) |
-| **SkyGauge** | P2 | Planned |
-| **SkyScheduler** / **SkyCalendar** views | P2 | Planned (Phase 4c) |
-| **SkyGantt** | P2 | Planned |
-| **SkyKanban** | P2 | Planned |
-| **SkyTreeGrid** | P2 | Planned |
-| **SkyPivotTable** (lite) | P3 | Planned |
+| **SastrugiChart** | P1 | Planned (Phase 4) |
+| **SastrugiGauge** | P2 | Planned |
+| **SastrugiScheduler** / **SastrugiCalendar** views | P2 | Planned (Phase 4c) |
+| **SastrugiGantt** | P2 | Planned |
+| **SastrugiKanban** | P2 | Planned |
+| **SastrugiTreeGrid** | P2 | Planned |
+| **SastrugiPivotTable** (lite) | P3 | Planned |
 
 ### Tier D — Media & specialized (Pro / vertical)
 
 | Control | Priority | Status |
 |---------|:--------:|--------|
-| **SkyPdfViewer** | P2 | Planned |
-| **SkyFileBrowser** | P2 | Planned |
-| **SkyIconPicker** | P2 | Planned |
-| **SkyFontPicker** | P3 | Planned |
-| **SkyHotkeyEditor** | P2 | Planned |
-| **SkyLogViewer** | P2 | Planned |
-| **SkyDiffViewer** | P3 | Planned |
-| **SkyMap** (platform wrapper) | P3 | Planned |
-| **SkyCodeEditor** | P3 | Planned |
+| **SastrugiPdfViewer** | P2 | Planned |
+| **SastrugiFileBrowser** | P2 | Planned |
+| **SastrugiIconPicker** | P2 | Planned |
+| **SastrugiFontPicker** | P3 | Planned |
+| **SastrugiHotkeyEditor** | P2 | Planned |
+| **SastrugiLogViewer** | P2 | Planned |
+| **SastrugiDiffViewer** | P3 | Planned |
+| **SastrugiMap** (platform wrapper) | P3 | Planned |
+| **SastrugiCodeEditor** | P3 | Planned |
 
 ### Tier E — Mobile complements
 
 | Control | Priority | Status |
 |---------|:--------:|--------|
-| **SkyColorPicker** (compact sheet) | P1 | Planned (adaptive template) |
-| **SkyDateTimePicker** (combined) | P2 | Planned |
-| **SkyPhotoPicker** / **SkyCameraCapture** | P2 | Planned (platform services) |
-| **SkySignaturePad** | P3 | Planned |
-| **SkyBarcodeScanner** (wrapper) | P3 | Planned |
+| **SastrugiColorPicker** (compact sheet) | P1 | Planned (adaptive template) |
+| **SastrugiDateTimePicker** (combined) | P2 | Planned |
+| **SastrugiPhotoPicker** / **SastrugiCameraCapture** | P2 | Planned (platform services) |
+| **SastrugiSignaturePad** | P3 | Planned |
+| **SastrugiBarcodeScanner** (wrapper) | P3 | Planned |
 
 ### Phase 2.6 — Docking & document host (after 3A)
 
 | Control | Description | Status |
 |---------|-------------|--------|
-| **SkyDockManager** | Tool/document/float panes, layout persistence | **Done** (JSON incl. document shell; professional chrome) |
-| **SkyDockPanel** | Drop zones and splitter chrome | **Done** (zone tabs + resize grips) |
-| **SkyDocumentWell** | Tabbed documents, dirty state, reorder | **Done** (shell drag to left/right/bottom/float via `SkyDockManager`) |
+| **SastrugiDockManager** | Tool/document/float panes, layout persistence | **Done** (JSON incl. document shell; professional chrome) |
+| **SastrugiDockPanel** | Drop zones and splitter chrome | **Done** (zone tabs + resize grips) |
+| **SastrugiDocumentWell** | Tabbed documents, dirty state, reorder | **Done** (shell drag to left/right/bottom/float via `SastrugiDockManager`) |
 
 ### Exit criteria (Phase 2.5) — met
 
 | Criterion | Evidence |
 |-----------|----------|
-| Demo page **Professional** with MVVM | `SkyUI.Demo` → **Professional** (`ProfessionalDemo.axaml`, `ProfessionalDemoViewModel`) |
-| Automated tests | `tests/SkyUI.UnitTests/Professional/ProfessionalControlsTests.cs`; `tests/SkyUI.HeadlessTests/ProfessionalThemedHeadlessTests.cs` (Sky theme + template apply) |
-| Theme AXAML | `SkyUI.Themes.Sky/Themes/SkyDark/Controls/Professional.axaml` (merged in ContentFirstDark preset) |
-| Control catalog | Namespace `SkyUI.Controls.Professional` — property grid (grid lines, collapsible categories), color picker + selection dialog, image viewer, tree view, tag editor, dual range slider, rich text box, stepper (`SkyStepperChrome`), wizard |
+| Demo page **Professional** with MVVM | `SastrugiUI.Demo` → **Professional** (`ProfessionalDemo.axaml`, `ProfessionalDemoViewModel`) |
+| Automated tests | `tests/SastrugiUI.UnitTests/Professional/ProfessionalControlsTests.cs`; `tests/SastrugiUI.HeadlessTests/ProfessionalThemedHeadlessTests.cs` (Sastrugi theme + template apply) |
+| Theme AXAML | `SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Controls/Professional.axaml` (merged in ContentFirstDark preset) |
+| Control catalog | Namespace `SastrugiUI.Controls.Professional` — property grid (grid lines, collapsible categories), color picker + selection dialog, image viewer, tree view, tag editor, dual range slider, rich text box, stepper (`SastrugiStepperChrome`), wizard |
 
 **Phase 2.6 progress:** Docking v2 — document shell drag, layout JSON for tool + document placement, auto-collapse empty zones, IDE-style tabs and drop overlay. Remaining: split editors, cross-window float.
 
@@ -276,30 +276,30 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 ## Phase 3 — Mobile and adaptive UX (14–18 weeks)
 
-**Goal:** SkyUI works on **phone and tablet**, not only desktop with a narrow window.
+**Goal:** SastrugiUI works on **phone and tablet**, not only desktop with a narrow window.
 
-`SkyNavigationView` bottom mode and breakpoints exist; P0 mobile primitives are **in progress** with an iOS sample host. This phase makes mobile a first-class target.
+`SastrugiNavigationView` bottom mode and breakpoints exist; P0 mobile primitives are **in progress** with an iOS sample host. This phase makes mobile a first-class target.
 
 ### P0 — Platform matrix
 
 | Target | Deliverable | Status |
 |--------|-------------|--------|
-| **TFM matrix** | `net10.0-android`, `net10.0-ios`; browser WASM optional | **Partial** — `SkyUI.Demo.iOS` on `net10.0-ios`; Android todo |
-| **SkyUI.Demo.Mobile** | Phone + tablet sample (or adaptive single app) | **Done** (shared shell + four sections) |
+| **TFM matrix** | `net10.0-android`, `net10.0-ios`; browser WASM optional | **Partial** — `SastrugiUI.Demo.iOS` on `net10.0-ios`; Android todo |
+| **SastrugiUI.Demo.Mobile** | Phone + tablet sample (or adaptive single app) | **Done** (shared shell + four sections) |
 | **CI builds** | Android + iOS (or at least compile gate); manual test matrix doc | **Todo** |
-| **Package splitting** | `SkyUI.Data` / `SkyUI.Diagram` optional for WASM size | **Todo** |
+| **Package splitting** | `SastrugiUI.Data` / `SastrugiUI.Diagram` optional for WASM size | **Todo** |
 
 ### P0 — Mobile primitives (high value)
 
 | Control / API | Description | Status |
 |---------------|-------------|--------|
-| **SkySafeArea** | Per-edge safe-area padding from `IInsetsManager` | **Done** |
-| **SkySheetHost** / bottom sheet | Modal sheet from bottom with motion | **Done** (no snap heights / drag-to-dismiss yet) |
-| **SkyActionSheet** | Destructive/primary action list (iOS-style); dismiss via scrim/close completes with `null` | **Done** |
-| **SkyKeyboardInset** | Bottom padding when soft keyboard opens | **Done** |
-| **SkyTouchTarget** | Minimum 44×44 dp via attached property | **Done** |
-| **SkyFab** | Floating action button; position above safe area + bottom nav | **Done** |
-| **SkyPullToRefresh** | Wrapper control for scrollable content; `IsRefreshing` + `RefreshCommand` | **Done** |
+| **SastrugiSafeArea** | Per-edge safe-area padding from `IInsetsManager` | **Done** |
+| **SastrugiSheetHost** / bottom sheet | Modal sheet from bottom with motion | **Done** (no snap heights / drag-to-dismiss yet) |
+| **SastrugiActionSheet** | Destructive/primary action list (iOS-style); dismiss via scrim/close completes with `null` | **Done** |
+| **SastrugiKeyboardInset** | Bottom padding when soft keyboard opens | **Done** |
+| **SastrugiTouchTarget** | Minimum 44×44 dp via attached property | **Done** |
+| **SastrugiFab** | Floating action button; position above safe area + bottom nav | **Done** |
+| **SastrugiPullToRefresh** | Wrapper control for scrollable content; `IsRefreshing` + `RefreshCommand` | **Done** |
 
 ### P1 — Touch interaction policy
 
@@ -315,18 +315,18 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 | Feature | Description |
 |---------|-------------|
-| **Compact density auto** | Optional auto-switch to `SkyDensity.Compact` below tablet breakpoint |
+| **Compact density auto** | Optional auto-switch to `SastrugiDensity.Compact` below tablet breakpoint |
 | **Master-detail adaptive** | Split view on tablet/desktop; navigate push on phone |
-| **Sheet vs dialog** | `SkyDialogHost` uses full-screen sheet on narrow width |
+| **Sheet vs dialog** | `SastrugiDialogHost` uses full-screen sheet on narrow width |
 | **Typography scale** | Optional larger body/label on mobile |
 
 ### P2 — Platform services (thin wrappers)
 
 | Service | Description |
 |---------|-------------|
-| **ISkyShareService** | Share text/file via platform share sheet |
-| **ISkyHapticService** | Light feedback on confirm/delete (mobile) |
-| **ISkyBrowserService** | Open URL in system browser |
+| **ISastrugiShareService** | Share text/file via platform share sheet |
+| **ISastrugiHapticService** | Light feedback on confirm/delete (mobile) |
+| **ISastrugiBrowserService** | Open URL in system browser |
 | **Deep link hooks** | Document Avalonia app link integration (not in-library) |
 
 ### Exit criteria
@@ -341,7 +341,7 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 **Goal:** Mid-tier commercial data controls; deepen existing modules.
 
-### SkyVirtualDataGrid 2.0
+### SastrugiVirtualDataGrid 2.0
 
 | Feature | Description | Priority |
 |---------|-------------|----------|
@@ -352,7 +352,7 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 | Filtering | Filter row or header filters → `FilterDocument` | P1 |
 | Clipboard | Copy/paste TSV; optional fill-down | P1 |
 | Grouping | Group rows and summaries | P2 |
-| Export | CSV (existing), Excel, PDF via `ISkyDataGridExporter` | P1 |
+| Export | CSV (existing), Excel, PDF via `ISastrugiDataGridExporter` | P1 |
 | Touch | Horizontal scroll, column resize on touch, row select | P1 |
 | Accessibility | Full keyboard navigation; automation peers | P1 |
 
@@ -369,9 +369,9 @@ Phase 2 (original) navigation, forms, menus, pickers, layout, and feedback contr
 
 | Feature | Description | Approach |
 |---------|-------------|----------|
-| **SkyChart** | Line, bar, area for dashboards | Lightweight in-house or embed (e.g. LiveCharts2) |
-| **SkyGauge** | Radial/linear gauge for KPIs | Phase 4b |
-| **SkyScheduler** | Day/week/month calendar views | Reuse timeline rendering; Phase 4c |
+| **SastrugiChart** | Line, bar, area for dashboards | Lightweight in-house or embed (e.g. LiveCharts2) |
+| **SastrugiGauge** | Radial/linear gauge for KPIs | Phase 4b |
+| **SastrugiScheduler** | Day/week/month calendar views | Reuse timeline rendering; Phase 4c |
 
 ### Exit criteria
 
@@ -420,14 +420,14 @@ Use this when sequencing work across phases.
 | Priority | Item | Desktop | Mobile | Rationale |
 |----------|------|:-------:|:------:|-----------|
 | **P0** | CI, NuGet, GitHub Pages | ✓ | ✓ | Unblocks all adoption |
-| **P0** | `SkySplitView` + list-detail template | ✓ | ✓ | Every LOB app needs master-detail |
-| **P0** | `SkyCommandBar` + `SkyPageHeader` | ✓ | ✓ | App chrome beyond raw nav |
+| **P0** | `SastrugiSplitView` + list-detail template | ✓ | ✓ | Every LOB app needs master-detail |
+| **P0** | `SastrugiCommandBar` + `SastrugiPageHeader` | ✓ | ✓ | App chrome beyond raw nav |
 | **P0** | Autocomplete, numeric, date range, masked input | ✓ | ✓ | Forms in real apps |
-| **P0** | `SkyMessageBox` + `SkyEmptyState` | ✓ | ✓ | Polish users expect |
-| **P0** | Safe area + bottom sheet + keyboard inset | — | ✓ | **Partial** — shipped in `SkyUI`; see [mobile.md](mobile.md) |
-| **P0** | Mobile demo app + CI compile | — | ✓ | **Partial** — `SkyUI.Demo.Mobile` + iOS host; CI todo |
+| **P0** | `SastrugiMessageBox` + `SastrugiEmptyState` | ✓ | ✓ | Polish users expect |
+| **P0** | Safe area + bottom sheet + keyboard inset | — | ✓ | **Partial** — shipped in `SastrugiUI`; see [mobile.md](mobile.md) |
+| **P0** | Mobile demo app + CI compile | — | ✓ | **Partial** — `SastrugiUI.Demo.Mobile` + iOS host; CI todo |
 | **P1** | Grid 2.0 (resize, multi-select, async paging) | ✓ | ✓ | Data apps |
-| **P1** | `SkyDataPager`, `SkyDrawer`, file picker | ✓ | ✓ | Common workflows |
+| **P1** | `SastrugiDataPager`, `SastrugiDrawer`, file picker | ✓ | ✓ | Common workflows |
 | **P1** | Touch target policy + pull-to-refresh | — | ✓ | Mobile list apps |
 | **P2** | Charts / KPI tiles | ✓ | ✓ | Dashboards |
 | **P2** | Diagram zoom/undo/routers | ✓ | ✓ | Differentiator |

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gap analysis · SkyUI</title>
+  <title>Gap analysis · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,10 +126,10 @@
           <header class="doc-header">
             <h1>Gap analysis</h1>
           </header>
-          <div class="doc-body"><p>This document compares the <a href="current-state.html">current state</a> of SkyUI against expectations for a <strong>commercial-grade, multiplatform UI toolkit</strong>. Benchmarks are used conceptually: enterprise desktop suites (Telerik, DevExpress, Syncfusion), design systems (Fluent UI, Material), and cross-platform frameworks (Qt Quick Controls, Flutter).</p>
+          <div class="doc-body"><p>This document compares the <a href="current-state.html">current state</a> of SastrugiUI against expectations for a <strong>commercial-grade, multiplatform UI toolkit</strong>. Benchmarks are used conceptually: enterprise desktop suites (Telerik, DevExpress, Syncfusion), design systems (Fluent UI, Material), and cross-platform frameworks (Qt Quick Controls, Flutter).</p>
 <h2 id="executive-summary">Executive summary</h2>
-<p>SkyUI is a <strong>young Avalonia control library</strong> with a <strong>cohesive dark theme</strong> and <strong>several advanced, well-architected controls</strong> (virtual grid, filter editor, diagram, tree checklist, video timeline). It is <strong>not yet</strong> a full commercial toolkit: missing product infrastructure (tests, CI, NuGet, API docs), <strong>unproven mobile and web targets</strong>, and a <strong>narrow essential control catalog</strong> relative to line-of-business needs.</p>
-<p>A credible commercial position: <strong>Avalonia multiplatform + Sky design system + data/diagram/media Pro tier</strong>, rather than a custom rendering stack.</p>
+<p>SastrugiUI is a <strong>young Avalonia control library</strong> with a <strong>cohesive dark theme</strong> and <strong>several advanced, well-architected controls</strong> (virtual grid, filter editor, diagram, tree checklist, video timeline). It is <strong>not yet</strong> a full commercial toolkit: missing product infrastructure (tests, CI, NuGet, API docs), <strong>unproven mobile and web targets</strong>, and a <strong>narrow essential control catalog</strong> relative to line-of-business needs.</p>
+<p>A credible commercial position: <strong>Avalonia multiplatform + Sastrugi design system + data/diagram/media Pro tier</strong>, rather than a custom rendering stack.</p>
 <hr>
 <h2 id="platform-and-adaptive-ux">1. Platform and adaptive UX</h2>
 <table class="table">
@@ -142,11 +142,11 @@
 <tbody>
 <tr>
 <td>Mobile partially addressed</td>
-<td><code>SkySafeArea</code>, <code>SkyKeyboardInset</code>, <code>SkyTouchTarget</code>, <code>SkyActionSheet</code>, and <code>SkySheetHost</code> ship in <code>SkyUI</code> with dismiss/concurrency hardening; desktop <strong>Mobile</strong> gallery page and <code>SkyUI.Demo.iOS</code> (<code>net10.0-ios</code>) exist. Android, browser WASM, CI matrix, and on-device validation are still missing.</td>
+<td><code>SastrugiSafeArea</code>, <code>SastrugiKeyboardInset</code>, <code>SastrugiTouchTarget</code>, <code>SastrugiActionSheet</code>, and <code>SastrugiSheetHost</code> ship in <code>SastrugiUI</code> with dismiss/concurrency hardening; desktop <strong>Mobile</strong> gallery page and <code>SastrugiUI.Demo.iOS</code> (<code>net10.0-ios</code>) exist. Android, browser WASM, CI matrix, and on-device validation are still missing.</td>
 </tr>
 <tr>
 <td>Adaptive primitives partial</td>
-<td><code>SkyBreakpoint</code>, <code>SkyNavigationView</code> bottom mode, and responsive layout controls exist; compact density auto-switch, sheet-vs-dialog on narrow width, and documented touch policies are incomplete.</td>
+<td><code>SastrugiBreakpoint</code>, <code>SastrugiNavigationView</code> bottom mode, and responsive layout controls exist; compact density auto-switch, sheet-vs-dialog on narrow width, and documented touch policies are incomplete.</td>
 </tr>
 <tr>
 <td>No platform services layer</td>
@@ -157,7 +157,7 @@
 <p><strong>Impact:</strong> Cannot credibly market as “multiplatform” until build matrix, sample apps, and input policies exist for at least iOS, Android, and browser (WASM).</p>
 <hr>
 <h2 id="component-catalog-breadth">2. Component catalog breadth</h2>
-<p>SkyUI is <strong>strong in data/diagram/media</strong> and <strong>thin on everyday app UI</strong>.</p>
+<p>SastrugiUI is <strong>strong in data/diagram/media</strong> and <strong>thin on everyday app UI</strong>.</p>
 <h3 id="missing-or-incomplete-typical-commercial-expectation">Missing or incomplete (typical commercial expectation)</h3>
 <table class="table">
 <thead>
@@ -185,7 +185,7 @@
 </tr>
 <tr>
 <td>Menus</td>
-<td>Context menu, menubar, overflow — Sky-styled and keyboard-complete</td>
+<td>Context menu, menubar, overflow — Sastrugi-styled and keyboard-complete</td>
 </tr>
 <tr>
 <td>Data display</td>
@@ -197,11 +197,11 @@
 </tr>
 </tbody>
 </table>
-<p>Many primitives are <strong>styled Avalonia controls</strong> in the Spotify theme but lack a <strong>unified Sky API</strong> (<code>Sky*</code> controls or documented <code>sky</code> style contract).</p>
+<p>Many primitives are <strong>styled Avalonia controls</strong> in the Spotify theme but lack a <strong>unified Sastrugi API</strong> (<code>Sastrugi*</code> controls or documented <code>sastrugi</code> style contract).</p>
 <p><strong>Impact:</strong> Adopters must assemble app chrome from raw Avalonia or fork theme XAML.</p>
 <hr>
 <h2 id="data-grid-and-filtering">3. Data grid and filtering</h2>
-<h3 id="skyvirtualdatagrid-gaps">SkyVirtualDataGrid — gaps</h3>
+<h3 id="skyvirtualdatagrid-gaps">SastrugiVirtualDataGrid — gaps</h3>
 <table class="table">
 <thead>
 <tr>
@@ -332,7 +332,7 @@
 <tbody>
 <tr>
 <td>Token model</td>
-<td><code>Spotify*</code> resource keys; no semantic <code>SkyToken</code> layer decoupled from one brand</td>
+<td><code>Spotify*</code> resource keys; no semantic <code>SastrugiToken</code> layer decoupled from one brand</td>
 </tr>
 <tr>
 <td>Themes</td>
@@ -352,11 +352,11 @@
 </tr>
 <tr>
 <td>Density</td>
-<td>Comfortable / compact via <code>SkyDensity</code> and <code>SkyDensityTokens.axaml</code></td>
+<td>Comfortable / compact via <code>SastrugiDensity</code> and <code>SastrugiDensityTokens.axaml</code></td>
 </tr>
 <tr>
 <td>Legal / brand</td>
-<td>Spotify-inspired DESIGN.md and naming may limit commercial positioning; need Sky-native design language</td>
+<td>Spotify-inspired DESIGN.md and naming may limit commercial positioning; need Sastrugi-native design language</td>
 </tr>
 </tbody>
 </table>
@@ -425,7 +425,7 @@
 </tr>
 <tr>
 <td>Legal / brand</td>
-<td>Sky-branded public API (<code>sky</code>, <code>Sky*</code>); ContentFirstDark preset; legacy Spotify paths aliased — see <a href="rename-strategy.html">rename-strategy.md</a></td>
+<td>Sastrugi-branded public API (<code>sastrugi</code>, <code>Sastrugi*</code>); ContentFirstDark preset; legacy Spotify paths aliased — see <a href="rename-strategy.html">rename-strategy.md</a></td>
 </tr>
 <tr>
 <td>Third-party fonts</td>
@@ -462,12 +462,12 @@
 <tr>
 <td>P0</td>
 <td>Mobile: safe area, bottom sheet, keyboard inset, touch targets</td>
-<td><strong>Partial</strong> — primitives in <code>SkyUI</code>; see <a href="mobile.html">mobile.md</a></td>
+<td><strong>Partial</strong> — primitives in <code>SastrugiUI</code>; see <a href="mobile.html">mobile.md</a></td>
 </tr>
 <tr>
 <td>P0</td>
 <td>Mobile demo + CI compile matrix</td>
-<td><strong>Partial</strong> — <code>SkyUI.Demo.Mobile</code> + <code>SkyUI.Demo.iOS</code>; CI gate still todo</td>
+<td><strong>Partial</strong> — <code>SastrugiUI.Demo.Mobile</code> + <code>SastrugiUI.Demo.iOS</code>; CI gate still todo</td>
 </tr>
 <tr>
 <td>P1</td>
@@ -513,7 +513,7 @@
 </tr>
 <tr>
 <td>WASM bundle size</td>
-<td>Optional packages (<code>SkyUI.Data</code>, <code>SkyUI.Diagram</code>), trimming, lazy load</td>
+<td>Optional packages (<code>SastrugiUI.Data</code>, <code>SastrugiUI.Diagram</code>), trimming, lazy load</td>
 </tr>
 <tr>
 <td>Scope vs large vendors</td>
@@ -537,7 +537,7 @@
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 
@@ -567,7 +567,7 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#skyvirtualdatagrid-gaps">SkyVirtualDataGrid — gaps</a>
+                          <a href="#skyvirtualdatagrid-gaps">SastrugiVirtualDataGrid — gaps</a>
                         </li>
                         
                         <li class="toc-h3">

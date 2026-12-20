@@ -62,8 +62,8 @@ html = f"""<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SkyUI — Cross-platform UI library for .NET on Avalonia</title>
-  <meta name="description" content="SkyUI is a cross-platform UI library for .NET built on Avalonia 12 — design system, essentials controls, data grid, and diagram modules.">
+  <title>SastrugiUI — Cross-platform UI library for .NET on Avalonia</title>
+  <meta name="description" content="SastrugiUI is a cross-platform UI library for .NET built on Avalonia 12 — design system, essentials controls, data grid, and diagram modules.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -72,7 +72,7 @@ html = f"""<!DOCTYPE html>
 <body>
   <div class="site">
     <header class="topbar">
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="#overview">Overview</a>
         <a href="#quick-start">Quick start</a>
@@ -81,7 +81,7 @@ html = f"""<!DOCTYPE html>
         <a href="#showcase">Screenshots</a>
         <a href="#prog-theme">Programming</a>
         <a href="#docs">Docs</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </header>
 
@@ -91,7 +91,7 @@ html = f"""<!DOCTYPE html>
 
         <footer class="site-footer">
           <p>
-            <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">SkyUI on GitHub</a>
+            <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">SastrugiUI on GitHub</a>
             · <a href="https://avaloniaui.net/" target="_blank" rel="noopener">Avalonia</a>
             · <a href="https://hoihky.github.io/" target="_blank" rel="noopener">Hoi Kwan Yeung</a>
           </p>

@@ -1,0 +1,276 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls">
+  <ControlTheme x:Key="{x:Type controls:SastrugiAlert}" TargetType="controls:SastrugiAlert">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="4">
+              <TextBlock Name="PART_Title"
+                         Text="{TemplateBinding Title}"
+                         FontWeight="Bold"
+                         FontSize="14"
+                         Foreground="{TemplateBinding Foreground}"
+                         IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Name="PART_Message"
+                         Text="{TemplateBinding Message}"
+                         FontSize="14"
+                         TextWrapping="Wrap"
+                         Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+            </StackPanel>
+            <Button Name="PART_CloseButton"
+                    Grid.Column="1"
+                    Classes="sastrugi sastrugi-subtle"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Top"
+                    Content="×"
+                    FontSize="18"
+                    IsVisible="{TemplateBinding IsCloseable}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiBanner}" TargetType="controls:SastrugiBanner">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="0,0,0,1" />
+    <Setter Property="Padding" Value="16,12" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                Padding="{TemplateBinding Padding}"
+                IsVisible="{TemplateBinding IsOpen}">
+          <Grid ColumnDefinitions="*,Auto,Auto">
+            <StackPanel Spacing="4">
+              <TextBlock Text="{TemplateBinding Title}"
+                         FontWeight="Bold"
+                         FontSize="14"
+                         Foreground="{TemplateBinding Foreground}"
+                         IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <TextBlock Text="{TemplateBinding Message}"
+                         FontSize="14"
+                         TextWrapping="Wrap"
+                         Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+            </StackPanel>
+            <ContentPresenter Name="PART_ActionHost"
+                              Grid.Column="1"
+                              Content="{TemplateBinding ActionContent}"
+                              Margin="12,0,0,0"
+                              VerticalAlignment="Center" />
+            <Button Name="PART_CloseButton"
+                    Grid.Column="2"
+                    Classes="sastrugi sastrugi-subtle"
+                    Width="28"
+                    Height="28"
+                    Padding="0"
+                    Margin="8,0,0,0"
+                    VerticalAlignment="Center"
+                    Content="×"
+                    FontSize="18"
+                    IsVisible="{TemplateBinding IsCloseable}" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiSkeleton}" TargetType="controls:SastrugiSkeleton">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="ClipToBounds" Value="True" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Width="{TemplateBinding Width}"
+                Height="{TemplateBinding Height}"
+                MinHeight="{TemplateBinding MinHeight}"
+                Opacity="0.55" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiProgressRing}" TargetType="controls:SastrugiProgressRing">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel Width="{TemplateBinding Width}"
+               Height="{TemplateBinding Height}"
+               MinWidth="{TemplateBinding MinWidth}"
+               MinHeight="{TemplateBinding MinHeight}" />
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiSnackbarBar}" TargetType="controls:SastrugiSnackbarBar">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="{DynamicResource SastrugiFeedbackBorderThickness}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="12,10" />
+    <Setter Property="Margin" Value="0,0,0,8" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{DynamicResource SastrugiFeedbackBorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                Padding="{TemplateBinding Padding}"
+                Margin="{TemplateBinding Margin}"
+                BoxShadow="{DynamicResource SastrugiElevation2}">
+          <TextBlock Text="{TemplateBinding Message}"
+                     FontSize="14"
+                     TextWrapping="Wrap"
+                     Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiSnackbarHost}" TargetType="controls:SastrugiSnackbarHost">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Bottom" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <ItemsControl Name="PART_ItemsHost"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Bottom"
+                      Margin="16,0,16,16"
+                      MaxWidth="480">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Spacing="0" />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="controls:SastrugiSnackbarMessage">
+              <controls:SastrugiSnackbarBar Message="{Binding Message}" Variant="{Binding Variant}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiSheetHost}" TargetType="controls:SastrugiSheetHost">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Panel Name="PART_Overlay"
+                 Background="{DynamicResource SastrugiScrimBrush}"
+                 IsVisible="False"
+                 IsHitTestVisible="False">
+            <Border Name="PART_SheetPanel"
+                    VerticalAlignment="Bottom"
+                    HorizontalAlignment="Stretch"
+                    Margin="0"
+                    Padding="20,16"
+                    Background="{DynamicResource SastrugiSurfaceElevatedBrush}"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                    BorderThickness="{DynamicResource SastrugiFeedbackBorderThickness}"
+                    CornerRadius="{DynamicResource SastrugiRadiusComfortable}, {DynamicResource SastrugiRadiusComfortable}, 0, 0"
+                    BoxShadow="{DynamicResource SastrugiElevation2}">
+              <StackPanel Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{TemplateBinding Title}"
+                             Classes="sastrugi-feature-heading"
+                             IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <Button Name="PART_CloseButton"
+                          Grid.Column="1"
+                          Classes="sastrugi sastrugi-subtle"
+                          Width="28"
+                          Height="28"
+                          Padding="0"
+                          Content="×"
+                          FontSize="18" />
+                </Grid>
+                <ContentPresenter Content="{TemplateBinding SheetContent}" />
+              </StackPanel>
+            </Border>
+          </Panel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDialogHost}" TargetType="controls:SastrugiDialogHost">
+    <Setter Property="IsHitTestVisible" Value="False" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Panel Name="PART_Overlay"
+                 Background="{DynamicResource SastrugiScrimBrush}"
+                 IsVisible="False"
+                 IsHitTestVisible="False">
+            <Border Name="PART_DialogPanel"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    MinWidth="320"
+                    MaxWidth="480"
+                    Margin="24"
+                    Padding="20"
+                    Background="{DynamicResource SastrugiSurfaceBrush}"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                    BorderThickness="{DynamicResource SastrugiFeedbackBorderThickness}"
+                    CornerRadius="{DynamicResource SastrugiRadiusComfortable}"
+                    BoxShadow="{DynamicResource SastrugiElevation2}">
+              <StackPanel Spacing="16">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Text="{TemplateBinding Title}"
+                             Classes="sastrugi-feature-heading"
+                             IsVisible="{Binding Title, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <Button Name="PART_CloseButton"
+                          Grid.Column="1"
+                          Classes="sastrugi sastrugi-subtle"
+                          Width="28"
+                          Height="28"
+                          Padding="0"
+                          Content="×"
+                          FontSize="18" />
+                </Grid>
+                <ContentPresenter Content="{TemplateBinding DialogContent}" />
+                <StackPanel Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Spacing="8">
+                  <Button Name="PART_SecondaryButton"
+                          Classes="sastrugi sastrugi-outlined"
+                          Content="{TemplateBinding SecondaryButtonText}"
+                          IsVisible="{Binding SecondaryButtonText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                  <Button Name="PART_PrimaryButton"
+                          Classes="sastrugi sastrugi-primary"
+                          Content="{TemplateBinding PrimaryButtonText}"
+                          IsVisible="{Binding PrimaryButtonText, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Panel>
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

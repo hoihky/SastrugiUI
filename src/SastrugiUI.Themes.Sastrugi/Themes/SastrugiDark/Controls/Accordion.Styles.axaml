@@ -1,0 +1,12 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="controls|SastrugiAccordionItem:expanded /template/ TextBlock#PART_Chevron">
+    <Setter Property="RenderTransform">
+      <RotateTransform Angle="90" />
+    </Setter>
+  </Style>
+  <Style Selector="controls|SastrugiAccordionItem:pointerover /template/ ToggleButton#PART_HeaderToggle">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+</Styles>

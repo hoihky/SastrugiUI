@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using SkyUI.Samples.SettingsApp.Services;
-using SkyUI.Samples.SettingsApp.ViewModels;
+using SastrugiUI.Samples.SettingsApp.Services;
+using SastrugiUI.Samples.SettingsApp.ViewModels;
 
-namespace SkyUI.Samples.SettingsApp.Composition;
+namespace SastrugiUI.Samples.SettingsApp.Composition;
 
 /// <summary>Composition root for the settings sample (dependency inversion).</summary>
 public static class ServiceCollectionExtensions

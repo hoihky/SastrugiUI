@@ -1,0 +1,72 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="controls|SastrugiNavigationView /template/ Border#PART_SideNavHost">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Width" Duration="{DynamicResource SastrugiMotionDurationMedium}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="controls|SastrugiNavigationView /template/ ContentPresenter#PART_Content">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{DynamicResource SastrugiMotionDurationFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <!-- Compact sidebar: icon-only -->
+  <Style Selector="controls|SastrugiNavigationView:compact ListBox.sastrugi-nav ListBoxItem TextBlock.sastrugi-nav-link">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Bottom navigation bar -->
+  <Style Selector="ListBox.sastrugi-bottom-nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="ItemsPanel">
+      <ItemsPanelTemplate>
+        <StackPanel Orientation="Horizontal" Spacing="0" />
+      </ItemsPanelTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.sastrugi-bottom-nav ListBoxItem">
+    <Setter Property="MinWidth" Value="72" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Padding" Value="8,6" />
+  </Style>
+
+  <!-- Breadcrumb: hide separator before first segment -->
+  <Style Selector="controls|SastrugiBreadcrumb > ContentPresenter:first-child TextBlock.sastrugi-breadcrumb-sep">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+
+  <!-- Pill tab strip -->
+  <Style Selector="controls|SastrugiTabView">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="controls|SastrugiTabView TabItem">
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Margin" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="controls|SastrugiTabView TabItem:pointerover:not(:selected)">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiTabView TabItem:selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+</Styles>

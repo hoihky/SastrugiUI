@@ -1,0 +1,23 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard">
+  <!-- Comfortable density (default). Compact overrides via SastrugiThemeProperties.Density on Application. -->
+  <Thickness x:Key="SastrugiDensityButtonPadding">16,8</Thickness>
+  <sys:Double x:Key="SastrugiDensityButtonMinHeight">40</sys:Double>
+  <Thickness x:Key="SastrugiDensityNavPillPadding">32,12</Thickness>
+  <sys:Double x:Key="SastrugiDensityNavPillMinHeight">48</sys:Double>
+  <Thickness x:Key="SastrugiDensityFieldPadding">16,12</Thickness>
+  <sys:Double x:Key="SastrugiDensityFieldMinHeight">44</sys:Double>
+  <Thickness x:Key="SastrugiDensityComboPadding">16,10</Thickness>
+  <sys:Double x:Key="SastrugiDensityComboMinHeight">44</sys:Double>
+  <Thickness x:Key="SastrugiDensityListItemPadding">12,10</Thickness>
+  <sys:Double x:Key="SastrugiDensityListItemMinHeight">36</sys:Double>
+  <Thickness x:Key="SastrugiDensityNavItemPadding">12,10</Thickness>
+  <Thickness x:Key="SastrugiDensityMenuItemPadding">12,10</Thickness>
+  <Thickness x:Key="SastrugiDensityPickerPadding">14,12,0,12</Thickness>
+  <sys:Double x:Key="SastrugiDensityPickerMinHeight">44</sys:Double>
+  <Thickness x:Key="SastrugiDensityListBoxPadding">4</Thickness>
+  <sys:Double x:Key="SastrugiDensityToggleMinHeight">38</sys:Double>
+  <sys:Double x:Key="SastrugiDensityPlaySize">56</sys:Double>
+  <Thickness x:Key="SastrugiDensityPlayPadding">12</Thickness>
+</ResourceDictionary>

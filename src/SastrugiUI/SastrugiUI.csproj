@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0</TargetFrameworks>
+    <RootNamespace>SastrugiUI</RootNamespace>
+    <AssemblyName>SastrugiUI</AssemblyName>
+    <Description>SastrugiUI essentials controls and default theme integration hooks.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SastrugiUI.Core\SastrugiUI.Core.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Icons\SastrugiUI.Icons.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SastrugiUI.UnitTests" />
+    <InternalsVisibleTo Include="SastrugiUI.HeadlessTests" />
+  </ItemGroup>
+
+</Project>

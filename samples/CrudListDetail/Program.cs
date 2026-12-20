@@ -1,8 +1,8 @@
 using Avalonia;
-using SkyUI.Fonts;
+using SastrugiUI.Fonts;
 using System;
 
-namespace SkyUI.Samples.CrudListDetail;
+namespace SastrugiUI.Samples.CrudListDetail;
 
 internal static class Program
 {
@@ -13,6 +13,6 @@ internal static class Program
     public static AppBuilder BuildAvaloniaApp()
         => AppBuilder.Configure<App>()
             .UsePlatformDetect()
-            .ConfigureSkyFonts()
+            .ConfigureSastrugiFonts()
             .LogToTrace();
 }

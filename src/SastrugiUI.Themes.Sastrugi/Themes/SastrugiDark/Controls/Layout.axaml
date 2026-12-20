@@ -1,0 +1,84 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls">
+  <ControlTheme x:Key="{x:Type controls:SastrugiCard}" TargetType="controls:SastrugiCard">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardGradientBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Root"
+                Background="{TemplateBinding Background}"
+                BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                CornerRadius="{TemplateBinding CornerRadius}"
+                BoxShadow="{DynamicResource SastrugiElevation1}">
+          <StackPanel>
+            <ContentPresenter Name="PART_HeaderPresenter"
+                              Content="{TemplateBinding Header}"
+                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                              Margin="16,16,16,8"
+                              IsVisible="{Binding Header, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+            <ContentPresenter Name="PART_ContentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                              Margin="{TemplateBinding Padding}" />
+            <ContentPresenter Name="PART_FooterPresenter"
+                              Content="{TemplateBinding Footer}"
+                              ContentTemplate="{TemplateBinding FooterTemplate}"
+                              Margin="16,8,16,16"
+                              IsVisible="{Binding Footer, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static ObjectConverters.IsNotNull}}" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDivider}" TargetType="controls:SastrugiDivider">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="20" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Panel>
+          <Grid Name="PART_HorizontalRoot"
+                ColumnDefinitions="*,Auto,*"
+                VerticalAlignment="Center">
+            <Border Grid.Column="0"
+                    Height="1"
+                    Background="{DynamicResource SastrugiBorderBrush}"
+                    VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Text="{TemplateBinding Text}"
+                       Margin="12,0"
+                       VerticalAlignment="Center"
+                       Foreground="{TemplateBinding Foreground}"
+                       IsVisible="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+            <Border Grid.Column="2"
+                    Height="1"
+                    Background="{DynamicResource SastrugiBorderBrush}"
+                    VerticalAlignment="Center" />
+          </Grid>
+          <Border Name="PART_VerticalRoot"
+                  Width="1"
+                  HorizontalAlignment="Center"
+                  Background="{DynamicResource SastrugiBorderBrush}" />
+        </Panel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiExpander}"
+                TargetType="controls:SastrugiExpander"
+                BasedOn="{StaticResource {x:Type Expander}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiResponsiveGrid}"
+                TargetType="controls:SastrugiResponsiveGrid">
+    <Setter Property="Background" Value="Transparent" />
+  </ControlTheme>
+</ResourceDictionary>

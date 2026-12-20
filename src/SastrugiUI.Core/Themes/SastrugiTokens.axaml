@@ -1,0 +1,120 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard">
+  <!--
+    Semantic design tokens. Requires a palette dictionary merged first (see SastrugiPalette.Dark.axaml).
+    Palette slot keys: SastrugiPaletteKeys in SastrugiUI.Core.Theming.
+  -->
+
+  <!-- region: semantic color brushes -->
+  <SolidColorBrush x:Key="SastrugiBackgroundBrush" Color="{StaticResource SastrugiPaletteBackground}" />
+  <SolidColorBrush x:Key="SastrugiSurfaceBrush" Color="{StaticResource SastrugiPaletteSurface}" />
+  <SolidColorBrush x:Key="SastrugiSurfaceElevatedBrush" Color="{StaticResource SastrugiPaletteSurfaceElevated}" />
+  <SolidColorBrush x:Key="SastrugiCardBrush" Color="{StaticResource SastrugiPaletteCard}" />
+  <SolidColorBrush x:Key="SastrugiCardMidBrush" Color="{StaticResource SastrugiPaletteCardMid}" />
+  <SolidColorBrush x:Key="SastrugiTextPrimaryBrush" Color="{StaticResource SastrugiPaletteTextPrimary}" />
+  <SolidColorBrush x:Key="SastrugiTextSecondaryBrush" Color="{StaticResource SastrugiPaletteTextSecondary}" />
+  <SolidColorBrush x:Key="SastrugiTextSecondaryBrightBrush" Color="{StaticResource SastrugiPaletteTextSecondaryBright}" />
+  <SolidColorBrush x:Key="SastrugiTextLightBrush" Color="{StaticResource SastrugiPaletteTextLight}" />
+  <SolidColorBrush x:Key="SastrugiAccentBrush" Color="{StaticResource SastrugiPaletteAccent}" />
+  <SolidColorBrush x:Key="SastrugiAccentPressedBrush" Color="{StaticResource SastrugiPaletteAccentPressed}" />
+  <SolidColorBrush x:Key="SastrugiOnAccentBrush" Color="{StaticResource SastrugiPaletteOnAccent}" />
+  <SolidColorBrush x:Key="SastrugiDangerBrush" Color="{StaticResource SastrugiPaletteDanger}" />
+  <SolidColorBrush x:Key="SastrugiWarningBrush" Color="{StaticResource SastrugiPaletteWarning}" />
+  <SolidColorBrush x:Key="SastrugiInfoBrush" Color="{StaticResource SastrugiPaletteInfo}" />
+  <SolidColorBrush x:Key="SastrugiBorderBrush" Color="{StaticResource SastrugiPaletteBorder}" />
+  <SolidColorBrush x:Key="SastrugiBorderStrongBrush" Color="{StaticResource SastrugiPaletteBorderStrong}" />
+  <SolidColorBrush x:Key="SastrugiSeparatorBrush" Color="{StaticResource SastrugiPaletteSeparator}" />
+  <SolidColorBrush x:Key="SastrugiHoverTintBrush" Color="{StaticResource SastrugiPaletteHoverTint}" />
+  <SolidColorBrush x:Key="SastrugiListHoverBrush" Color="{StaticResource SastrugiPaletteListHover}" />
+  <SolidColorBrush x:Key="SastrugiSelectedTintBrush" Color="{StaticResource SastrugiPaletteSelectedTint}" />
+  <SolidColorBrush x:Key="SastrugiSelectedBorderBrush" Color="{StaticResource SastrugiPaletteSelectedBorder}" />
+  <SolidColorBrush x:Key="SastrugiDisabledForegroundBrush" Color="{StaticResource SastrugiPaletteDisabledForeground}" />
+  <SolidColorBrush x:Key="SastrugiDisabledBorderBrush" Color="{StaticResource SastrugiPaletteDisabledBorder}" />
+  <SolidColorBrush x:Key="SastrugiAvatarFallbackBrush" Color="{StaticResource SastrugiPaletteAvatarFallback}" />
+  <SolidColorBrush x:Key="SastrugiBadgeNeutralBrush" Color="{StaticResource SastrugiPaletteBadgeNeutral}" />
+  <SolidColorBrush x:Key="SastrugiLightPillBrush" Color="{StaticResource SastrugiPaletteLightPill}" />
+  <SolidColorBrush x:Key="SastrugiLightPillTextBrush" Color="{StaticResource SastrugiPaletteLightPillText}" />
+  <SolidColorBrush x:Key="SastrugiFocusRingBrush" Color="{StaticResource SastrugiPaletteFocusRing}" />
+  <SolidColorBrush x:Key="SastrugiScrimBrush" Color="{StaticResource SastrugiPaletteScrim}" />
+  <Thickness x:Key="SastrugiFocusRingThickness">2</Thickness>
+  <Thickness x:Key="SastrugiFeedbackBorderThickness">1</Thickness>
+  <sys:Double x:Key="SastrugiIconSizeSmall">16</sys:Double>
+  <sys:Double x:Key="SastrugiIconSizeMedium">20</sys:Double>
+  <sys:Double x:Key="SastrugiIconSizeLarge">24</sys:Double>
+  <!-- endregion -->
+
+  <!-- region: spacing (8px base unit) -->
+  <sys:Double x:Key="SastrugiSpaceUnit">8</sys:Double>
+  <sys:Double x:Key="SastrugiSpace0">0</sys:Double>
+  <sys:Double x:Key="SastrugiSpace1Px">1</sys:Double>
+  <sys:Double x:Key="SastrugiSpace2Px">2</sys:Double>
+  <sys:Double x:Key="SastrugiSpace3Px">3</sys:Double>
+  <sys:Double x:Key="SastrugiSpace4Px">4</sys:Double>
+  <sys:Double x:Key="SastrugiSpace5Px">5</sys:Double>
+  <sys:Double x:Key="SastrugiSpace6Px">6</sys:Double>
+  <sys:Double x:Key="SastrugiSpace8Px">8</sys:Double>
+  <sys:Double x:Key="SastrugiSpace10Px">10</sys:Double>
+  <sys:Double x:Key="SastrugiSpace12Px">12</sys:Double>
+  <sys:Double x:Key="SastrugiSpace14Px">14</sys:Double>
+  <sys:Double x:Key="SastrugiSpace15Px">15</sys:Double>
+  <sys:Double x:Key="SastrugiSpace16Px">16</sys:Double>
+  <sys:Double x:Key="SastrugiSpace20Px">20</sys:Double>
+  <sys:Double x:Key="SastrugiSpaceHalf">4</sys:Double>
+  <sys:Double x:Key="SastrugiSpace1">8</sys:Double>
+  <sys:Double x:Key="SastrugiSpace2">16</sys:Double>
+  <sys:Double x:Key="SastrugiSpace3">24</sys:Double>
+  <!-- endregion -->
+
+  <!-- region: corner radius (CornerRadius for control properties; uniform radius per token) -->
+  <CornerRadius x:Key="SastrugiRadiusMinimal">2</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusSubtle">4</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusStandard">8</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusComfortable">12</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusMedium">14</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusLarge">100</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusPill">500</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusFull">9999</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusCircle">9999</CornerRadius>
+  <!-- endregion -->
+
+  <!-- region: elevation (BoxShadows for Border.BoxShadow) -->
+  <BoxShadows x:Key="SastrugiElevation0">0 0 0 0 #00000000</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevation1">0 4 20 0 #40000000, 0 1 0 0 #20FFFFFF</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevation2">0 12 40 0 #66000000, 0 4 16 0 #309333EA</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevationGlow">0 0 24 0 #669333EA</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevationInsetBorder">0 1 0 0 #20FFFFFF, inset 0 0 0 1 #40FFFFFF</BoxShadows>
+  <!-- endregion -->
+
+  <!-- region: interaction -->
+  <sys:Double x:Key="SastrugiDisabledOpacity">0.40</sys:Double>
+  <!-- endregion -->
+
+  <!-- region: motion (durations, easing, enter/exit presets) -->
+  <sys:TimeSpan x:Key="SastrugiMotionDurationInstant">0:0:0</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationFast">0:0:0.15</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationMedium">0:0:0.25</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationSlow">0:0:0.35</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationEnter">0:0:0.25</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationExit">0:0:0.2</sys:TimeSpan>
+  <sys:Double x:Key="SastrugiMotionDialogEnterScale">0.96</sys:Double>
+  <sys:Double x:Key="SastrugiMotionSheetEnterOffset">24</sys:Double>
+  <sys:Double x:Key="SastrugiMotionSnackbarEnterOffset">16</sys:Double>
+  <!-- endregion -->
+
+  <!-- region: typography (roles; font families may be overridden by theme preset) -->
+  <FontFamily x:Key="SastrugiFontFamilyUi">Segoe UI, Helvetica Neue, Helvetica, Arial, ui-sans-serif, sans-serif</FontFamily>
+  <FontFamily x:Key="SastrugiFontFamilyTitle">Segoe UI, Helvetica Neue, Helvetica, Arial, ui-sans-serif, sans-serif</FontFamily>
+  <sys:Double x:Key="SastrugiFontSizeSectionTitle">24</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeFeatureHeading">18</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeBody">16</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeButton">14</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeCaption">14</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeSmall">12</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeBadge">10.5</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeMicro">10</sys:Double>
+  <FontWeight x:Key="SastrugiFontWeightRegular">Regular</FontWeight>
+  <FontWeight x:Key="SastrugiFontWeightSemiBold">SemiBold</FontWeight>
+  <FontWeight x:Key="SastrugiFontWeightBold">Bold</FontWeight>
+  <!-- endregion -->
+</ResourceDictionary>

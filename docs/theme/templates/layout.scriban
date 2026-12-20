@@ -18,7 +18,7 @@
       <a href="index.html" class="brand">{{ site_title }}</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">

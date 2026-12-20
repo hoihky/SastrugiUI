@@ -1,6 +1,6 @@
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 public sealed class SnackbarNotifier : ISnackbarNotifier
 {
@@ -11,6 +11,6 @@ public sealed class SnackbarNotifier : ISnackbarNotifier
         this.hostAccessor = hostAccessor;
     }
 
-    public void Show(string message, SkyFeedbackVariant variant = SkyFeedbackVariant.Neutral) =>
+    public void Show(string message, SastrugiFeedbackVariant variant = SastrugiFeedbackVariant.Neutral) =>
         hostAccessor.Host.Enqueue(message, variant);
 }

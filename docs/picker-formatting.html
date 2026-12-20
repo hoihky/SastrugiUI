@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Picker culture formatting · SkyUI</title>
+  <title>Picker culture formatting · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Picker culture formatting</h1>
           </header>
-          <div class="doc-body"><p>SkyUI pickers use .NET <code>CultureInfo</code> for date patterns, first day of week, and 12/24-hour clocks.</p>
+          <div class="doc-body"><p>SastrugiUI pickers use .NET <code>CultureInfo</code> for date patterns, first day of week, and 12/24-hour clocks.</p>
 <h2 id="controls">Controls</h2>
 <table class="table">
 <thead>
@@ -137,35 +137,35 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SkyDatePicker</code></td>
+<td><code>SastrugiDatePicker</code></td>
 <td>Text field with calendar dropdown (<code>CalendarDatePicker</code>)</td>
 </tr>
 <tr>
-<td><code>SkyCalendar</code></td>
+<td><code>SastrugiCalendar</code></td>
 <td>Inline month grid</td>
 </tr>
 <tr>
-<td><code>SkyTimePicker</code></td>
+<td><code>SastrugiTimePicker</code></td>
 <td>Hour/minute selection with culture-aware clock</td>
 </tr>
 </tbody>
 </table>
 <p>Set <code>Culture</code> on any picker to override the thread culture:</p>
-<pre><code class="language-xml">&lt;sky:SkyDatePicker SelectedDate="{Binding DueDate}"
+<pre><code class="language-xml">&lt;sastrugi:SastrugiDatePicker SelectedDate="{Binding DueDate}"
 Culture="{Binding AppCulture}" /&gt;
 </code></pre>
 <p>When <code>Culture</code> is null, <code>CultureInfo.CurrentCulture</code> is used.</p>
-<h2 id="formatting-skypickerformat">Formatting (<code>SkyPickerFormat</code>)</h2>
-<pre><code class="language-csharp">var shortDate = SkyPickerFormat.FormatDate(date, culture);
-var longDate = SkyPickerFormat.FormatLongDate(date, culture);
-var time = SkyPickerFormat.FormatTime(timeSpan, culture);
+<h2 id="formatting-skypickerformat">Formatting (<code>SastrugiPickerFormat</code>)</h2>
+<pre><code class="language-csharp">var shortDate = SastrugiPickerFormat.FormatDate(date, culture);
+var longDate = SastrugiPickerFormat.FormatLongDate(date, culture);
+var time = SastrugiPickerFormat.FormatTime(timeSpan, culture);
 
-SkyPickerFormat.ApplyCulture(datePicker, culture);
-SkyPickerFormat.ApplyCulture(calendar, culture);
-SkyPickerFormat.ApplyCulture(timePicker, culture);
+SastrugiPickerFormat.ApplyCulture(datePicker, culture);
+SastrugiPickerFormat.ApplyCulture(calendar, culture);
+SastrugiPickerFormat.ApplyCulture(timePicker, culture);
 </code></pre>
 <p>For bindings:</p>
-<pre><code class="language-xml">&lt;TextBlock Text="{Binding DueDate, Converter={x:Static sky:SkyPickerFormatConverter.DateInstance}, ConverterParameter={Binding AppCulture}}" /&gt;
+<pre><code class="language-xml">&lt;TextBlock Text="{Binding DueDate, Converter={x:Static sastrugi:SastrugiPickerFormatConverter.DateInstance}, ConverterParameter={Binding AppCulture}}" /&gt;
 </code></pre>
 <h2 id="what-culture-changes">What culture changes</h2>
 <table class="table">
@@ -201,7 +201,7 @@ SkyPickerFormat.ApplyCulture(timePicker, culture);
 <h2 id="mvvm-example">MVVM example</h2>
 <pre><code class="language-csharp">public CultureInfo AppCulture { get; set; } = new CultureInfo("de-DE");
 public DateTime? DueDate { get; set; }
-public string DueDateLabel =&gt; SkyPickerFormat.FormatDate(DueDate, AppCulture);
+public string DueDateLabel =&gt; SastrugiPickerFormat.FormatDate(DueDate, AppCulture);
 </code></pre>
 <h2 id="related">Related</h2>
 <ul>
@@ -210,7 +210,7 @@ public string DueDateLabel =&gt; SkyPickerFormat.FormatDate(DueDate, AppCulture)
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

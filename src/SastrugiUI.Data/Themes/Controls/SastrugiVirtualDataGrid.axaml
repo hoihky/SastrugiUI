@@ -1,0 +1,52 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:dg="using:SastrugiUI.DataGrid">
+  <ControlTheme x:Key="{x:Type dg:SastrugiVirtualDataGrid}" TargetType="dg:SastrugiVirtualDataGrid">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="MinHeight" Value="160" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Background="{TemplateBinding Background}"
+                BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                BorderThickness="1"
+                CornerRadius="6"
+                Padding="0">
+          <Grid RowDefinitions="Auto,*">
+            <Grid HorizontalAlignment="Stretch">
+              <Grid x:Name="PART_HeaderGrid"
+                    HorizontalAlignment="Stretch" />
+              <Border x:Name="PART_ColumnDragIndicator"
+                      Width="3"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Stretch"
+                      Background="{DynamicResource SastrugiAccentBrush}"
+                      Opacity="0.85"
+                      IsHitTestVisible="False"
+                      IsVisible="False"
+                      ZIndex="100" />
+            </Grid>
+            <ScrollViewer x:Name="PART_Scroll"
+                          Grid.Row="1"
+                          HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Auto"
+                          IsDeferredScrollingEnabled="False">
+              <dg:SastrugiVirtualDataGridScrollRoot x:Name="PART_ScrollRoot"
+                                               MinWidth="200">
+                <dg:SastrugiVirtualDataGridScrollHost x:Name="PART_VirtualExtent"
+                                                 ClipToBounds="True"
+                                                 HorizontalAlignment="Stretch">
+                  <Border x:Name="PART_BodySpacer"
+                          IsHitTestVisible="False"
+                          Opacity="0" />
+                  <ItemsControl x:Name="PART_Rows"
+                                VerticalAlignment="Top"
+                                HorizontalAlignment="Left" />
+                </dg:SastrugiVirtualDataGridScrollHost>
+              </dg:SastrugiVirtualDataGridScrollRoot>
+            </ScrollViewer>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

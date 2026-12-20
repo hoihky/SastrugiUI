@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sastrugi="using:SastrugiUI.Themes.Sastrugi">
+  <ResourceDictionary.ThemeDictionaries>
+  <ResourceDictionary x:Key="Default">
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiPalette.Dark.axaml" />
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+  <ResourceDictionary x:Key="Dark">
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiPalette.Dark.axaml" />
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+  <ResourceDictionary x:Key="Light">
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiPalette.Light.axaml" />
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+  </ResourceDictionary>
+  <ResourceDictionary x:Key="{x:Static sastrugi:SastrugiThemeVariants.HighContrast}">
+    <ResourceDictionary.MergedDictionaries>
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiPalette.HighContrast.axaml" />
+      <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+    </ResourceDictionary.MergedDictionaries>
+    <Thickness x:Key="SastrugiFocusRingThickness">3</Thickness>
+    <Thickness x:Key="SastrugiFeedbackBorderThickness">2</Thickness>
+  </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

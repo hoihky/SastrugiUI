@@ -1,6 +1,6 @@
-using SkyUI.Samples.CrudListDetail.Models;
+using SastrugiUI.Samples.CrudListDetail.Models;
 
-namespace SkyUI.Samples.CrudListDetail.Services;
+namespace SastrugiUI.Samples.CrudListDetail.Services;
 
 /// <summary>Customer persistence abstraction (repository pattern).</summary>
 public interface ICustomerRepository

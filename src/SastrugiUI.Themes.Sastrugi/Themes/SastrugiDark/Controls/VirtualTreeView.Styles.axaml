@@ -1,0 +1,23 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="controls|SastrugiVirtualTreeView">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityListBoxPadding}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+  </Style>
+
+  <Style Selector="controls|CheckedListBox.sastrugi-virtual-tree,
+                   controls|SastrugiVirtualTreeView">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiVirtualTreeView Button.sastrugi-tree-expander,
+                   controls|CheckedListBox Button.sastrugi-tree-expander">
+    <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+  </Style>
+</Styles>

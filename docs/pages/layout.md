@@ -3,51 +3,51 @@ title: Layout controls
 order: 50
 ---
 
-SkyUI layout primitives for cards, dividers, expanders, and responsive grids.
+SastrugiUI layout primitives for cards, dividers, expanders, and responsive grids.
 
 ## Controls
 
 | Control | Use for |
 |---------|---------|
-| `SkyCard` | Elevated surface with optional header/footer |
-| `SkyDivider` | Horizontal or vertical separator with optional label |
-| `SkyExpander` | Single collapsible section |
-| `SkyResponsiveGrid` | Auto-column `UniformGrid` driven by width |
-| `SkyGridLayout` | Attached properties for responsive `Grid` columns |
+| `SastrugiCard` | Elevated surface with optional header/footer |
+| `SastrugiDivider` | Horizontal or vertical separator with optional label |
+| `SastrugiExpander` | Single collapsible section |
+| `SastrugiResponsiveGrid` | Auto-column `UniformGrid` driven by width |
+| `SastrugiGridLayout` | Attached properties for responsive `Grid` columns |
 
-## SkyCard
+## SastrugiCard
 
 ```xml
-<sky:SkyCard Header="Title"
+<sastrugi:SastrugiCard Header="Title"
              Footer="Optional actions"
              IsHoverable="True">
   <TextBlock Text="Content" />
-</sky:SkyCard>
+</sastrugi:SastrugiCard>
 ```
 
-`Border Classes="sky-card"` remains supported for simple containers.
+`Border Classes="sastrugi-card"` remains supported for simple containers.
 
-## SkyDivider
+## SastrugiDivider
 
 ```xml
-<sky:SkyDivider />
-<sky:SkyDivider Text="Section" />
-<sky:SkyDivider Orientation="Vertical" Height="48" />
+<sastrugi:SastrugiDivider />
+<sastrugi:SastrugiDivider Text="Section" />
+<sastrugi:SastrugiDivider Orientation="Vertical" Height="48" />
 ```
 
-## SkyExpander
+## SastrugiExpander
 
 ```xml
-<sky:SkyExpander Header="Details" IsExpanded="True">
+<sastrugi:SastrugiExpander Header="Details" IsExpanded="True">
   <TextBlock Text="Hidden until expanded." />
-</sky:SkyExpander>
+</sastrugi:SastrugiExpander>
 ```
 
-Use `SkyAccordion` when stacking multiple expandable sections.
+Use `SastrugiAccordion` when stacking multiple expandable sections.
 
 ## Responsive grids
 
-Breakpoints align with `SkyBreakpoint` / `DESIGN.md`:
+Breakpoints align with `SastrugiBreakpoint` / `DESIGN.md`:
 
 | Width | Default columns |
 |-------|-----------------|
@@ -59,28 +59,28 @@ Breakpoints align with `SkyBreakpoint` / `DESIGN.md`:
 | 1024–1280px | 5 |
 | ≥ 1280px | 5 |
 
-### SkyResponsiveGrid
+### SastrugiResponsiveGrid
 
 ```xml
-<sky:SkyResponsiveGrid>
-  <Border Classes="sky-card" />
-  <Border Classes="sky-card" />
-</sky:SkyResponsiveGrid>
+<sastrugi:SastrugiResponsiveGrid>
+  <Border Classes="sastrugi-card" />
+  <Border Classes="sastrugi-card" />
+</sastrugi:SastrugiResponsiveGrid>
 ```
 
-### SkyGridLayout (attached)
+### SastrugiGridLayout (attached)
 
 ```xml
-<Grid sky:SkyGridLayout.IsResponsive="True"
-      sky:SkyGridLayout.AutoPlaceChildren="True">
+<Grid sastrugi:SastrugiGridLayout.IsResponsive="True"
+      sastrugi:SastrugiGridLayout.AutoPlaceChildren="True">
   <Border />
   <Border />
 </Grid>
 ```
 
-Custom column counts via `SkyResponsiveColumnProfile` on `SkyResponsiveGrid.ColumnProfile` or `sky:SkyGridLayout.ColumnProfile`.
+Custom column counts via `SastrugiResponsiveColumnProfile` on `SastrugiResponsiveGrid.ColumnProfile` or `sastrugi:SastrugiGridLayout.ColumnProfile`.
 
 ## Related
 
 - [Development roadmap](development-roadmap.md) — Layout sprint
-- `SkyBreakpoint` — shared width tokens for navigation and grids
+- `SastrugiBreakpoint` — shared width tokens for navigation and grids

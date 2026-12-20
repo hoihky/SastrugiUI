@@ -1,0 +1,19 @@
+using SastrugiUI.Controls.Timeline.Model;
+
+namespace SastrugiUI.Controls.Timeline.Rendering;
+
+internal sealed class TimelineTrackHeaderFormatter
+{
+    public string Format(TimelineTrack track)
+    {
+        var name = FormatNameOnly(track);
+        if (!track.IsVisible)
+            name += " (hidden)";
+        if (track.IsLocked)
+            name += " [locked]";
+        return name;
+    }
+
+    public string FormatNameOnly(TimelineTrack track) =>
+        string.IsNullOrEmpty(track.Name) ? "Track" : track.Name;
+}

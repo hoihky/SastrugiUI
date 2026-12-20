@@ -1,0 +1,16 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Mobile.Views.MobileAppView">
+  <Grid>
+    <sastrugi:SastrugiSafeArea>
+      <sastrugi:SastrugiNavigationView x:Name="ShellNav"
+                             DisplayMode="Bottom"
+                             Header="SastrugiUI Mobile" />
+    </sastrugi:SastrugiSafeArea>
+
+    <sastrugi:SastrugiSnackbarHost x:Name="SnackbarHost" VerticalAlignment="Bottom" />
+    <sastrugi:SastrugiSheetHost x:Name="ActionSheetHost" />
+    <sastrugi:SastrugiDialogHost x:Name="DialogHost" />
+  </Grid>
+</UserControl>

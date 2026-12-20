@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.ChipDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Chip" />
+            <WrapPanel Orientation="Horizontal" ItemSpacing="12" LineSpacing="12">
+                <sastrugi:Chip Label="Default" />
+                <sastrugi:Chip Label="Outlined" Variant="Outlined" />
+                <sastrugi:Chip Label="Deletable" IsDeletable="True" />
+                <sastrugi:Chip Label="Alice" IsClickable="True">
+                    <sastrugi:Chip.AvatarContent>
+                        <sastrugi:Avatar DisplayName="Alice" Size="24" />
+                    </sastrugi:Chip.AvatarContent>
+                </sastrugi:Chip>
+                <sastrugi:Chip Label="Team" Variant="Outlined" Size="Small" IsDeletable="True">
+                    <sastrugi:Chip.AvatarContent>
+                        <sastrugi:Avatar Initials="T" Size="22" Background="{DynamicResource SastrugiAccentBrush}" />
+                    </sastrugi:Chip.AvatarContent>
+                </sastrugi:Chip>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

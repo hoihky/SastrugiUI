@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Primitives polish · SkyUI</title>
+  <title>Primitives polish · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Primitives polish</h1>
           </header>
-          <div class="doc-body"><p>Tooltip, popover, loading button state, and consistent disabled styling for Sky primitives.</p>
+          <div class="doc-body"><p>Tooltip, popover, loading button state, and consistent disabled styling for Sastrugi primitives.</p>
 <h2 id="components">Components</h2>
 <table class="table">
 <thead>
@@ -137,76 +137,76 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SkyTooltip</code></td>
+<td><code>SastrugiTooltip</code></td>
 <td>Themed tooltip surface</td>
 </tr>
 <tr>
-<td><code>SkyTooltipProperties.Tip</code></td>
+<td><code>SastrugiTooltipProperties.Tip</code></td>
 <td>Attach styled tooltips to any control</td>
 </tr>
 <tr>
-<td><code>SkyPopover</code></td>
+<td><code>SastrugiPopover</code></td>
 <td>Lightweight flyout panels (non-menu content)</td>
 </tr>
 <tr>
-<td><code>SkyButtonProperties.IsLoading</code></td>
+<td><code>SastrugiButtonProperties.IsLoading</code></td>
 <td>Replace button content with a progress ring while async work runs</td>
 </tr>
 <tr>
-<td><code>SkyDisabledOpacity</code></td>
+<td><code>SastrugiDisabledOpacity</code></td>
 <td>Shared token (<code>0.45</code>) for disabled control opacity</td>
 </tr>
 </tbody>
 </table>
 <h2 id="tooltips">Tooltips</h2>
-<pre><code class="language-xml">&lt;Button Classes="sky"
+<pre><code class="language-xml">&lt;Button Classes="sastrugi"
 Content="Hover me"
-sky:SkyTooltipProperties.Tip="Quick action description" /&gt;
+sastrugi:SastrugiTooltipProperties.Tip="Quick action description" /&gt;
 </code></pre>
 <p>Rich content:</p>
-<pre><code class="language-xml">&lt;sky:SkyTooltipProperties.Tip&gt;
-  &lt;sky:SkyTooltip&gt;
+<pre><code class="language-xml">&lt;sastrugi:SastrugiTooltipProperties.Tip&gt;
+  &lt;sastrugi:SastrugiTooltip&gt;
     &lt;TextBlock Text="Supports any content." TextWrapping="Wrap" MaxWidth="220" /&gt;
-  &lt;/sky:SkyTooltip&gt;
-&lt;/sky:SkyTooltipProperties.Tip&gt;
+  &lt;/sastrugi:SastrugiTooltip&gt;
+&lt;/sastrugi:SastrugiTooltipProperties.Tip&gt;
 </code></pre>
-<p>You can also set <code>ToolTip.Tip</code> to a <code>SkyTooltip</code> instance directly.</p>
+<p>You can also set <code>ToolTip.Tip</code> to a <code>SastrugiTooltip</code> instance directly.</p>
 <h2 id="popover">Popover</h2>
 <pre><code class="language-xml">&lt;Button Content="Open popover"&gt;
   &lt;Button.Flyout&gt;
-    &lt;sky:SkyPopover Placement="Bottom"&gt;
+    &lt;sastrugi:SastrugiPopover Placement="Bottom"&gt;
       &lt;StackPanel Spacing="8"&gt;
-        &lt;TextBlock Text="Panel title" Classes="sky-section-title" /&gt;
-        &lt;TextBlock Text="Body copy." Classes="sky-body-secondary" /&gt;
+        &lt;TextBlock Text="Panel title" Classes="sastrugi-section-title" /&gt;
+        &lt;TextBlock Text="Body copy." Classes="sastrugi-body-secondary" /&gt;
       &lt;/StackPanel&gt;
-    &lt;/sky:SkyPopover&gt;
+    &lt;/sastrugi:SastrugiPopover&gt;
   &lt;/Button.Flyout&gt;
 &lt;/Button&gt;
 </code></pre>
-<p>Use <code>SkyMenuFlyout</code> for command menus; <code>SkyPopover</code> is for informational or form-like panels.</p>
+<p>Use <code>SastrugiMenuFlyout</code> for command menus; <code>SastrugiPopover</code> is for informational or form-like panels.</p>
 <h2 id="loading-button">Loading button</h2>
-<pre><code class="language-xml">&lt;Button Classes="sky sky-primary"
+<pre><code class="language-xml">&lt;Button Classes="sastrugi sastrugi-primary"
 Content="Save changes"
 Command="{Binding SaveCommand}"
-sky:SkyButtonProperties.IsLoading="{Binding IsSaving}" /&gt;
+sastrugi:SastrugiButtonProperties.IsLoading="{Binding IsSaving}" /&gt;
 </code></pre>
 <p>While loading:</p>
 <ul>
-<li>Content is replaced with an indeterminate <code>SkyProgressRing</code></li>
+<li>Content is replaced with an indeterminate <code>SastrugiProgressRing</code></li>
 <li>The button is disabled to prevent duplicate submits</li>
-<li><code>sky-loading</code> keeps full opacity (not the disabled fade)</li>
+<li><code>sastrugi-loading</code> keeps full opacity (not the disabled fade)</li>
 </ul>
 <h2 id="disabled-consistency">Disabled consistency</h2>
-<p>All <code>Classes="sky"</code> primitives use <code>SkyDisabledOpacity</code> (0.40) for chrome controls and dedicated disabled foreground/border brushes for text inputs.</p>
-<p>Sky controls (<code>SkyDatePicker</code>, <code>SkyExpander</code>, <code>SkySlider</code>, etc.) follow the same token in <code>Primitives.Styles.axaml</code>.</p>
+<p>All <code>Classes="sastrugi"</code> primitives use <code>SastrugiDisabledOpacity</code> (0.40) for chrome controls and dedicated disabled foreground/border brushes for text inputs.</p>
+<p>Sastrugi controls (<code>SastrugiDatePicker</code>, <code>SastrugiExpander</code>, <code>SastrugiSlider</code>, etc.) follow the same token in <code>Primitives.Styles.axaml</code>.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="development-roadmap.html">Development roadmap</a> — Primitives polish sprint</li>
-<li><a href="menu-accelerators.html">Menu accelerators</a> — <code>SkyMenuFlyout</code> for menus vs. <code>SkyPopover</code> for panels</li>
+<li><a href="menu-accelerators.html">Menu accelerators</a> — <code>SastrugiMenuFlyout</code> for menus vs. <code>SastrugiPopover</code> for panels</li>
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

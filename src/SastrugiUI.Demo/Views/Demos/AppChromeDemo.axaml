@@ -1,0 +1,82 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.AppChromeDemo"
+             x:DataType="vm:AppChromeDemoViewModel">
+    <Border Classes="sastrugi-demo-panel"
+            BorderBrush="{DynamicResource SastrugiBorderBrush}"
+            BorderThickness="1"
+            CornerRadius="8"
+            ClipToBounds="True"
+            Height="520">
+        <Grid RowDefinitions="Auto,Auto,*,Auto">
+            <sastrugi:SastrugiPageHeader Grid.Row="0"
+                               Title="{Binding PageTitle}"
+                               Subtitle="{Binding PageSubtitle}"
+                               IsBackButtonVisible="True"
+                               BackCommand="{Binding BackCommand}">
+                <sastrugi:SastrugiPageHeader.ActionContent>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Content="Filters"
+                            Command="{Binding OpenDrawerCommand}" />
+                </sastrugi:SastrugiPageHeader.ActionContent>
+            </sastrugi:SastrugiPageHeader>
+
+            <sastrugi:SastrugiCommandBar Grid.Row="1" Title="Workspace">
+                <sastrugi:SastrugiCommandBarItem Label="New"
+                                       IconKind="Add"
+                                       ToolTip="New"
+                                       Command="{Binding NewCommand}" />
+                <sastrugi:SastrugiCommandBarItem Label="Save"
+                                       IconKind="Check"
+                                       ToolTip="Save"
+                                       Command="{Binding SaveCommand}" />
+            </sastrugi:SastrugiCommandBar>
+
+            <sastrugi:SastrugiSplitView Grid.Row="2"
+                              IsPaneOpen="{Binding IsPaneOpen}"
+                              DisplayMode="Inline"
+                              OpenPaneLength="220">
+                <sastrugi:SastrugiSplitView.PaneContent>
+                    <ListBox ItemsSource="{Binding PaneItems}" />
+                </sastrugi:SastrugiSplitView.PaneContent>
+                <sastrugi:SastrugiSplitView.DetailContent>
+                    <TextBlock Classes="sastrugi-body"
+                               Text="{Binding DetailText}"
+                               TextWrapping="Wrap"
+                               VerticalAlignment="Center" />
+                </sastrugi:SastrugiSplitView.DetailContent>
+            </sastrugi:SastrugiSplitView>
+
+            <sastrugi:SastrugiStatusBar Grid.Row="3"
+                              Text="{Binding StatusText}"
+                              Progress="{Binding Progress}"
+                              LeftContent="Connected"
+                              RightContent="5 records" />
+
+            <sastrugi:SastrugiDrawer x:Name="FiltersDrawer"
+                           Grid.Row="0"
+                           Grid.RowSpan="4"
+                           HorizontalAlignment="Stretch"
+                           VerticalAlignment="Stretch"
+                           IsOpen="{Binding IsDrawerOpen, Mode=TwoWay}"
+                           Title="Filters"
+                           Placement="Right"
+                           DrawerWidth="280"
+                           Closed="OnDrawerClosed">
+                <sastrugi:SastrugiDrawer.DrawerContent>
+                    <StackPanel Spacing="12">
+                        <TextBlock Classes="sastrugi-body-secondary"
+                                   Text="Filter customers by region, status, or tag."
+                                   TextWrapping="Wrap" />
+                        <TextBox Classes="sastrugi" PlaceholderText="Search" />
+                        <Button Classes="sastrugi sastrugi-primary"
+                                Content="Apply"
+                                HorizontalAlignment="Left" />
+                    </StackPanel>
+                </sastrugi:SastrugiDrawer.DrawerContent>
+            </sastrugi:SastrugiDrawer>
+        </Grid>
+    </Border>
+</UserControl>

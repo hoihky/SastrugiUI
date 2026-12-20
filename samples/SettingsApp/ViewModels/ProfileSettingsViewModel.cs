@@ -1,9 +1,9 @@
-using SkyUI.Controls;
-using SkyUI.Samples.Infrastructure.Mvvm;
-using SkyUI.Samples.Infrastructure.Navigation;
-using SkyUI.Samples.SettingsApp.Models;
+using SastrugiUI.Controls;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Samples.Infrastructure.Navigation;
+using SastrugiUI.Samples.SettingsApp.Models;
 
-namespace SkyUI.Samples.SettingsApp.ViewModels;
+namespace SastrugiUI.Samples.SettingsApp.ViewModels;
 
 public sealed class ProfileSettingsViewModel : ViewModelBase, INavigationPage
 {
@@ -14,9 +14,9 @@ public sealed class ProfileSettingsViewModel : ViewModelBase, INavigationPage
 
     public ProfileSettingsViewModel()
     {
-        EmailValidator = new CompositeSkyValidator(
-            SkyValidators.Required("Email is required."),
-            SkyValidators.Email());
+        EmailValidator = new CompositeSastrugiValidator(
+            SastrugiValidators.Required("Email is required."),
+            SastrugiValidators.Email());
     }
 
     public string Title => "Profile";
@@ -45,7 +45,7 @@ public sealed class ProfileSettingsViewModel : ViewModelBase, INavigationPage
         set => SetProperty(ref emailError, value);
     }
 
-    public ISkyValidator EmailValidator { get; }
+    public ISastrugiValidator EmailValidator { get; }
 
     public void LoadFrom(ProfileSettings settings)
     {

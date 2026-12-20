@@ -1,8 +1,8 @@
-# SkyUI documentation
+# SastrugiUI documentation
 
-Product and engineering documentation for evolving SkyUI into a commercial-grade, multiplatform UI toolkit on [Avalonia](https://avaloniaui.net/).
+Product and engineering documentation for evolving SastrugiUI into a commercial-grade, multiplatform UI toolkit on [Avalonia](https://avaloniaui.net/).
 
-**Start here:** [index.html](./index.html) — SkyUI product page with architecture overview, programming guide, and quick start (Spark-style layout).
+**Start here:** [index.html](./index.html) — SastrugiUI product page with architecture overview, programming guide, and quick start (Spark-style layout).
 
 ## HTML docs
 
@@ -16,9 +16,9 @@ Product and engineering documentation for evolving SkyUI into a commercial-grade
 | [Mobile primitives](./mobile.html) | Safe area, touch targets, action sheet, keyboard inset, sample apps. |
 | [Menu accelerators](./menu-accelerators.html) | Keyboard shortcuts and platform notes. |
 | [Picker formatting](./picker-formatting.html) | Culture-aware date/time formatting. |
-| [Virtual tree](./virtual-tree.html) | SkyVirtualTreeView MVVM patterns. |
+| [Virtual tree](./virtual-tree.html) | SastrugiVirtualTreeView MVVM patterns. |
 | [Primitives polish](./primitives-polish.html) | Tooltips, popovers, loading button states. |
-| [Rename strategy](./rename-strategy.html) | Sky brand migration notes. |
+| [Rename strategy](./rename-strategy.html) | Sastrugi brand migration notes. |
 | [Legacy sunset](./legacy-sunset.html) | Spotify alias deprecation timeline (1.x). |
 | [Avalonia 12 upgrade](./avalonia-12-upgrade.html) | Avalonia 12 migration notes. |
 

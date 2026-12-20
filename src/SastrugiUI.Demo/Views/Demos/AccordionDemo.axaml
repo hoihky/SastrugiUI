@@ -1,0 +1,35 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.AccordionDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16" MaxWidth="560">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Accordion" />
+            <TextBlock TextWrapping="Wrap"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Text="SastrugiAccordion stacks SastrugiAccordionItem panels. Single mode keeps one section open; Multiple allows any set." />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <TextBlock Text="Selection mode" VerticalAlignment="Center"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                <ComboBox x:Name="ModeCombo" Width="220" Classes="sastrugi" />
+            </StackPanel>
+            <sastrugi:SastrugiAccordion x:Name="Accordion" SelectionMode="Multiple">
+                <sastrugi:SastrugiAccordionItem Header="Playback" IsExpanded="True">
+                    <TextBlock TextWrapping="Wrap"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                               Text="Crossfade, gapless, and output device settings would live here." />
+                </sastrugi:SastrugiAccordionItem>
+                <sastrugi:SastrugiAccordionItem Header="Library">
+                    <TextBlock TextWrapping="Wrap"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                               Text="Show unavailable downloads, offline quality, and storage." />
+                </sastrugi:SastrugiAccordionItem>
+                <sastrugi:SastrugiAccordionItem Header="Display">
+                    <TextBlock TextWrapping="Wrap"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                               Text="Theme, compact density, and canvas options." />
+                </sastrugi:SastrugiAccordionItem>
+            </sastrugi:SastrugiAccordion>
+        </StackPanel>
+    </Border>
+</UserControl>

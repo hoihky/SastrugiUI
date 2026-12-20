@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0</TargetFrameworks>
+    <RootNamespace>SastrugiUI.Core</RootNamespace>
+    <AssemblyName>SastrugiUI.Core</AssemblyName>
+    <Description>SastrugiUI design tokens, shared contracts, and theme attached properties.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI.Core</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="SastrugiUI.UnitTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Themes\SastrugiDensityTokens.axaml" />
+    <AvaloniaResource Include="Themes\SastrugiTokens.axaml" />
+  </ItemGroup>
+
+</Project>

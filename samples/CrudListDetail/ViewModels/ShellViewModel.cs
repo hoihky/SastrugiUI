@@ -1,9 +1,9 @@
 using System.Windows.Input;
-using SkyUI.Samples.CrudListDetail.Data;
-using SkyUI.Samples.CrudListDetail.Services;
-using SkyUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Samples.CrudListDetail.Data;
+using SastrugiUI.Samples.CrudListDetail.Services;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
 
-namespace SkyUI.Samples.CrudListDetail.ViewModels;
+namespace SastrugiUI.Samples.CrudListDetail.ViewModels;
 
 /// <summary>Shell coordinator (facade) for list-detail CRUD workflow.</summary>
 public sealed class ShellViewModel : ViewModelBase

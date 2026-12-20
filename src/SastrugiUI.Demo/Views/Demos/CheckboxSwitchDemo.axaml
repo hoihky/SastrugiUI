@@ -1,0 +1,15 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SastrugiUI.Demo.Views.Demos.CheckboxSwitchDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Checkbox &amp; switch" />
+            <StackPanel Spacing="12">
+                <CheckBox Classes="sastrugi" Content="Remember me" IsChecked="True" />
+                <CheckBox Classes="sastrugi" Content="Subscribe to updates" />
+                <ToggleSwitch Classes="sastrugi" OnContent="On" OffContent="Off" IsChecked="True" />
+                <ToggleSwitch Classes="sastrugi" OnContent="On" OffContent="Off" IsChecked="False" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

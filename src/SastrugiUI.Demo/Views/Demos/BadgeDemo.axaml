@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.BadgeDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Badge" />
+            <StackPanel Orientation="Horizontal" Spacing="24">
+                <sastrugi:Badge BadgeContent="4">
+                    <Button Classes="sastrugi" Content="Mail" />
+                </sastrugi:Badge>
+                <sastrugi:Badge BadgeContent="99" BadgeBackground="{DynamicResource SastrugiTextSecondaryBrush}">
+                    <Border Width="40" Height="40"
+                            Background="{DynamicResource SastrugiSurfaceElevatedBrush}"
+                            CornerRadius="20" />
+                </sastrugi:Badge>
+                <sastrugi:Badge IsDot="True">
+                    <Button Classes="sastrugi sastrugi-outlined" Content="Alerts" />
+                </sastrugi:Badge>
+                <sastrugi:Badge BadgeContent="7" Placement="BottomLeft">
+                    <Border Width="40" Height="40"
+                            Background="{DynamicResource SastrugiCardBrush}"
+                            CornerRadius="4" />
+                </sastrugi:Badge>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

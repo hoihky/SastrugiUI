@@ -1,10 +1,10 @@
 using System.Windows.Input;
-using SkyUI.Controls;
-using SkyUI.Samples.CrudListDetail.Models;
-using SkyUI.Samples.CrudListDetail.Services;
-using SkyUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Controls;
+using SastrugiUI.Samples.CrudListDetail.Models;
+using SastrugiUI.Samples.CrudListDetail.Services;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
 
-namespace SkyUI.Samples.CrudListDetail.ViewModels;
+namespace SastrugiUI.Samples.CrudListDetail.ViewModels;
 
 public sealed class CustomerDetailViewModel : ViewModelBase
 {
@@ -23,9 +23,9 @@ public sealed class CustomerDetailViewModel : ViewModelBase
         this.repository = repository;
         this.snackbarNotifier = snackbarNotifier;
 
-        EmailValidator = new CompositeSkyValidator(
-            SkyValidators.Required("Email is required."),
-            SkyValidators.Email());
+        EmailValidator = new CompositeSastrugiValidator(
+            SastrugiValidators.Required("Email is required."),
+            SastrugiValidators.Email());
 
         SaveCommand = new AsyncRelayCommand(SaveAsync, () => HasSelection || IsNew);
         DeleteCommand = new AsyncRelayCommand(DeleteAsync, () => HasSelection && !IsNew);
@@ -76,7 +76,7 @@ public sealed class CustomerDetailViewModel : ViewModelBase
         set => SetProperty(ref emailError, value);
     }
 
-    public ISkyValidator EmailValidator { get; }
+    public ISastrugiValidator EmailValidator { get; }
 
     public ICommand SaveCommand { get; }
 
@@ -143,7 +143,7 @@ public sealed class CustomerDetailViewModel : ViewModelBase
     {
         if (!Validate())
         {
-            snackbarNotifier.Show("Fix validation errors before saving.", SkyFeedbackVariant.Warning);
+            snackbarNotifier.Show("Fix validation errors before saving.", SastrugiFeedbackVariant.Warning);
             return;
         }
 
@@ -161,7 +161,7 @@ public sealed class CustomerDetailViewModel : ViewModelBase
             customerId = created.Id;
             IsNew = false;
             RaisePropertyChanged(nameof(HasSelection));
-            snackbarNotifier.Show("Customer created.", SkyFeedbackVariant.Success);
+            snackbarNotifier.Show("Customer created.", SastrugiFeedbackVariant.Success);
             CustomerChanged?.Invoke(this, EventArgs.Empty);
         }
         else if (customerId.HasValue)
@@ -176,7 +176,7 @@ public sealed class CustomerDetailViewModel : ViewModelBase
             existing.Status = Status;
 
             await repository.UpdateAsync(existing).ConfigureAwait(true);
-            snackbarNotifier.Show("Customer saved.", SkyFeedbackVariant.Success);
+            snackbarNotifier.Show("Customer saved.", SastrugiFeedbackVariant.Success);
             CustomerChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -189,7 +189,7 @@ public sealed class CustomerDetailViewModel : ViewModelBase
             return;
 
         await repository.DeleteAsync(customerId.Value).ConfigureAwait(true);
-        snackbarNotifier.Show("Customer deleted.", SkyFeedbackVariant.Neutral);
+        snackbarNotifier.Show("Customer deleted.", SastrugiFeedbackVariant.Neutral);
         CustomerChanged?.Invoke(this, EventArgs.Empty);
         Clear();
     }

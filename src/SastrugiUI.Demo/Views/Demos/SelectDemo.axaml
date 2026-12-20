@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SastrugiUI.Demo.Views.Demos.SelectDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Select (dropdown)" />
+            <ComboBox Classes="sastrugi" Width="320" HorizontalAlignment="Left" SelectedIndex="0">
+                <ComboBoxItem Content="Option one" />
+                <ComboBoxItem Content="Option two" />
+                <ComboBoxItem Content="Option three" />
+            </ComboBox>
+        </StackPanel>
+    </Border>
+</UserControl>

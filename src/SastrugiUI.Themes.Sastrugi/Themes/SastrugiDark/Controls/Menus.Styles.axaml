@@ -1,0 +1,114 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <!-- Menu bar strip -->
+  <Style Selector="Menu.sastrugi, Menu.spotify, controls|SastrugiMenuBar">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="Padding" Value="0" />
+  </Style>
+  <Style Selector="Menu.sastrugi > MenuItem, Menu.spotify > MenuItem, controls|SastrugiMenuBar > MenuItem">
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="FontWeight" Value="Regular" />
+  </Style>
+  <Style Selector="Menu.sastrugi > MenuItem:pointerover, Menu.spotify > MenuItem:pointerover, controls|SastrugiMenuBar > MenuItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Menu.sastrugi > MenuItem:selected, Menu.spotify > MenuItem:selected, controls|SastrugiMenuBar > MenuItem:selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <!-- Dropdown / context menu shell -->
+  <Style Selector="ContextMenu.sastrugi, ContextMenu.spotify, controls|SastrugiContextMenu">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="200" />
+  </Style>
+  <Style Selector="MenuFlyoutPresenter.sastrugi">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="4" />
+    <Setter Property="MinWidth" Value="200" />
+  </Style>
+
+  <!-- Menu items inside flyouts -->
+  <Style Selector="ContextMenu.sastrugi MenuItem,
+                   ContextMenu.spotify MenuItem,
+                   controls|SastrugiContextMenu MenuItem,
+                   MenuFlyoutPresenter.sastrugi MenuItem,
+                   MenuItem.sastrugi,
+                   MenuItem.spotify">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityMenuItemPadding}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="MinHeight" Value="36" />
+  </Style>
+  <Style Selector="ContextMenu.sastrugi MenuItem:pointerover,
+                   ContextMenu.spotify MenuItem:pointerover,
+                   controls|SastrugiContextMenu MenuItem:pointerover,
+                   MenuFlyoutPresenter.sastrugi MenuItem:pointerover,
+                   MenuItem.sastrugi:pointerover,
+                   MenuItem.spotify:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+  <Style Selector="ContextMenu.sastrugi MenuItem:selected,
+                   ContextMenu.spotify MenuItem:selected,
+                   controls|SastrugiContextMenu MenuItem:selected,
+                   MenuFlyoutPresenter.sastrugi MenuItem:selected,
+                   MenuItem.sastrugi:selected,
+                   MenuItem.spotify:selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="ContextMenu.sastrugi MenuItem:disabled,
+                   controls|SastrugiContextMenu MenuItem:disabled,
+                   MenuFlyoutPresenter.sastrugi MenuItem:disabled,
+                   MenuItem.sastrugi:disabled,
+                   MenuItem.spotify:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <!-- Accelerator hint -->
+  <Style Selector="ContextMenu.sastrugi MenuItem /template/ TextBlock#PART_InputGestureText,
+                   controls|SastrugiContextMenu MenuItem /template/ TextBlock#PART_InputGestureText,
+                   MenuFlyoutPresenter.sastrugi MenuItem /template/ TextBlock#PART_InputGestureText,
+                   MenuItem.sastrugi /template/ TextBlock#PART_InputGestureText">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Margin" Value="24,0,4,0" />
+  </Style>
+
+  <!-- Submenu chevron -->
+  <Style Selector="MenuItem.sastrugi /template/ Path#PART_ChevronPath,
+                   ContextMenu.sastrugi MenuItem /template/ Path#PART_ChevronPath,
+                   controls|SastrugiContextMenu MenuItem /template/ Path#PART_ChevronPath">
+    <Setter Property="Fill" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+  </Style>
+
+  <!-- Separators -->
+  <Style Selector="ContextMenu.sastrugi Separator,
+                   controls|SastrugiContextMenu Separator,
+                   MenuFlyoutPresenter.sastrugi Separator,
+                   Separator.sastrugi">
+    <Setter Property="Background" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Margin" Value="8,4" />
+  </Style>
+</Styles>

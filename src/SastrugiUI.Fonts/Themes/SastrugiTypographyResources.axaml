@@ -1,0 +1,21 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard"
+                    xmlns:fonts="using:SastrugiUI.Fonts">
+  <!-- Overrides SastrugiTokens typography slots when merged after SastrugiTokens.axaml -->
+  <FontFamily x:Key="SastrugiFontFamilyUi">{x:Static fonts:SastrugiFontFamilies.Ui}</FontFamily>
+  <FontFamily x:Key="SastrugiFontFamilyTitle">{x:Static fonts:SastrugiFontFamilies.Title}</FontFamily>
+
+  <!-- Absolute line heights (px) ≥ DESIGN.md ratios; extra room for CJK metrics. -->
+  <sys:Double x:Key="SastrugiLineHeightSectionTitle">32</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightTight">24</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightNormal">26</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightCaption">21</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightSmall">18</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightBadge">14</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightButton">20</sys:Double>
+  <sys:Double x:Key="SastrugiLineHeightMicro">14</sys:Double>
+
+  <sys:Double x:Key="SastrugiLetterSpacingButton">0.14</sys:Double>
+  <sys:Double x:Key="SastrugiLetterSpacingButtonUpper">1.4</sys:Double>
+</ResourceDictionary>

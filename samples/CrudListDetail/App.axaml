@@ -1,11 +1,11 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:sky="https://skyui.dev"
-             x:Class="SkyUI.Samples.CrudListDetail.App"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Samples.CrudListDetail.App"
              RequestedThemeVariant="Dark"
-             sky:SkyThemeProperties.AccentOverride="#6366F1">
+             sastrugi:SastrugiThemeProperties.AccentOverride="#6366F1">
   <Application.Styles>
     <FluentTheme />
-    <StyleInclude Source="avares://SkyUI.Data/Themes/SkyTheme.WithData.axaml" />
+    <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
   </Application.Styles>
 </Application>

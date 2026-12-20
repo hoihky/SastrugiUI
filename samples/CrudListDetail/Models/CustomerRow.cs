@@ -1,4 +1,4 @@
-namespace SkyUI.Samples.CrudListDetail.Models;
+namespace SastrugiUI.Samples.CrudListDetail.Models;
 
 /// <summary>Grid row projection (adapter DTO for virtual grid binding).</summary>
 public sealed class CustomerRow

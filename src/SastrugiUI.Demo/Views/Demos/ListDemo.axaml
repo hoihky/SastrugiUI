@@ -1,0 +1,77 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:SastrugiUI.Demo.Models"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.ListDemo"
+             x:DataType="vm:ListDemoViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="20" MaxWidth="720">
+                <TextBlock Classes="sastrugi-feature-heading" Text="List" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="SastrugiVirtualTreeView flattens expanded nodes into a virtualized row list. Reuses CheckedListBox adapters, selection, and optional tri-state checkboxes." />
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <TextBlock Text="Selection"
+                                   VerticalAlignment="Center"
+                                   Classes="sastrugi-body-secondary" />
+                        <ComboBox Classes="sastrugi"
+                                  Width="160"
+                                  ItemsSource="{Binding SelectionModes}"
+                                  SelectedItem="{Binding SelectionMode}" />
+                    </StackPanel>
+                    <Button Classes="sastrugi sastrugi-outlined"
+                            Content="{Binding CheckBoxesLabel}"
+                            Command="{Binding ToggleCheckBoxesCommand}" />
+                </StackPanel>
+
+                <sastrugi:SastrugiVirtualTreeView ItemsSource="{Binding Items}"
+                                        SelectionMode="{Binding SelectionMode}"
+                                        ShowCheckBoxes="{Binding ShowCheckBoxes}"
+                                        Indent="20"
+                                        MinHeight="280"
+                                        MaxHeight="360"
+                                        SelectionChanged="OnSelectionChanged"
+                                        CheckedChanged="OnCheckedChanged">
+                    <sastrugi:SastrugiVirtualTreeView.ItemTemplate>
+                        <DataTemplate x:DataType="models:DemoCheckedListNode">
+                            <TextBlock Text="{Binding Title}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SastrugiTextPrimaryBrush}" />
+                        </DataTemplate>
+                    </sastrugi:SastrugiVirtualTreeView.ItemTemplate>
+                </sastrugi:SastrugiVirtualTreeView>
+
+                <TextBlock Classes="sastrugi-body"
+                           Text="{Binding Status}"
+                           TextWrapping="Wrap" />
+
+                <TextBlock Classes="sastrugi-section-title" Text="Async tree loading" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="Expand a lazy node to load children on demand via IAsyncTreeDataSource." />
+                <sastrugi:SastrugiVirtualTreeView x:Name="LazyTree"
+                                        ItemsSource="{Binding LazyItems}"
+                                        ItemAdapter="{Binding LazyItemAdapter}"
+                                        MinHeight="180"
+                                        MaxHeight="220"
+                                        AllowInlineEdit="True"
+                                        EditableAdapter="{Binding LazyEditableAdapter}">
+                    <sastrugi:SastrugiVirtualTreeView.ItemTemplate>
+                        <DataTemplate x:DataType="models:LazyDemoTreeNode">
+                            <TextBlock Text="{Binding Title}" VerticalAlignment="Center" />
+                        </DataTemplate>
+                    </sastrugi:SastrugiVirtualTreeView.ItemTemplate>
+                </sastrugi:SastrugiVirtualTreeView>
+
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Opacity="0.9"
+                           Text="Tip: expand folders with the chevron. Enable checkboxes for tri-state selection like CheckedListBox. Ctrl+click rows when selection mode is Multiple. Double-click a row to edit when inline edit is enabled." />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

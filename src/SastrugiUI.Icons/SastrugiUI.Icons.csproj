@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0</TargetFrameworks>
+    <RootNamespace>SastrugiUI.Icons</RootNamespace>
+    <AssemblyName>SastrugiUI.Icons</AssemblyName>
+    <Description>SastrugiUI icon glyphs, sizes (16/20/24), and optional symbol font helpers.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI.Icons</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Themes\**\*.axaml" />
+  </ItemGroup>
+
+</Project>

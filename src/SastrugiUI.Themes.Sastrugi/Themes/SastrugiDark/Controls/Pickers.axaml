@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls">
+  <ControlTheme x:Key="{x:Type controls:SastrugiDatePicker}"
+                TargetType="controls:SastrugiDatePicker"
+                BasedOn="{StaticResource {x:Type CalendarDatePicker}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiCalendar}"
+                TargetType="controls:SastrugiCalendar"
+                BasedOn="{StaticResource {x:Type Calendar}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiTimePicker}"
+                TargetType="controls:SastrugiTimePicker"
+                BasedOn="{StaticResource {x:Type TimePicker}}" />
+</ResourceDictionary>

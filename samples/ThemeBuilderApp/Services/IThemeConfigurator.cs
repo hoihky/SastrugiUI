@@ -1,6 +1,6 @@
-namespace SkyUI.Samples.ThemeBuilderApp.Services;
+namespace SastrugiUI.Samples.ThemeBuilderApp.Services;
 
-/// <summary>Applies Sky theme options without copying theme XAML.</summary>
+/// <summary>Applies Sastrugi theme options without copying theme XAML.</summary>
 public interface IThemeConfigurator
 {
     void ApplyVariant(string variantName);

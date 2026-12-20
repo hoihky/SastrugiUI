@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Video timeline roadmap · SkyUI</title>
+  <title>Video timeline roadmap · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Video timeline roadmap</h1>
           </header>
-          <div class="doc-body"><p><code>VideoTimeline</code> is a multi-track sequencing control in <code>SkyUI.Controls</code>. It supports scrubbing, zoom, clip move/trim, markers, clipboard editing, and basic playback. This document defines the path from the current prototype to a control suitable for <strong>video editors</strong> and <strong>sprite animation editors</strong>.</p>
+          <div class="doc-body"><p><code>VideoTimeline</code> is a multi-track sequencing control in <code>SastrugiUI.Controls</code>. It supports scrubbing, zoom, clip move/trim, markers, clipboard editing, and basic playback. This document defines the path from the current prototype to a control suitable for <strong>video editors</strong> and <strong>sprite animation editors</strong>.</p>
 <h2 id="current-state-v1">Current state (v1)</h2>
 <table class="table">
 <thead>
@@ -207,7 +207,7 @@
 <li><strong>Testable</strong> — pure logic (snap, split, undo) covered by unit tests; headless tests for public API where practical.</li>
 </ol>
 <h2 id="target-architecture">Target architecture</h2>
-<pre><code class="language-text">SkyUI.Controls.Timeline
+<pre><code class="language-text">SastrugiUI.Controls.Timeline
 ├── Model/
 │   ├── TimelineProject.cs      Tracks, clips, markers, keyframes, duration
 │   ├── TimelineTrack.cs        (+ TimelineTrackItem compat alias)
@@ -301,11 +301,11 @@
 </tr>
 <tr>
 <td>Themed headless tests</td>
-<td>Clipboard paste and template wiring verified with Sky theme</td>
+<td>Clipboard paste and template wiring verified with Sastrugi theme</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Exit criteria:</strong> Demo shows snap toggle, split, undo/redo; 70+ unit tests and themed headless coverage; no regressions in other SkyUI controls. <strong>Met.</strong></p>
+<p><strong>Exit criteria:</strong> Demo shows snap toggle, split, undo/redo; 70+ unit tests and themed headless coverage; no regressions in other SastrugiUI controls. <strong>Met.</strong></p>
 <h3 id="phase-2-time-modes-and-transport-foundation-done">Phase 2 — Time modes and transport (foundation done)</h3>
 <ul>
 <li>FPS and frame-based ruler; frame labels (<code>fN</code>) on ruler when <code>TimeUnit</code> is <code>Frames</code></li>
@@ -390,7 +390,7 @@
 <p>Both share Phase 1 (snap, undo, split, stable selection) and the command/undo pipeline.</p>
 <h2 id="demo-and-docs">Demo and docs</h2>
 <ul>
-<li><code>SkyUI.Demo</code> → <strong>Video timeline</strong> page exercises the control.</li>
+<li><code>SastrugiUI.Demo</code> → <strong>Video timeline</strong> page exercises the control.</li>
 <li>After each phase, update this roadmap and <code>current-state.md</code>.</li>
 <li>Regenerate HTML: <code>./docs/build-docs.sh</code> (requires sibling MDWeb repo).</li>
 </ul>
@@ -401,7 +401,7 @@
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

@@ -3,49 +3,49 @@ title: Menu keyboard accelerators
 order: 60
 ---
 
-SkyUI menus use Avalonia `MenuItem.InputGesture` (`KeyGesture`) for keyboard shortcuts. Accelerators are shown on the right side of each menu item and are handled by the platform when the menu is not open.
+SastrugiUI menus use Avalonia `MenuItem.InputGesture` (`KeyGesture`) for keyboard shortcuts. Accelerators are shown on the right side of each menu item and are handled by the platform when the menu is not open.
 
 ## Quick start
 
 ### XAML (MVVM)
 
 ```xml
-<sky:SkyMenuBar>
+<sastrugi:SastrugiMenuBar>
   <MenuItem Header="_File">
     <MenuItem Header="_Save"
-              InputGesture="{x:Static sky:SkyMenuGestures.Save}"
+              InputGesture="{x:Static sastrugi:SastrugiMenuGestures.Save}"
               Command="{Binding SaveCommand}" />
   </MenuItem>
-</sky:SkyMenuBar>
+</sastrugi:SastrugiMenuBar>
 
-<sky:SkyContextMenu>
+<sastrugi:SastrugiContextMenu>
   <MenuItem Header="Copy"
             InputGesture="{Binding CopyGesture}"
             Command="{Binding CopyCommand}" />
-</sky:SkyContextMenu>
+</sastrugi:SastrugiContextMenu>
 ```
 
 ### View model
 
 ```csharp
-public KeyGesture SaveGesture => SkyMenuGestures.Save;
+public KeyGesture SaveGesture => SastrugiMenuGestures.Save;
 
 public ICommand SaveCommand { get; }
 ```
 
 Bind `InputGesture` to a `KeyGesture` property and `Command` to your `ICommand`. The menu item handles display; the command handles execution when clicked.
 
-## Sky controls
+## Sastrugi controls
 
 | Control | Use for |
 |---------|---------|
-| `SkyMenuBar` | Top application menu (`Menu` with `sky` styling) |
-| `SkyContextMenu` | Right-click menus |
-| `SkyMenuFlyout` | Dropdown from buttons or toolbar items |
+| `SastrugiMenuBar` | Top application menu (`Menu` with `sastrugi` styling) |
+| `SastrugiContextMenu` | Right-click menus |
+| `SastrugiMenuFlyout` | Dropdown from buttons or toolbar items |
 
-All apply `Classes="sky"` automatically. Child `MenuItem` elements inherit styling from the parent menu.
+All apply `Classes="sastrugi"` automatically. Child `MenuItem` elements inherit styling from the parent menu.
 
-## Standard gestures (`SkyMenuGestures`)
+## Standard gestures (`SastrugiMenuGestures`)
 
 | Gesture | Default | Action |
 |---------|---------|--------|
@@ -66,20 +66,20 @@ All apply `Classes="sky"` automatically. Child `MenuItem` elements inherit styli
 
 Use these constants instead of hard-coding strings so menus stay consistent across the app.
 
-## Formatting and parsing (`SkyAccelerator`)
+## Formatting and parsing (`SastrugiAccelerator`)
 
 ```csharp
 // Platform-specific display (Ctrl+S on Windows, ⌘S on macOS)
-var label = SkyAccelerator.Format(SkyMenuGestures.Save);
+var label = SastrugiAccelerator.Format(SastrugiMenuGestures.Save);
 
 // Parse user-entered shortcut strings
-var gesture = SkyAccelerator.Parse("Ctrl+Shift+S");
+var gesture = SastrugiAccelerator.Parse("Ctrl+Shift+S");
 ```
 
-For bindings, use `SkyAcceleratorFormatConverter`:
+For bindings, use `SastrugiAcceleratorFormatConverter`:
 
 ```xml
-<TextBlock Text="{Binding SaveGesture, Converter={x:Static sky:SkyAcceleratorFormatConverter.Instance}}" />
+<TextBlock Text="{Binding SaveGesture, Converter={x:Static sastrugi:SastrugiAcceleratorFormatConverter.Instance}}" />
 ```
 
 ## Mnemonics (access keys)
@@ -111,18 +111,18 @@ For app-wide shortcuts (e.g. Ctrl+S always saves), add `KeyBinding` on the windo
 ```
 
 ```csharp
-new KeyBinding { Gesture = SkyMenuGestures.Save, Command = SaveCommand }
+new KeyBinding { Gesture = SastrugiMenuGestures.Save, Command = SaveCommand }
 ```
 
 ## Platform notes
 
 - **Windows / Linux:** Modifiers display as `Ctrl`, `Alt`, `Shift`.
 - **macOS:** Modifiers display as `⌘`, `⌥`, `⇧` via `PlatformKeyGestureConverter`.
-- Use `SkyMenuGestures` with `KeyModifiers.Control`; Avalonia maps to Command (⌘) on macOS where appropriate.
+- Use `SastrugiMenuGestures` with `KeyModifiers.Control`; Avalonia maps to Command (⌘) on macOS where appropriate.
 
 ## Styling
 
-Menu styles live in `Themes/SkyDark/Controls/Menus.Styles.axaml`. Apply `Classes="sky"` on `Menu`, `ContextMenu`, or use `Sky*` menu controls. Focus rings use `SkyFocusRingBrush` for keyboard navigation (WCAG 2.4.7).
+Menu styles live in `Themes/SastrugiDark/Controls/Menus.Styles.axaml`. Apply `Classes="sastrugi"` on `Menu`, `ContextMenu`, or use `Sastrugi*` menu controls. Focus rings use `SastrugiFocusRingBrush` for keyboard navigation (WCAG 2.4.7).
 
 ## Related
 

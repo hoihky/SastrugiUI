@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SastrugiUI.Core/SastrugiUI.Core.csproj" />
+    <Project Path="src/SastrugiUI.Data/SastrugiUI.Data.csproj" />
+    <Project Path="src/SastrugiUI.Demo/SastrugiUI.Demo.csproj" />
+    <Project Path="src/SastrugiUI.Demo.Mobile/SastrugiUI.Demo.Mobile.csproj" />
+    <Project Path="src/SastrugiUI.Demo.iOS/SastrugiUI.Demo.iOS.csproj" />
+    <Project Path="src/SastrugiUI.Diagram/SastrugiUI.Diagram.csproj" />
+    <Project Path="src/SastrugiUI.Fonts/SastrugiUI.Fonts.csproj" />
+    <Project Path="src/SastrugiUI.Icons/SastrugiUI.Icons.csproj" />
+    <Project Path="src/SastrugiUI.Themes.Sastrugi/SastrugiUI.Themes.Sastrugi.csproj" />
+    <Project Path="src/SastrugiUI/SastrugiUI.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/SampleInfrastructure/SampleInfrastructure.csproj" />
+    <Project Path="samples/SettingsApp/SettingsApp.csproj" />
+    <Project Path="samples/CrudListDetail/CrudListDetail.csproj" />
+    <Project Path="samples/ThemeBuilderApp/ThemeBuilderApp.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SastrugiUI.UnitTests/SastrugiUI.UnitTests.csproj" />
+    <Project Path="tests/SastrugiUI.HeadlessTests/SastrugiUI.HeadlessTests.csproj" />
+  </Folder>
+</Solution>

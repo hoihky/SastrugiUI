@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- Sastrugi Aurora — dark: deep violet surfaces, vivid accent spectrum -->
+  <Color x:Key="SastrugiPaletteBackground">#08070F</Color>
+  <Color x:Key="SastrugiPaletteSurface">#12101C</Color>
+  <Color x:Key="SastrugiPaletteSurfaceElevated">#1A1728</Color>
+  <Color x:Key="SastrugiPaletteCard">#211D32</Color>
+  <Color x:Key="SastrugiPaletteCardMid">#2B2640</Color>
+  <Color x:Key="SastrugiPaletteTextPrimary">#FAFAFF</Color>
+  <Color x:Key="SastrugiPaletteTextSecondary">#9D96B5</Color>
+  <Color x:Key="SastrugiPaletteTextSecondaryBright">#BEB8D4</Color>
+  <Color x:Key="SastrugiPaletteTextLight">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteAccent">#9333EA</Color>
+  <Color x:Key="SastrugiPaletteAccentPressed">#7E22CE</Color>
+  <Color x:Key="SastrugiPaletteOnAccent">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteDanger">#F472B6</Color>
+  <Color x:Key="SastrugiPaletteWarning">#FCD34D</Color>
+  <Color x:Key="SastrugiPaletteInfo">#22D3EE</Color>
+  <Color x:Key="SastrugiPaletteBorder">#6B6288</Color>
+  <Color x:Key="SastrugiPaletteBorderStrong">#5B5278</Color>
+  <Color x:Key="SastrugiPaletteSeparator">#6B6288</Color>
+  <Color x:Key="SastrugiPaletteLightPill">#E8E4FF</Color>
+  <Color x:Key="SastrugiPaletteLightPillText">#12101C</Color>
+  <Color x:Key="SastrugiPaletteHoverTint">#269333EA</Color>
+  <Color x:Key="SastrugiPaletteListHover">#30FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteSelectedTint">#4D9333EA</Color>
+  <Color x:Key="SastrugiPaletteSelectedBorder">#80C084FC</Color>
+  <Color x:Key="SastrugiPaletteDisabledForeground">#6A647F</Color>
+  <Color x:Key="SastrugiPaletteDisabledBorder">#322D48</Color>
+  <Color x:Key="SastrugiPaletteAvatarFallback">#3A3450</Color>
+  <Color x:Key="SastrugiPaletteBadgeNeutral">#2B2640</Color>
+  <Color x:Key="SastrugiPaletteFocusRing">#C084FC</Color>
+  <Color x:Key="SastrugiPaletteScrim">#CC08070F</Color>
+</ResourceDictionary>

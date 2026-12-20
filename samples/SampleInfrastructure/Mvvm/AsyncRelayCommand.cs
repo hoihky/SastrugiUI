@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace SkyUI.Samples.Infrastructure.Mvvm;
+namespace SastrugiUI.Samples.Infrastructure.Mvvm;
 
 /// <summary>Asynchronous command that prevents overlapping execution.</summary>
 public sealed class AsyncRelayCommand : ICommand

@@ -1,0 +1,324 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls.Professional">
+  <LinearGradientBrush x:Key="SastrugiColorPickerSpectrumBrush" StartPoint="0%,50%" EndPoint="100%,50%">
+    <GradientStop Color="#FFFF0000" Offset="0" />
+    <GradientStop Color="#FFFFFF00" Offset="0.17" />
+    <GradientStop Color="#FF00FF00" Offset="0.33" />
+    <GradientStop Color="#FF00FFFF" Offset="0.5" />
+    <GradientStop Color="#FF0000FF" Offset="0.67" />
+    <GradientStop Color="#FFFF00FF" Offset="0.83" />
+    <GradientStop Color="#FFFF0000" Offset="1" />
+  </LinearGradientBrush>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiPropertyGrid}" TargetType="controls:SastrugiPropertyGrid">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="12" ClipToBounds="True" CornerRadius="8">
+          <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Name="PART_CategoriesHost" Spacing="0" />
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiColorPicker}" TargetType="controls:SastrugiColorPicker">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel Spacing="8">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <Border Name="PART_Preview" Width="40" Height="40" CornerRadius="6"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="1" Cursor="Hand" />
+            <Border Name="PART_Spectrum" Grid.Column="1" Height="96" CornerRadius="6"
+                    Background="{StaticResource SastrugiColorPickerSpectrumBrush}" Cursor="Hand" />
+          </Grid>
+          <TextBox Name="PART_HexBox" Classes="sastrugi"
+                   IsVisible="{TemplateBinding ShowHexInput}"
+                   PlaceholderText="#RRGGBB" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiImageViewer}" TargetType="controls:SastrugiImageViewer">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="4">
+          <ScrollViewer Name="PART_Scroll" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+            <Image Name="PART_Image" Source="{TemplateBinding Source}" />
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiTreeView}" TargetType="controls:SastrugiTreeView">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="6">
+          <StackPanel Name="PART_ItemsHost" Spacing="0" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiTagEditor}" TargetType="controls:SastrugiTagEditor">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="10">
+          <StackPanel Spacing="8">
+            <WrapPanel Name="PART_TagsHost" />
+            <TextBox Name="PART_Input" Classes="sastrugi" PlaceholderText="{TemplateBinding PlaceholderText}" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDualRangeSlider}" TargetType="controls:SastrugiDualRangeSlider">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Grid Name="PART_Track" Height="32" Margin="8,0">
+          <Border Height="4" VerticalAlignment="Center" CornerRadius="2"
+                  Background="{DynamicResource SastrugiBorderBrush}" />
+          <Border Name="PART_Fill" Height="4" VerticalAlignment="Center" CornerRadius="2"
+                  Background="{DynamicResource SastrugiAccentBrush}" HorizontalAlignment="Stretch" />
+          <Border Name="PART_StartThumb" Width="16" Height="16" CornerRadius="8"
+                  VerticalAlignment="Center" HorizontalAlignment="Left"
+                  Background="{DynamicResource SastrugiTextPrimaryBrush}"
+                  BorderBrush="{DynamicResource SastrugiAccentBrush}" BorderThickness="2" />
+          <Border Name="PART_EndThumb" Width="16" Height="16" CornerRadius="8"
+                  VerticalAlignment="Center" HorizontalAlignment="Left"
+                  Background="{DynamicResource SastrugiTextPrimaryBrush}"
+                  BorderBrush="{DynamicResource SastrugiAccentBrush}" BorderThickness="2" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiRichTextBox}" TargetType="controls:SastrugiRichTextBox">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="10">
+          <StackPanel Spacing="8">
+            <StackPanel Name="PART_Toolbar" Orientation="Horizontal" Spacing="6"
+                        IsVisible="{TemplateBinding ShowToolbar}" />
+            <TextBox Name="PART_Editor" Classes="sastrugi" AcceptsReturn="True"
+                     MinHeight="120" TextWrapping="Wrap" />
+            <StackPanel Spacing="4" IsVisible="{TemplateBinding ShowLivePreview}">
+              <TextBlock Classes="sastrugi-body-secondary" Text="Preview" />
+              <Border Padding="10" CornerRadius="6"
+                      BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="1"
+                      Background="{DynamicResource SastrugiSurfaceElevatedBrush}">
+                <TextBlock Name="PART_Preview" TextWrapping="Wrap" MinHeight="72"
+                           Classes="sastrugi-body-secondary" />
+              </Border>
+            </StackPanel>
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiStepper}" TargetType="controls:SastrugiStepper">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="12">
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+            <StackPanel Name="PART_StepsHost" Orientation="Horizontal" Spacing="0" />
+          </ScrollViewer>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDockPanel}" TargetType="controls:SastrugiDockPanel">
+    <Setter Property="MinWidth" Value="120" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-dock-zone" Padding="0" ClipToBounds="True"
+                BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="0,0,1,0">
+          <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0" Classes="sastrugi-dock-tab-strip" Padding="8,6,8,0"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="0,0,0,1">
+              <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Name="PART_TabStrip" Orientation="Horizontal" Spacing="2" />
+              </ScrollViewer>
+            </Border>
+            <Grid Grid.Row="1" Classes="sastrugi-dock-content-host">
+              <ContentPresenter Name="PART_ContentHost" Margin="10" />
+              <controls:SastrugiDockResizeGrip Name="PART_ResizeGrip" />
+            </Grid>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDockFloatWindow}" TargetType="controls:SastrugiDockFloatWindow">
+    <Setter Property="MinWidth" Value="240" />
+    <Setter Property="MinHeight" Value="160" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card sastrugi-dock-float-window" Padding="0" ClipToBounds="True"
+                BoxShadow="{DynamicResource SastrugiElevation2}"
+                BorderBrush="{DynamicResource SastrugiBorderStrongBrush}" BorderThickness="1">
+          <Grid RowDefinitions="Auto,*">
+            <Grid Name="PART_TitleBar" Grid.Row="0" ColumnDefinitions="Auto,*,Auto,Auto"
+                  Classes="sastrugi-dock-float-titlebar"
+                  ColumnSpacing="4" Margin="0,0,0,1">
+              <Border Grid.Column="0" Width="4" Height="16" Margin="10,0,0,0"
+                      VerticalAlignment="Center" CornerRadius="2"
+                      Background="{DynamicResource SastrugiSelectedBorderBrush}" Opacity="0.85" />
+              <TextBlock Name="PART_TitleText" Grid.Column="1" Margin="8,8,4,8"
+                         Classes="sastrugi-section-title" VerticalAlignment="Center" />
+              <Button Name="PART_Dock" Grid.Column="2" Classes="sastrugi sastrugi-subtle sastrugi-dock-chrome-button"
+                      Content="⧉" ToolTip.Tip="Dock to previous zone" MinWidth="28" MinHeight="28" Padding="4" />
+              <Button Name="PART_Close" Grid.Column="3" Classes="sastrugi sastrugi-subtle sastrugi-dock-chrome-button"
+                      Content="×" ToolTip.Tip="Close" MinWidth="28" MinHeight="28" Padding="4" />
+            </Grid>
+            <Border Grid.Row="1" Classes="sastrugi-dock-float-body" Padding="0">
+              <ContentPresenter Name="PART_ContentHost" Margin="10" />
+            </Border>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDockManager}" TargetType="controls:SastrugiDockManager">
+    <Setter Property="MinHeight" Value="280" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-dock-shell" Padding="0" ClipToBounds="True"
+                Background="{DynamicResource SastrugiSurfaceBrush}"
+                BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="1">
+          <Grid Name="PART_Root" RowDefinitions="*,Auto" ColumnDefinitions="Auto,*,Auto">
+            <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="0"
+                  RowDefinitions="Auto,*" RowSpacing="2"
+                  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+              <controls:SastrugiDocumentWell Name="PART_LeftDocumentZone" Grid.Row="0"
+                                        ShellPlacementFilter="Left" IsVisible="False"
+                                        MinHeight="120" MaxHeight="280"
+                                        VerticalAlignment="Top"
+                                        ItemsSource="{TemplateBinding Documents}"
+                                        SelectedDocument="{TemplateBinding SelectedDocument, Mode=TwoWay}" />
+              <controls:SastrugiDockPanel Name="PART_LeftPanel" Grid.Row="1"
+                                   Zone="Left"
+                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+            </Grid>
+            <Grid Grid.Row="0" Grid.Column="1" RowDefinitions="*">
+              <controls:SastrugiDocumentWell Name="PART_DocumentWell" Grid.Row="0"
+                                        HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                                        ItemsSource="{TemplateBinding Documents}"
+                                        SelectedDocument="{TemplateBinding SelectedDocument, Mode=TwoWay}" />
+            </Grid>
+            <Canvas Name="PART_FloatCanvas"
+                    Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="3"
+                    Panel.ZIndex="150"
+                    HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                    IsHitTestVisible="True" />
+            <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="2"
+                  RowDefinitions="Auto,*" RowSpacing="2"
+                  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+              <controls:SastrugiDocumentWell Name="PART_RightDocumentZone" Grid.Row="0"
+                                        ShellPlacementFilter="Right" IsVisible="False"
+                                        MinHeight="120" MaxHeight="280"
+                                        VerticalAlignment="Top"
+                                        ItemsSource="{TemplateBinding Documents}"
+                                        SelectedDocument="{TemplateBinding SelectedDocument, Mode=TwoWay}" />
+              <controls:SastrugiDockPanel Name="PART_RightPanel" Grid.Row="1"
+                                   Zone="Right"
+                                   VerticalAlignment="Stretch" HorizontalAlignment="Stretch" />
+            </Grid>
+            <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,*" RowSpacing="2"
+                  VerticalAlignment="Stretch" HorizontalAlignment="Stretch">
+              <controls:SastrugiDocumentWell Name="PART_BottomDocumentZone" Grid.Row="0"
+                                        ShellPlacementFilter="Bottom" IsVisible="False"
+                                        MinHeight="100" MaxHeight="240"
+                                        VerticalAlignment="Top"
+                                        ItemsSource="{TemplateBinding Documents}"
+                                        SelectedDocument="{TemplateBinding SelectedDocument, Mode=TwoWay}" />
+              <controls:SastrugiDockPanel Name="PART_BottomPanel" Grid.Row="1" Zone="Bottom"
+                                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </Grid>
+            <Panel Name="PART_DropOverlay" Grid.Row="0" Grid.Column="0" Grid.RowSpan="2" Grid.ColumnSpan="3"
+                   IsVisible="False" IsHitTestVisible="False" ZIndex="200"
+                   Background="#66000000">
+            <Border Name="PART_DropLeft" Classes="sastrugi-dock-drop-target" HorizontalAlignment="Left"
+                    Width="112" Margin="8" VerticalAlignment="Stretch">
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+                <TextBlock Classes="sastrugi-dock-drop-glyph" Text="◧" />
+                <TextBlock Classes="sastrugi-caption" Text="Dock left" />
+              </StackPanel>
+            </Border>
+            <Border Name="PART_DropRight" Classes="sastrugi-dock-drop-target" HorizontalAlignment="Right"
+                    Width="112" Margin="8" VerticalAlignment="Stretch">
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+                <TextBlock Classes="sastrugi-dock-drop-glyph" Text="◨" />
+                <TextBlock Classes="sastrugi-caption" Text="Dock right" />
+              </StackPanel>
+            </Border>
+            <Border Name="PART_DropBottom" Classes="sastrugi-dock-drop-target" VerticalAlignment="Bottom"
+                    Height="88" Margin="8" HorizontalAlignment="Stretch">
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+                <TextBlock Classes="sastrugi-dock-drop-glyph" Text="▬" />
+                <TextBlock Classes="sastrugi-caption" Text="Dock bottom" />
+              </StackPanel>
+            </Border>
+            <Border Name="PART_DropFloat" Classes="sastrugi-dock-drop-target" HorizontalAlignment="Center"
+                    VerticalAlignment="Center" MinWidth="220" MinHeight="120" Margin="8" Padding="16">
+              <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="6">
+                <TextBlock Classes="sastrugi-dock-drop-glyph" Text="⬚" />
+                <TextBlock Classes="sastrugi-caption" Text="Float" />
+                <TextBlock Classes="sastrugi-body-secondary" Text="Center of document area"
+                           TextAlignment="Center" TextWrapping="Wrap" MaxWidth="180" />
+              </StackPanel>
+            </Border>
+          </Panel>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiDocumentWell}" TargetType="controls:SastrugiDocumentWell">
+    <Setter Property="MinHeight" Value="200" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card sastrugi-document-well-chrome" Padding="0">
+          <Grid RowDefinitions="Auto,*">
+            <Border Grid.Row="0" Classes="sastrugi-dock-tab-strip" Padding="8,6,8,0"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}" BorderThickness="0,0,0,1">
+              <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Name="PART_TabStrip" Orientation="Horizontal" Spacing="4" />
+              </ScrollViewer>
+            </Border>
+            <ContentPresenter Name="PART_ContentHost" Grid.Row="1" Margin="12" />
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiWizard}" TargetType="controls:SastrugiWizard">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Classes="sastrugi-card" Padding="16">
+          <Grid RowDefinitions="*,Auto" RowSpacing="12">
+            <ContentPresenter Name="PART_PageHost" Grid.Row="0" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+              <Button Name="PART_Back" Classes="sastrugi" Content="Back" />
+              <Button Name="PART_Next" Classes="sastrugi sastrugi-primary" Content="Next" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+</ResourceDictionary>

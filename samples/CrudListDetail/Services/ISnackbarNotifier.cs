@@ -1,8 +1,8 @@
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.CrudListDetail.Services;
+namespace SastrugiUI.Samples.CrudListDetail.Services;
 
 public interface ISnackbarNotifier
 {
-    void Show(string message, SkyFeedbackVariant variant = SkyFeedbackVariant.Neutral);
+    void Show(string message, SastrugiFeedbackVariant variant = SastrugiFeedbackVariant.Neutral);
 }

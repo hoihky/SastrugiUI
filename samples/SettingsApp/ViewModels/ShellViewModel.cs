@@ -1,12 +1,12 @@
 using System.Collections.ObjectModel;
 using System.Windows.Input;
-using SkyUI.Controls;
-using SkyUI.Samples.Infrastructure.Mvvm;
-using SkyUI.Samples.Infrastructure.Navigation;
-using SkyUI.Samples.SettingsApp.Models;
-using SkyUI.Samples.SettingsApp.Services;
+using SastrugiUI.Controls;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Samples.Infrastructure.Navigation;
+using SastrugiUI.Samples.SettingsApp.Models;
+using SastrugiUI.Samples.SettingsApp.Services;
 
-namespace SkyUI.Samples.SettingsApp.ViewModels;
+namespace SastrugiUI.Samples.SettingsApp.ViewModels;
 
 public sealed class ShellViewModel : ViewModelBase
 {
@@ -77,7 +77,7 @@ public sealed class ShellViewModel : ViewModelBase
         if (!profilePage.Validate())
         {
             SelectedNavigationIndex = 0;
-            snackbarNotifier.Show("Fix validation errors before saving.", SkyFeedbackVariant.Warning);
+            snackbarNotifier.Show("Fix validation errors before saving.", SastrugiFeedbackVariant.Warning);
             return;
         }
 
@@ -86,7 +86,7 @@ public sealed class ShellViewModel : ViewModelBase
         notificationPage.ApplyTo(document.Notifications);
 
         await settingsStore.SaveAsync(document).ConfigureAwait(true);
-        snackbarNotifier.Show("Settings saved.", SkyFeedbackVariant.Success);
+        snackbarNotifier.Show("Settings saved.", SastrugiFeedbackVariant.Success);
     }
 
     private async Task ResetAsync()
@@ -94,7 +94,7 @@ public sealed class ShellViewModel : ViewModelBase
         document = new SettingsDocument();
         ApplyDocumentToPages();
         await settingsStore.SaveAsync(document).ConfigureAwait(true);
-        snackbarNotifier.Show("Settings reset to defaults.", SkyFeedbackVariant.Neutral);
+        snackbarNotifier.Show("Settings reset to defaults.", SastrugiFeedbackVariant.Neutral);
     }
 
     private void ApplyDocumentToPages()

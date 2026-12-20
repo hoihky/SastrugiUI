@@ -1,7 +1,7 @@
 using Avalonia.Controls;
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.SettingsApp.Views;
+namespace SastrugiUI.Samples.SettingsApp.Views;
 
 public partial class ShellWindow : Window
 {
@@ -10,5 +10,5 @@ public partial class ShellWindow : Window
         InitializeComponent();
     }
 
-    public SkySnackbarHost SnackbarHost => SnackbarHostControl;
+    public SastrugiSnackbarHost SnackbarHost => SnackbarHostControl;
 }

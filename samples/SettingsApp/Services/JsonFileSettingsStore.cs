@@ -1,7 +1,7 @@
 using System.Text.Json;
-using SkyUI.Samples.SettingsApp.Models;
+using SastrugiUI.Samples.SettingsApp.Models;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 /// <summary>File-based settings store for the desktop sample.</summary>
 public sealed class JsonFileSettingsStore : ISettingsStore
@@ -18,7 +18,7 @@ public sealed class JsonFileSettingsStore : ISettingsStore
     {
         var folder = Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "SkyUI",
+            "SastrugiUI",
             "SettingsApp");
         Directory.CreateDirectory(folder);
         filePath = Path.Combine(folder, "settings.json");

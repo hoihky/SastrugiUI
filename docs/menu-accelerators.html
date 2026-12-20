@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Menu keyboard accelerators · SkyUI</title>
+  <title>Menu keyboard accelerators · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,30 +126,30 @@
           <header class="doc-header">
             <h1>Menu keyboard accelerators</h1>
           </header>
-          <div class="doc-body"><p>SkyUI menus use Avalonia <code>MenuItem.InputGesture</code> (<code>KeyGesture</code>) for keyboard shortcuts. Accelerators are shown on the right side of each menu item and are handled by the platform when the menu is not open.</p>
+          <div class="doc-body"><p>SastrugiUI menus use Avalonia <code>MenuItem.InputGesture</code> (<code>KeyGesture</code>) for keyboard shortcuts. Accelerators are shown on the right side of each menu item and are handled by the platform when the menu is not open.</p>
 <h2 id="quick-start">Quick start</h2>
 <h3 id="xaml-mvvm">XAML (MVVM)</h3>
-<pre><code class="language-xml">&lt;sky:SkyMenuBar&gt;
+<pre><code class="language-xml">&lt;sastrugi:SastrugiMenuBar&gt;
   &lt;MenuItem Header="_File"&gt;
     &lt;MenuItem Header="_Save"
-              InputGesture="{x:Static sky:SkyMenuGestures.Save}"
+              InputGesture="{x:Static sastrugi:SastrugiMenuGestures.Save}"
               Command="{Binding SaveCommand}" /&gt;
   &lt;/MenuItem&gt;
-&lt;/sky:SkyMenuBar&gt;
+&lt;/sastrugi:SastrugiMenuBar&gt;
 
-&lt;sky:SkyContextMenu&gt;
+&lt;sastrugi:SastrugiContextMenu&gt;
   &lt;MenuItem Header="Copy"
             InputGesture="{Binding CopyGesture}"
             Command="{Binding CopyCommand}" /&gt;
-&lt;/sky:SkyContextMenu&gt;
+&lt;/sastrugi:SastrugiContextMenu&gt;
 </code></pre>
 <h3 id="view-model">View model</h3>
-<pre><code class="language-csharp">public KeyGesture SaveGesture =&gt; SkyMenuGestures.Save;
+<pre><code class="language-csharp">public KeyGesture SaveGesture =&gt; SastrugiMenuGestures.Save;
 
 public ICommand SaveCommand { get; }
 </code></pre>
 <p>Bind <code>InputGesture</code> to a <code>KeyGesture</code> property and <code>Command</code> to your <code>ICommand</code>. The menu item handles display; the command handles execution when clicked.</p>
-<h2 id="sky-controls">Sky controls</h2>
+<h2 id="sastrugi-controls">Sastrugi controls</h2>
 <table class="table">
 <thead>
 <tr>
@@ -159,21 +159,21 @@ public ICommand SaveCommand { get; }
 </thead>
 <tbody>
 <tr>
-<td><code>SkyMenuBar</code></td>
-<td>Top application menu (<code>Menu</code> with <code>sky</code> styling)</td>
+<td><code>SastrugiMenuBar</code></td>
+<td>Top application menu (<code>Menu</code> with <code>sastrugi</code> styling)</td>
 </tr>
 <tr>
-<td><code>SkyContextMenu</code></td>
+<td><code>SastrugiContextMenu</code></td>
 <td>Right-click menus</td>
 </tr>
 <tr>
-<td><code>SkyMenuFlyout</code></td>
+<td><code>SastrugiMenuFlyout</code></td>
 <td>Dropdown from buttons or toolbar items</td>
 </tr>
 </tbody>
 </table>
-<p>All apply <code>Classes="sky"</code> automatically. Child <code>MenuItem</code> elements inherit styling from the parent menu.</p>
-<h2 id="standard-gestures-skymenugestures">Standard gestures (<code>SkyMenuGestures</code>)</h2>
+<p>All apply <code>Classes="sastrugi"</code> automatically. Child <code>MenuItem</code> elements inherit styling from the parent menu.</p>
+<h2 id="standard-gestures-skymenugestures">Standard gestures (<code>SastrugiMenuGestures</code>)</h2>
 <table class="table">
 <thead>
 <tr>
@@ -256,15 +256,15 @@ public ICommand SaveCommand { get; }
 </tbody>
 </table>
 <p>Use these constants instead of hard-coding strings so menus stay consistent across the app.</p>
-<h2 id="formatting-and-parsing-skyaccelerator">Formatting and parsing (<code>SkyAccelerator</code>)</h2>
+<h2 id="formatting-and-parsing-skyaccelerator">Formatting and parsing (<code>SastrugiAccelerator</code>)</h2>
 <pre><code class="language-csharp">// Platform-specific display (Ctrl+S on Windows, ⌘S on macOS)
-var label = SkyAccelerator.Format(SkyMenuGestures.Save);
+var label = SastrugiAccelerator.Format(SastrugiMenuGestures.Save);
 
 // Parse user-entered shortcut strings
-var gesture = SkyAccelerator.Parse("Ctrl+Shift+S");
+var gesture = SastrugiAccelerator.Parse("Ctrl+Shift+S");
 </code></pre>
-<p>For bindings, use <code>SkyAcceleratorFormatConverter</code>:</p>
-<pre><code class="language-xml">&lt;TextBlock Text="{Binding SaveGesture, Converter={x:Static sky:SkyAcceleratorFormatConverter.Instance}}" /&gt;
+<p>For bindings, use <code>SastrugiAcceleratorFormatConverter</code>:</p>
+<pre><code class="language-xml">&lt;TextBlock Text="{Binding SaveGesture, Converter={x:Static sastrugi:SastrugiAcceleratorFormatConverter.Instance}}" /&gt;
 </code></pre>
 <h2 id="mnemonics-access-keys">Mnemonics (access keys)</h2>
 <p>Prefix a letter in <code>Header</code> with <code>_</code> to define a mnemonic:</p>
@@ -305,16 +305,16 @@ var gesture = SkyAccelerator.Parse("Ctrl+Shift+S");
   ...
 &lt;/Window&gt;
 </code></pre>
-<pre><code class="language-csharp">new KeyBinding { Gesture = SkyMenuGestures.Save, Command = SaveCommand }
+<pre><code class="language-csharp">new KeyBinding { Gesture = SastrugiMenuGestures.Save, Command = SaveCommand }
 </code></pre>
 <h2 id="platform-notes">Platform notes</h2>
 <ul>
 <li><strong>Windows / Linux:</strong> Modifiers display as <code>Ctrl</code>, <code>Alt</code>, <code>Shift</code>.</li>
 <li><strong>macOS:</strong> Modifiers display as <code>⌘</code>, <code>⌥</code>, <code>⇧</code> via <code>PlatformKeyGestureConverter</code>.</li>
-<li>Use <code>SkyMenuGestures</code> with <code>KeyModifiers.Control</code>; Avalonia maps to Command (⌘) on macOS where appropriate.</li>
+<li>Use <code>SastrugiMenuGestures</code> with <code>KeyModifiers.Control</code>; Avalonia maps to Command (⌘) on macOS where appropriate.</li>
 </ul>
 <h2 id="styling">Styling</h2>
-<p>Menu styles live in <code>Themes/SkyDark/Controls/Menus.Styles.axaml</code>. Apply <code>Classes="sky"</code> on <code>Menu</code>, <code>ContextMenu</code>, or use <code>Sky*</code> menu controls. Focus rings use <code>SkyFocusRingBrush</code> for keyboard navigation (WCAG 2.4.7).</p>
+<p>Menu styles live in <code>Themes/SastrugiDark/Controls/Menus.Styles.axaml</code>. Apply <code>Classes="sastrugi"</code> on <code>Menu</code>, <code>ContextMenu</code>, or use <code>Sastrugi*</code> menu controls. Focus rings use <code>SastrugiFocusRingBrush</code> for keyboard navigation (WCAG 2.4.7).</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="design-tokens.html">Design tokens</a> — semantic brushes used by menu chrome</li>
@@ -322,7 +322,7 @@ var gesture = SkyAccelerator.Parse("Ctrl+Shift+S");
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 
@@ -344,7 +344,7 @@ var gesture = SkyAccelerator.Parse("Ctrl+Shift+S");
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#sky-controls">Sky controls</a>
+                          <a href="#sastrugi-controls">Sastrugi controls</a>
                         </li>
                         
                         <li class="toc-h2">

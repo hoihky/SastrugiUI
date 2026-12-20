@@ -1,13 +1,13 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>SkyUI.Samples.CrudListDetail</RootNamespace>
-    <AssemblyName>SkyUI.CrudListDetail</AssemblyName>
+    <RootNamespace>SastrugiUI.Samples.CrudListDetail</RootNamespace>
+    <AssemblyName>SastrugiUI.CrudListDetail</AssemblyName>
     <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <IsPackable>false</IsPackable>
-    <SkyUIPackageVersion>0.1.0-local</SkyUIPackageVersion>
-    <SkyUISampleData>true</SkyUISampleData>
+    <SastrugiUIPackageVersion>0.1.0-local</SastrugiUIPackageVersion>
+    <SastrugiUISampleData>true</SastrugiUISampleData>
   </PropertyGroup>
 
   <ItemGroup>
@@ -17,7 +17,7 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
   </ItemGroup>
 
-  <Import Project="..\SkyUI.SampleReferences.props" />
+  <Import Project="..\SastrugiUI.SampleReferences.props" />
 
   <ItemGroup>
     <ProjectReference Include="..\SampleInfrastructure\SampleInfrastructure.csproj" />

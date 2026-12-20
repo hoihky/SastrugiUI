@@ -3,77 +3,77 @@ title: Primitives polish
 order: 90
 ---
 
-Tooltip, popover, loading button state, and consistent disabled styling for Sky primitives.
+Tooltip, popover, loading button state, and consistent disabled styling for Sastrugi primitives.
 
 ## Components
 
 | API | Use for |
 |-----|---------|
-| `SkyTooltip` | Themed tooltip surface |
-| `SkyTooltipProperties.Tip` | Attach styled tooltips to any control |
-| `SkyPopover` | Lightweight flyout panels (non-menu content) |
-| `SkyButtonProperties.IsLoading` | Replace button content with a progress ring while async work runs |
-| `SkyDisabledOpacity` | Shared token (`0.45`) for disabled control opacity |
+| `SastrugiTooltip` | Themed tooltip surface |
+| `SastrugiTooltipProperties.Tip` | Attach styled tooltips to any control |
+| `SastrugiPopover` | Lightweight flyout panels (non-menu content) |
+| `SastrugiButtonProperties.IsLoading` | Replace button content with a progress ring while async work runs |
+| `SastrugiDisabledOpacity` | Shared token (`0.45`) for disabled control opacity |
 
 ## Tooltips
 
 ```xml
-<Button Classes="sky"
+<Button Classes="sastrugi"
         Content="Hover me"
-        sky:SkyTooltipProperties.Tip="Quick action description" />
+        sastrugi:SastrugiTooltipProperties.Tip="Quick action description" />
 ```
 
 Rich content:
 
 ```xml
-<sky:SkyTooltipProperties.Tip>
-  <sky:SkyTooltip>
+<sastrugi:SastrugiTooltipProperties.Tip>
+  <sastrugi:SastrugiTooltip>
     <TextBlock Text="Supports any content." TextWrapping="Wrap" MaxWidth="220" />
-  </sky:SkyTooltip>
-</sky:SkyTooltipProperties.Tip>
+  </sastrugi:SastrugiTooltip>
+</sastrugi:SastrugiTooltipProperties.Tip>
 ```
 
-You can also set `ToolTip.Tip` to a `SkyTooltip` instance directly.
+You can also set `ToolTip.Tip` to a `SastrugiTooltip` instance directly.
 
 ## Popover
 
 ```xml
 <Button Content="Open popover">
   <Button.Flyout>
-    <sky:SkyPopover Placement="Bottom">
+    <sastrugi:SastrugiPopover Placement="Bottom">
       <StackPanel Spacing="8">
-        <TextBlock Text="Panel title" Classes="sky-section-title" />
-        <TextBlock Text="Body copy." Classes="sky-body-secondary" />
+        <TextBlock Text="Panel title" Classes="sastrugi-section-title" />
+        <TextBlock Text="Body copy." Classes="sastrugi-body-secondary" />
       </StackPanel>
-    </sky:SkyPopover>
+    </sastrugi:SastrugiPopover>
   </Button.Flyout>
 </Button>
 ```
 
-Use `SkyMenuFlyout` for command menus; `SkyPopover` is for informational or form-like panels.
+Use `SastrugiMenuFlyout` for command menus; `SastrugiPopover` is for informational or form-like panels.
 
 ## Loading button
 
 ```xml
-<Button Classes="sky sky-primary"
+<Button Classes="sastrugi sastrugi-primary"
         Content="Save changes"
         Command="{Binding SaveCommand}"
-        sky:SkyButtonProperties.IsLoading="{Binding IsSaving}" />
+        sastrugi:SastrugiButtonProperties.IsLoading="{Binding IsSaving}" />
 ```
 
 While loading:
 
-- Content is replaced with an indeterminate `SkyProgressRing`
+- Content is replaced with an indeterminate `SastrugiProgressRing`
 - The button is disabled to prevent duplicate submits
-- `sky-loading` keeps full opacity (not the disabled fade)
+- `sastrugi-loading` keeps full opacity (not the disabled fade)
 
 ## Disabled consistency
 
-All `Classes="sky"` primitives use `SkyDisabledOpacity` (0.40) for chrome controls and dedicated disabled foreground/border brushes for text inputs.
+All `Classes="sastrugi"` primitives use `SastrugiDisabledOpacity` (0.40) for chrome controls and dedicated disabled foreground/border brushes for text inputs.
 
-Sky controls (`SkyDatePicker`, `SkyExpander`, `SkySlider`, etc.) follow the same token in `Primitives.Styles.axaml`.
+Sastrugi controls (`SastrugiDatePicker`, `SastrugiExpander`, `SastrugiSlider`, etc.) follow the same token in `Primitives.Styles.axaml`.
 
 ## Related
 
 - [Development roadmap](development-roadmap.md) — Primitives polish sprint
-- [Menu accelerators](menu-accelerators.md) — `SkyMenuFlyout` for menus vs. `SkyPopover` for panels
+- [Menu accelerators](menu-accelerators.md) — `SastrugiMenuFlyout` for menus vs. `SastrugiPopover` for panels

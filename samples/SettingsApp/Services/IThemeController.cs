@@ -1,7 +1,7 @@
 using Avalonia.Media;
-using SkyUI.Core.Theming;
+using SastrugiUI.Core.Theming;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 /// <summary>Applies runtime theme options to the application host.</summary>
 public interface IThemeController

@@ -1,0 +1,29 @@
+<Project>
+  <!--
+    Shared SastrugiUI references for sample apps.
+    Inside the repository: project references (always see latest APIs).
+    Outside / CI NuGet validation: set UseSastrugiUIProjectReferences=false and run ./scripts/pack-local.sh.
+  -->
+  <PropertyGroup Condition="'$(UseSastrugiUIProjectReferences)' == ''">
+    <UseSastrugiUIProjectReferences Condition="Exists('$(MSBuildThisFileDirectory)../src/SastrugiUI/SastrugiUI.csproj')">true</UseSastrugiUIProjectReferences>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(UseSastrugiUIProjectReferences)' == 'true'">
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/SastrugiUI.Core/SastrugiUI.Core.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/SastrugiUI.Fonts/SastrugiUI.Fonts.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/SastrugiUI.Icons/SastrugiUI.Icons.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/SastrugiUI/SastrugiUI.csproj" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../src/SastrugiUI.Themes.Sastrugi/SastrugiUI.Themes.Sastrugi.csproj" />
+    <ProjectReference Condition="'$(SastrugiUISampleData)' == 'true'"
+                      Include="$(MSBuildThisFileDirectory)../src/SastrugiUI.Data/SastrugiUI.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(UseSastrugiUIProjectReferences)' != 'true'">
+    <PackageReference Include="SastrugiUI.Core" Version="$(SastrugiUIPackageVersion)" />
+    <PackageReference Include="SastrugiUI" Version="$(SastrugiUIPackageVersion)" />
+    <PackageReference Include="SastrugiUI.Fonts" Version="$(SastrugiUIPackageVersion)" />
+    <PackageReference Include="SastrugiUI.Themes.Sastrugi" Version="$(SastrugiUIPackageVersion)" />
+    <PackageReference Condition="'$(SastrugiUISampleData)' == 'true'"
+                      Include="SastrugiUI.Data" Version="$(SastrugiUIPackageVersion)" />
+  </ItemGroup>
+</Project>

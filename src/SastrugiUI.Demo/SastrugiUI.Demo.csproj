@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>SastrugiUI.Demo</RootNamespace>
+    <AssemblyName>SastrugiUI.Demo</AssemblyName>
+    <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Desktop" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SastrugiUI.Core\SastrugiUI.Core.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Fonts\SastrugiUI.Fonts.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Icons\SastrugiUI.Icons.csproj" />
+    <ProjectReference Include="..\SastrugiUI\SastrugiUI.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Themes.Sastrugi\SastrugiUI.Themes.Sastrugi.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Data\SastrugiUI.Data.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Diagram\SastrugiUI.Diagram.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Demo.Mobile\SastrugiUI.Demo.Mobile.csproj" />
+  </ItemGroup>
+</Project>

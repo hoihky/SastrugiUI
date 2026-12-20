@@ -1,0 +1,53 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SastrugiUI.Icons"
+             x:Class="SastrugiUI.Demo.Views.Demos.IconsDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16" MaxWidth="640">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Icons" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Text="SastrugiUI.Icons ships vector SastrugiIcon glyphs at 16px (buttons), 20px (nav and lists), and 24px (hero actions). Use SastrugiIconProperties.Icon on buttons or compose SastrugiIcon in templates." />
+            <TextBlock Text="Sizes" FontWeight="SemiBold" Foreground="{DynamicResource SastrugiTextPrimaryBrush}" />
+            <StackPanel Orientation="Horizontal" Spacing="24" VerticalAlignment="Center">
+                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Search" Size="Small" />
+                    <TextBlock Text="16" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Search" Size="Medium" />
+                    <TextBlock Text="20" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel Spacing="4" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Search" Size="Large" />
+                    <TextBlock Text="24" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+            </StackPanel>
+            <TextBlock Text="Catalog" FontWeight="SemiBold" Foreground="{DynamicResource SastrugiTextPrimaryBrush}" />
+            <WrapPanel Orientation="Horizontal">
+                <StackPanel Width="72" Margin="0,0,12,12" Spacing="6" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Play" Size="Medium" HorizontalAlignment="Center" />
+                    <TextBlock Text="Play" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel Width="72" Margin="0,0,12,12" Spacing="6" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Search" Size="Medium" HorizontalAlignment="Center" />
+                    <TextBlock Text="Search" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel Width="72" Margin="0,0,12,12" Spacing="6" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Settings" Size="Medium" HorizontalAlignment="Center" />
+                    <TextBlock Text="Settings" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+                <StackPanel Width="72" Margin="0,0,12,12" Spacing="6" HorizontalAlignment="Center">
+                    <icons:SastrugiIcon Kind="Filter" Size="Medium" HorizontalAlignment="Center" />
+                    <TextBlock Text="Filter" FontSize="11" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                </StackPanel>
+            </WrapPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

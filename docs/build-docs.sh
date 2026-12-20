@@ -15,9 +15,9 @@ dotnet run --project "$MDWEB_CLI" -- \
   --source "$DOC_DIR/pages" \
   --output "$BUILD_DIR" \
   --theme "$DOC_DIR/theme" \
-  --title "SkyUI" \
+  --title "SastrugiUI" \
   --description "Cross-platform UI library for .NET on Avalonia" \
-  --footer "<p>SkyUI documentation · <a href=\"https://github.com/hoihky/skyui\">GitHub</a> · Generated with <a href=\"https://github.com/hoihky/MDWeb\">MDWeb</a></p>"
+  --footer "<p>SastrugiUI documentation · <a href=\"https://github.com/hoihky/sastrugiui\">GitHub</a> · Generated with <a href=\"https://github.com/hoihky/MDWeb\">MDWeb</a></p>"
 
 for html in "$BUILD_DIR"/*.html; do
   [ -f "$html" ] || continue

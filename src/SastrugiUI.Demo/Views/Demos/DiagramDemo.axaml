@@ -1,0 +1,17 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:diag="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.DiagramDemo">
+    <Border Classes="sastrugi-demo-panel" Padding="16">
+        <StackPanel Spacing="12">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Diagram surface" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Text="Drag nodes by the top strip. Drag a green port to another port to connect. If a port has exactly one link, dragging that port reconnects it. Select an edge to highlight it—drag a green endpoint to reconnect. Ctrl+C / Ctrl+V copies selected nodes (and edges between them). Delete or Backspace removes the selection (not while editing a node label). Resize with white handles when a node is selected. Add custom node types via IDiagramNodePresenterFactory." />
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Classes="sastrugi sastrugi-primary" Content="Add node" Click="OnAddNode" />
+                <Button Classes="sastrugi sastrugi-outlined" Content="Clear" Click="OnClear" />
+            </StackPanel>
+            <diag:DiagramSurface x:Name="Diagram" MinHeight="420" HorizontalAlignment="Stretch" />
+        </StackPanel>
+    </Border>
+</UserControl>

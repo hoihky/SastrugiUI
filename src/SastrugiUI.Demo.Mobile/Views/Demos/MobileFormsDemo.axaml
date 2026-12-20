@@ -1,0 +1,26 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Mobile.Views.Demos.MobileFormsDemo">
+  <sastrugi:SastrugiKeyboardInset>
+    <sastrugi:SastrugiFormPage Title="Profile"
+                     Subtitle="Keyboard inset keeps fields visible."
+                     SubmitButtonText="Save">
+      <StackPanel Spacing="14">
+        <sastrugi:SastrugiFormField Label="Display name">
+          <TextBox Classes="sastrugi" PlaceholderText="Jane Doe" />
+        </sastrugi:SastrugiFormField>
+        <sastrugi:SastrugiFormField Label="Email">
+          <TextBox Classes="sastrugi" PlaceholderText="jane@example.com" />
+        </sastrugi:SastrugiFormField>
+        <sastrugi:SastrugiFormField Label="Bio">
+          <TextBox Classes="sastrugi"
+                   AcceptsReturn="True"
+                   Height="96"
+                   TextWrapping="Wrap"
+                   PlaceholderText="Tell us about yourself" />
+        </sastrugi:SastrugiFormField>
+      </StackPanel>
+    </sastrugi:SastrugiFormPage>
+  </sastrugi:SastrugiKeyboardInset>
+</UserControl>

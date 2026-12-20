@@ -1,0 +1,27 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <LinearGradientBrush x:Key="SastrugiAccentGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="{StaticResource SastrugiPaletteAccent}" Offset="0" />
+    <GradientStop Color="{StaticResource SastrugiPaletteInfo}" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="SastrugiAccentGradientPressedBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="{StaticResource SastrugiPaletteAccentPressed}" Offset="0" />
+    <GradientStop Color="{StaticResource SastrugiPaletteAccent}" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="SastrugiSurfaceGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Color="{StaticResource SastrugiPaletteSurfaceElevated}" Offset="0" />
+    <GradientStop Color="{StaticResource SastrugiPaletteSurface}" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="SastrugiCardGradientBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Color="{StaticResource SastrugiPaletteCard}" Offset="0" />
+    <GradientStop Color="{StaticResource SastrugiPaletteCardMid}" Offset="1" />
+  </LinearGradientBrush>
+
+  <LinearGradientBrush x:Key="SastrugiChromeGradientBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Color="{StaticResource SastrugiPaletteSurface}" Offset="0" />
+    <GradientStop Color="{StaticResource SastrugiPaletteBackground}" Offset="1" />
+  </LinearGradientBrush>
+</ResourceDictionary>

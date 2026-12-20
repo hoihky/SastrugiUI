@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>legacy sunset · SkyUI</title>
+  <title>legacy sunset · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -127,7 +127,7 @@
             <h1>legacy sunset</h1>
           </header>
           <div class="doc-body"><h1 id="legacy-spotify-alias-sunset-plan">Legacy Spotify alias sunset plan</h1>
-<p>SkyUI 0.x keeps <strong>Spotify-era</strong> resource keys and style classes working via shims. This document defines the migration path and removal schedule for SkyUI 1.x.</p>
+<p>SastrugiUI 0.x keeps <strong>Spotify-era</strong> resource keys and style classes working via shims. This document defines the migration path and removal schedule for SastrugiUI 1.x.</p>
 <h2 id="what-is-deprecated">What is deprecated</h2>
 <table class="table">
 <thead>
@@ -140,32 +140,32 @@
 <tbody>
 <tr>
 <td><code>Spotify*Brush</code> resource keys</td>
-<td><code>Sky*Brush</code> / <code>SkyPalette*</code></td>
+<td><code>Sastrugi*Brush</code> / <code>SastrugiPalette*</code></td>
 <td>1.0</td>
 </tr>
 <tr>
 <td><code>Classes="spotify"</code></td>
-<td><code>Classes="sky"</code></td>
+<td><code>Classes="sastrugi"</code></td>
 <td>1.0</td>
 </tr>
 <tr>
 <td><code>spotify-primary</code>, <code>spotify-card</code>, etc.</td>
-<td><code>sky-primary</code>, <code>sky-card</code>, etc.</td>
+<td><code>sastrugi-primary</code>, <code>sastrugi-card</code>, etc.</td>
 <td>1.0</td>
 </tr>
 <tr>
-<td><code>avares://…/Themes/Sky/</code> shim URIs</td>
-<td><code>avares://SkyUI.Themes.Sky/Themes/SkyDark/</code></td>
+<td><code>avares://…/Themes/Sastrugi/</code> shim URIs</td>
+<td><code>avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/</code></td>
 <td>1.1</td>
 </tr>
 <tr>
-<td><code>SkyResourceKeys.SpotifyAccentGreen</code></td>
-<td><code>SkyTokenKeys.Brush.Accent</code></td>
+<td><code>SastrugiResourceKeys.SpotifyAccentGreen</code></td>
+<td><code>SastrugiTokenKeys.Brush.Accent</code></td>
 <td>1.0</td>
 </tr>
 <tr>
-<td><code>SkyThemeClasses.LegacySpotify</code></td>
-<td><code>SkyThemeClasses</code></td>
+<td><code>SastrugiThemeClasses.LegacySpotify</code></td>
+<td><code>SastrugiThemeClasses</code></td>
 <td>1.0</td>
 </tr>
 </tbody>
@@ -173,11 +173,11 @@
 <p>Shim files remain in 0.x releases so existing apps continue to build without changes.</p>
 <h2 id="migration-checklist">Migration checklist</h2>
 <ol>
-<li><strong>Style classes</strong> — Replace <code>spotify</code> with <code>sky</code> on buttons, text fields, lists, and cards.</li>
-<li><strong>Dynamic resources</strong> — Replace <code>{DynamicResource SpotifyTextPrimaryBrush}</code> with <code>{DynamicResource SkyTextPrimaryBrush}</code>.</li>
-<li><strong>Theme URIs</strong> — Point <code>StyleInclude</code> at <code>avares://SkyUI.Themes.Sky/Themes/SkyTheme.axaml</code> (not <code>Themes/Sky/SkyTheme.axaml</code>).</li>
-<li><strong>Accent override</strong> — Use <code>sky:SkyThemeProperties.AccentOverride</code> instead of writing <code>SpotifyAccentGreen*</code> brushes manually.</li>
-<li><strong>C# keys</strong> — Use <code>SkyTokenKeys</code> and <code>SkyPaletteKeys</code> instead of <code>SkyResourceKeys.Spotify*</code>.</li>
+<li><strong>Style classes</strong> — Replace <code>spotify</code> with <code>sastrugi</code> on buttons, text fields, lists, and cards.</li>
+<li><strong>Dynamic resources</strong> — Replace <code>{DynamicResource SpotifyTextPrimaryBrush}</code> with <code>{DynamicResource SastrugiTextPrimaryBrush}</code>.</li>
+<li><strong>Theme URIs</strong> — Point <code>StyleInclude</code> at <code>avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml</code> (not <code>Themes/Sastrugi/SastrugiTheme.axaml</code>).</li>
+<li><strong>Accent override</strong> — Use <code>sastrugi:SastrugiThemeProperties.AccentOverride</code> instead of writing <code>SpotifyAccentGreen*</code> brushes manually.</li>
+<li><strong>C# keys</strong> — Use <code>SastrugiTokenKeys</code> and <code>SastrugiPaletteKeys</code> instead of <code>SastrugiResourceKeys.Spotify*</code>.</li>
 </ol>
 <h2 id="timeline">Timeline</h2>
 <table class="table">
@@ -198,16 +198,16 @@
 </tr>
 <tr>
 <td><strong>1.0</strong></td>
-<td>Provide <code>SkyUI.Legacy</code> optional package for one release cycle if needed</td>
+<td>Provide <code>SastrugiUI.Legacy</code> optional package for one release cycle if needed</td>
 </tr>
 <tr>
 <td><strong>1.1</strong></td>
-<td>Remove <code>Themes/Sky/</code> URI shims</td>
+<td>Remove <code>Themes/Sastrugi/</code> URI shims</td>
 </tr>
 </tbody>
 </table>
 <h2 id="analyzer-guidance-future">Analyzer guidance (future)</h2>
-<p>A Roslyn analyzer (<code>SKYUI001</code>) will flag <code>Spotify</code> resource references and <code>spotify</code> classes in XAML. Planned for 0.2.</p>
+<p>A Roslyn analyzer (<code>SASTRUGIUI001</code>) will flag <code>Spotify</code> resource references and <code>spotify</code> classes in XAML. Planned for 0.2.</p>
 <h2 id="related-docs">Related docs</h2>
 <ul>
 <li><a href="rename-strategy.html">Rename strategy</a></li>
@@ -215,7 +215,7 @@
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

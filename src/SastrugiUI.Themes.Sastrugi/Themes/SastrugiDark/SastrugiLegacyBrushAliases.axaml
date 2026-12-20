@@ -1,0 +1,36 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:fonts="using:SastrugiUI.Fonts">
+  <!--
+    Legacy brush aliases (pre-Sastrugi rebrand). Prefer Sastrugi* semantic tokens in new code.
+    Keys remain for apps that still reference Spotify* resource names.
+  -->
+  <SolidColorBrush x:Key="SpotifyBackgroundBrush" Color="{StaticResource SastrugiPaletteBackground}" />
+  <SolidColorBrush x:Key="SpotifySurfaceBrush" Color="{StaticResource SastrugiPaletteSurface}" />
+  <SolidColorBrush x:Key="SpotifySurfaceElevatedBrush" Color="{StaticResource SastrugiPaletteSurfaceElevated}" />
+  <SolidColorBrush x:Key="SpotifyCardBrush" Color="{StaticResource SastrugiPaletteCard}" />
+  <SolidColorBrush x:Key="SpotifyCardMidBrush" Color="{StaticResource SastrugiPaletteCardMid}" />
+  <SolidColorBrush x:Key="SpotifyTextPrimaryBrush" Color="{StaticResource SastrugiPaletteTextPrimary}" />
+  <SolidColorBrush x:Key="SpotifyTextSecondaryBrush" Color="{StaticResource SastrugiPaletteTextSecondary}" />
+  <SolidColorBrush x:Key="SpotifyTextSecondaryBrightBrush" Color="{StaticResource SastrugiPaletteTextSecondaryBright}" />
+  <SolidColorBrush x:Key="SpotifyTextLightBrush" Color="{StaticResource SastrugiPaletteTextLight}" />
+  <SolidColorBrush x:Key="SpotifyAccentGreenBrush" Color="{StaticResource SastrugiPaletteAccent}" />
+  <SolidColorBrush x:Key="SpotifyAccentGreenDarkBrush" Color="{StaticResource SastrugiPaletteAccentPressed}" />
+  <SolidColorBrush x:Key="SpotifyOnAccentBrush" Color="{StaticResource SastrugiPaletteOnAccent}" />
+  <SolidColorBrush x:Key="SpotifyNegativeBrush" Color="{StaticResource SastrugiPaletteDanger}" />
+  <SolidColorBrush x:Key="SpotifyWarningBrush" Color="{StaticResource SastrugiPaletteWarning}" />
+  <SolidColorBrush x:Key="SpotifyAnnouncementBrush" Color="{StaticResource SastrugiPaletteInfo}" />
+  <SolidColorBrush x:Key="SpotifyBorderBrush" Color="{StaticResource SastrugiPaletteBorder}" />
+  <SolidColorBrush x:Key="SpotifyBorderLightBrush" Color="{StaticResource SastrugiPaletteBorderStrong}" />
+  <SolidColorBrush x:Key="SpotifySeparatorBrush" Color="{StaticResource SastrugiPaletteSeparator}" />
+  <SolidColorBrush x:Key="SpotifyLightPillBrush" Color="{StaticResource SastrugiPaletteLightPill}" />
+  <SolidColorBrush x:Key="SpotifyLightPillTextBrush" Color="{StaticResource SastrugiPaletteLightPillText}" />
+  <SolidColorBrush x:Key="SpotifyHoverTintBrush" Color="{StaticResource SastrugiPaletteHoverTint}" />
+  <SolidColorBrush x:Key="SpotifyListHoverBrush" Color="{StaticResource SastrugiPaletteListHover}" />
+  <SolidColorBrush x:Key="SpotifySelectedTintBrush" Color="{StaticResource SastrugiPaletteSelectedTint}" />
+  <SolidColorBrush x:Key="SpotifyAvatarFallbackBrush" Color="{StaticResource SastrugiPaletteAvatarFallback}" />
+  <SolidColorBrush x:Key="SpotifyBadgeNeutralBrush" Color="{StaticResource SastrugiPaletteBadgeNeutral}" />
+
+  <FontFamily x:Key="SpotifyFontUi">{x:Static fonts:SastrugiFontFamilies.Ui}</FontFamily>
+  <FontFamily x:Key="SpotifyFontTitle">{x:Static fonts:SastrugiFontFamilies.Title}</FontFamily>
+</ResourceDictionary>

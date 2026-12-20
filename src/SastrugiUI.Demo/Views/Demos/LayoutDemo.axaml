@@ -1,0 +1,93 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.LayoutDemo"
+             x:DataType="vm:LayoutDemoViewModel"
+             SizeChanged="OnSizeChanged">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24" MaxWidth="720">
+                <TextBlock Classes="sastrugi-feature-heading" Text="Layout" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="SastrugiCard, SastrugiDivider, SastrugiExpander, and responsive grid helpers (SastrugiResponsiveGrid, SastrugiGridLayout)." />
+
+                <sastrugi:SastrugiCard Header="Playback settings"
+                             IsHoverable="True"
+                             Width="360"
+                             HorizontalAlignment="Left">
+                    <StackPanel Spacing="8">
+                        <TextBlock Classes="sastrugi-body"
+                                   Text="Crossfade and gapless playback options." />
+                        <TextBlock Classes="sastrugi-body-secondary"
+                                   Text="Card supports header, content, footer, and hover elevation." />
+                    </StackPanel>
+                    <sastrugi:SastrugiCard.Footer>
+                        <Button Classes="sastrugi sastrugi-primary" Content="Save" HorizontalAlignment="Left" />
+                    </sastrugi:SastrugiCard.Footer>
+                </sastrugi:SastrugiCard>
+
+                <sastrugi:SastrugiDivider Text="Details" />
+
+                <sastrugi:SastrugiExpander Header="Advanced options"
+                                 IsExpanded="False"
+                                 Width="360"
+                                 HorizontalAlignment="Left"
+                                 Expanded="OnExpanderExpanded"
+                                 Collapsed="OnExpanderCollapsed">
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               TextWrapping="Wrap"
+                               Text="Expander content for infrequently used settings. Use SastrugiAccordion when stacking multiple sections." />
+                </sastrugi:SastrugiExpander>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Responsive grid" />
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               Text="{Binding ColumnCountLabel}" />
+                    <sastrugi:SastrugiResponsiveGrid x:Name="ResponsiveGrid" MinHeight="120">
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="72">
+                            <TextBlock Text="Item 1" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="72">
+                            <TextBlock Text="Item 2" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="72">
+                            <TextBlock Text="Item 3" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="72">
+                            <TextBlock Text="Item 4" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="72">
+                            <TextBlock Text="Item 5" Classes="sastrugi-body" />
+                        </Border>
+                    </sastrugi:SastrugiResponsiveGrid>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Grid layout (attached)" />
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               Text="SastrugiGridLayout.IsResponsive on a Grid with AutoPlaceChildren." />
+                    <Grid sastrugi:SastrugiGridLayout.IsResponsive="True"
+                          sastrugi:SastrugiGridLayout.AutoPlaceChildren="True"
+                          ColumnSpacing="16"
+                          RowSpacing="16">
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="56">
+                            <TextBlock Text="A" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="56">
+                            <TextBlock Text="B" Classes="sastrugi-body" />
+                        </Border>
+                        <Border Classes="sastrugi-card" Padding="16" MinHeight="56">
+                            <TextBlock Text="C" Classes="sastrugi-body" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+
+                <TextBlock Classes="sastrugi-body"
+                           Text="{Binding Status}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

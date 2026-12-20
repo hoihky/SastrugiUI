@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Current state · SkyUI</title>
+  <title>Current state · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Current state</h1>
           </header>
-          <div class="doc-body"><p>Snapshot of the SkyUI codebase used as the baseline for <a href="gap-analysis.html">gap analysis</a> and the <a href="development-roadmap.html">development roadmap</a>.</p>
+          <div class="doc-body"><p>Snapshot of the SastrugiUI codebase used as the baseline for <a href="gap-analysis.html">gap analysis</a> and the <a href="development-roadmap.html">development roadmap</a>.</p>
 <h2 id="stack-and-packaging">Stack and packaging</h2>
 <table class="table">
 <thead>
@@ -138,7 +138,7 @@
 <tbody>
 <tr>
 <td>Solution</td>
-<td><code>SkyUI.slnx</code> at repository root</td>
+<td><code>SastrugiUI.slnx</code> at repository root</td>
 </tr>
 <tr>
 <td>UI framework</td>
@@ -154,19 +154,19 @@
 </tr>
 <tr>
 <td>Demo app</td>
-<td><code>src/SkyUI.Demo</code> — desktop gallery referencing all packages</td>
+<td><code>src/SastrugiUI.Demo</code> — desktop gallery referencing all packages</td>
 </tr>
 <tr>
 <td>Mobile samples</td>
-<td><code>src/SkyUI.Demo.Mobile</code> (shared shell), <code>src/SkyUI.Demo.iOS</code> (<code>net10.0-ios</code>)</td>
+<td><code>src/SastrugiUI.Demo.Mobile</code> (shared shell), <code>src/SastrugiUI.Demo.iOS</code> (<code>net10.0-ios</code>)</td>
 </tr>
 <tr>
 <td>Automated tests</td>
-<td><code>tests/SkyUI.UnitTests</code> (~500+), <code>tests/SkyUI.HeadlessTests</code> (~56; includes themed Professional + VideoTimeline)</td>
+<td><code>tests/SastrugiUI.UnitTests</code> (~500+), <code>tests/SastrugiUI.HeadlessTests</code> (~56; includes themed Professional + VideoTimeline)</td>
 </tr>
 <tr>
 <td>Public API docs</td>
-<td><code>docs/</code>; visual preset spec in <code>src/SkyUI.Themes.Sky/DESIGN.md</code></td>
+<td><code>docs/</code>; visual preset spec in <code>src/SastrugiUI.Themes.Sastrugi/DESIGN.md</code></td>
 </tr>
 <tr>
 <td>License</td>
@@ -174,47 +174,47 @@
 </tr>
 <tr>
 <td>XAML xmlns</td>
-<td><code>https://skyui.dev</code> (split per assembly via <code>XmlnsDefinition</code>)</td>
+<td><code>https://sastrugiui.dev</code> (split per assembly via <code>XmlnsDefinition</code>)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="repository-layout">Repository layout</h2>
-<pre><code class="language-text">skyui/
-SkyUI.slnx
+<pre><code class="language-text">sastrugiui/
+SastrugiUI.slnx
 Directory.Build.props
 src/
-  SkyUI.Core/           Tokens, theme attached properties
-  SkyUI.Fonts/          Inter + Noto Sans SC, typography role styles
-  SkyUI/                Essentials controls + SkyThemeUris hooks
-  SkyUI.Themes.Sky/     Sky preset (Dark / Light / HighContrast) + primitive styles
-  SkyUI.Data/           Virtual grid + filter editor + SkyDataTheme.axaml
-  SkyUI.Diagram/        Diagram surface and routers
-  SkyUI.Demo/           Control gallery (includes Mobile primitives page)
-  SkyUI.Demo.Mobile/    Shared mobile demo shell
-  SkyUI.Demo.iOS/       iOS host for mobile demo
+  SastrugiUI.Core/           Tokens, theme attached properties
+  SastrugiUI.Fonts/          Inter + Noto Sans SC, typography role styles
+  SastrugiUI/                Essentials controls + SastrugiThemeUris hooks
+  SastrugiUI.Themes.Sastrugi/     Sastrugi preset (Dark / Light / HighContrast) + primitive styles
+  SastrugiUI.Data/           Virtual grid + filter editor + SastrugiDataTheme.axaml
+  SastrugiUI.Diagram/        Diagram surface and routers
+  SastrugiUI.Demo/           Control gallery (includes Mobile primitives page)
+  SastrugiUI.Demo.Mobile/    Shared mobile demo shell
+  SastrugiUI.Demo.iOS/       iOS host for mobile demo
 tests/
-  SkyUI.UnitTests/
-  SkyUI.HeadlessTests/
+  SastrugiUI.UnitTests/
+  SastrugiUI.HeadlessTests/
 docs/
 </code></pre>
 <h3 id="package-dependencies">Package dependencies</h3>
-<pre><code class="language-text">SkyUI.Core
-SkyUI.Fonts
-SkyUI.Icons
-SkyUI          → Core, Icons
-SkyUI.Themes.Sky → Core, Fonts, SkyUI
-SkyUI.Data     → Core, SkyUI
-SkyUI.Diagram  → Core, SkyUI
+<pre><code class="language-text">SastrugiUI.Core
+SastrugiUI.Fonts
+SastrugiUI.Icons
+SastrugiUI          → Core, Icons
+SastrugiUI.Themes.Sastrugi → Core, Fonts, SastrugiUI
+SastrugiUI.Data     → Core, SastrugiUI
+SastrugiUI.Diagram  → Core, SastrugiUI
 </code></pre>
-<p>Apps typically reference <code>SkyUI</code>, <code>SkyUI.Themes.Sky</code>, and optionally <code>SkyUI.Data</code> / <code>SkyUI.Diagram</code>. Include styles:</p>
+<p>Apps typically reference <code>SastrugiUI</code>, <code>SastrugiUI.Themes.Sastrugi</code>, and optionally <code>SastrugiUI.Data</code> / <code>SastrugiUI.Diagram</code>. Include styles:</p>
 <ul>
-<li><code>avares://SkyUI.Themes.Sky/Themes/SkyTheme.axaml</code> (or <code>SkyUI.Theme.SkyThemeUris.Theme</code>)</li>
-<li><code>avares://SkyUI.Data/Themes/SkyTheme.WithData.axaml</code> when using data controls</li>
+<li><code>avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml</code> (or <code>SastrugiUI.Theme.SastrugiThemeUris.Theme</code>)</li>
+<li><code>avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml</code> when using data controls</li>
 </ul>
 <h2 id="design-system">Design system</h2>
 <ul>
-<li><strong>Theme package</strong>: <code>src/SkyUI.Themes.Sky/Themes/SkyDark/</code> (palettes, resources) + <code>Presets/ContentFirstDark/</code> (default primitives). Legacy <code>Themes/Sky/</code> shims redirect old URIs.</li>
-<li><strong>Data theme</strong>: <code>src/SkyUI.Data/Themes/SkyDataTheme.axaml</code> — grid and filter templates (optional split for smaller browser bundles).</li>
+<li><strong>Theme package</strong>: <code>src/SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/</code> (palettes, resources) + <code>Presets/ContentFirstDark/</code> (default primitives). Legacy <code>Themes/Sastrugi/</code> shims redirect old URIs.</li>
+<li><strong>Data theme</strong>: <code>src/SastrugiUI.Data/Themes/SastrugiDataTheme.axaml</code> — grid and filter templates (optional split for smaller browser bundles).</li>
 </ul>
 <h2 id="custom-controls-library">Custom controls (library)</h2>
 <table class="table">
@@ -227,49 +227,49 @@ SkyUI.Diagram  → Core, SkyUI
 </thead>
 <tbody>
 <tr>
-<td><code>SkyVirtualDataGrid</code></td>
-<td><code>SkyUI.DataGrid</code></td>
-<td><code>SkyUI.Data</code></td>
+<td><code>SastrugiVirtualDataGrid</code></td>
+<td><code>SastrugiUI.DataGrid</code></td>
+<td><code>SastrugiUI.Data</code></td>
 </tr>
 <tr>
 <td><code>FilterEditor</code></td>
-<td><code>SkyUI.FilterEditor</code></td>
-<td><code>SkyUI.Data</code></td>
+<td><code>SastrugiUI.FilterEditor</code></td>
+<td><code>SastrugiUI.Data</code></td>
 </tr>
 <tr>
 <td><code>DiagramSurface</code></td>
-<td><code>SkyUI.Diagram.Presentation</code></td>
-<td><code>SkyUI.Diagram</code></td>
+<td><code>SastrugiUI.Diagram.Presentation</code></td>
+<td><code>SastrugiUI.Diagram</code></td>
 </tr>
 <tr>
 <td><code>CheckedListBox</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
 <td><code>VideoTimeline</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyAccordion</code> / <code>SkyAccordionItem</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiAccordion</code> / <code>SastrugiAccordionItem</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
 <td><code>Avatar</code>, <code>Badge</code>, <code>Chip</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyPlaceholderControl</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiPlaceholderControl</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 </tbody>
 </table>
 <h3 id="professional-controls-tier-a-phase-2.5">Professional controls (Tier A — Phase 2.5)</h3>
-<p>Namespace <code>SkyUI.Controls.Professional</code> in <code>SkyUI</code>. Theme: <code>Themes/SkyDark/Controls/Professional.axaml</code>.</p>
+<p>Namespace <code>SastrugiUI.Controls.Professional</code> in <code>SastrugiUI</code>. Theme: <code>Themes/SastrugiDark/Controls/Professional.axaml</code>.</p>
 <table class="table">
 <thead>
 <tr>
@@ -279,44 +279,44 @@ SkyUI.Diagram  → Core, SkyUI
 </thead>
 <tbody>
 <tr>
-<td><code>SkyPropertyGrid</code></td>
+<td><code>SastrugiPropertyGrid</code></td>
 <td>Categories, <code>ShowGridLines</code>, collapsible sections, default property editors</td>
 </tr>
 <tr>
-<td><code>SkyColorPicker</code> / <code>SkyColorSelectionDialog</code></td>
+<td><code>SastrugiColorPicker</code> / <code>SastrugiColorSelectionDialog</code></td>
 <td>Spectrum + hex; optional drop-down style</td>
 </tr>
 <tr>
-<td><code>SkyImageViewer</code></td>
+<td><code>SastrugiImageViewer</code></td>
 <td>Pan/zoom, fit modes</td>
 </tr>
 <tr>
-<td><code>SkyTreeView</code></td>
-<td>Explorer-style nodes (<code>SkyTreeNodeItem</code>)</td>
+<td><code>SastrugiTreeView</code></td>
+<td>Explorer-style nodes (<code>SastrugiTreeNodeItem</code>)</td>
 </tr>
 <tr>
-<td><code>SkyTagEditor</code></td>
+<td><code>SastrugiTagEditor</code></td>
 <td>String tag chips</td>
 </tr>
 <tr>
-<td><code>SkyDualRangeSlider</code></td>
+<td><code>SastrugiDualRangeSlider</code></td>
 <td>Single-track range</td>
 </tr>
 <tr>
-<td><code>SkyRichTextBox</code></td>
-<td>Markdown markers in <code>Text</code>; toolbar; <code>ShowLivePreview</code> WYSIWYG panel (<code>SkyRichTextMarkdown</code>)</td>
+<td><code>SastrugiRichTextBox</code></td>
+<td>Markdown markers in <code>Text</code>; toolbar; <code>ShowLivePreview</code> WYSIWYG panel (<code>SastrugiRichTextMarkdown</code>)</td>
 </tr>
 <tr>
-<td><code>SkyStepper</code> / <code>SkyStepperChrome</code></td>
+<td><code>SastrugiStepper</code> / <code>SastrugiStepperChrome</code></td>
 <td>Horizontal steps; chrome API for nodes and connectors</td>
 </tr>
 <tr>
-<td><code>SkyWizard</code> / <code>SkyWizardPage</code></td>
+<td><code>SastrugiWizard</code> / <code>SastrugiWizardPage</code></td>
 <td>Paged flow with proceed rules</td>
 </tr>
 </tbody>
 </table>
-<p>Docking (<code>SkyDockManager</code>, <code>SkyDockPanel</code>, <code>SkyDocumentWell</code>) is <strong>not</strong> implemented — planned in Phase 2.6.</p>
+<p>Docking (<code>SastrugiDockManager</code>, <code>SastrugiDockPanel</code>, <code>SastrugiDocumentWell</code>) is <strong>not</strong> implemented — planned in Phase 2.6.</p>
 <h3 id="mobile-primitives-early">Mobile primitives (early)</h3>
 <table class="table">
 <thead>
@@ -328,39 +328,39 @@ SkyUI.Diagram  → Core, SkyUI
 </thead>
 <tbody>
 <tr>
-<td><code>SkySafeArea</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiSafeArea</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyKeyboardInset</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiKeyboardInset</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyTouchTarget</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiTouchTarget</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyActionSheet</code> / <code>SkyActionSheetItem</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiActionSheet</code> / <code>SastrugiActionSheetItem</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyFab</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiFab</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkyPullToRefresh</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiPullToRefresh</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 <tr>
-<td><code>SkySheetHost</code></td>
-<td><code>SkyUI.Controls</code></td>
-<td><code>SkyUI</code></td>
+<td><code>SastrugiSheetHost</code></td>
+<td><code>SastrugiUI.Controls</code></td>
+<td><code>SastrugiUI</code></td>
 </tr>
 </tbody>
 </table>
@@ -368,9 +368,9 @@ SkyUI.Diagram  → Core, SkyUI
 <h2 id="data-grid-capabilities-today">Data grid capabilities (today)</h2>
 <ul>
 <li>Data via <code>IVirtualGridDataSource</code> (windowed <code>GetRow</code>, <code>RowCount</code>, <code>StructureChanged</code>, optional <code>ApplySort</code>).</li>
-<li>Columns: <code>SkyDataGridColumn</code> — header, fixed width, binding path, read-only, sort direction, optional cell template.</li>
+<li>Columns: <code>SastrugiDataGridColumn</code> — header, fixed width, binding path, read-only, sort direction, optional cell template.</li>
 <li>Events: sorting, row formatting, column/row reorder, cell edit committed.</li>
-<li>Export: <code>ExportToCsvAsync</code> via <code>SkyDataGridCsvExporter</code>.</li>
+<li>Export: <code>ExportToCsvAsync</code> via <code>SastrugiDataGridCsvExporter</code>.</li>
 </ul>
 <h2 id="filter-editor-capabilities-today">Filter editor capabilities (today)</h2>
 <ul>
@@ -395,21 +395,21 @@ SkyUI.Diagram  → Core, SkyUI
 </ul>
 <h2 id="known-limitations-baseline">Known limitations (baseline)</h2>
 <ul>
-<li>Mobile primitives shipped in <code>SkyUI</code>; iOS sample project targets <code>net10.0-ios</code> but device/simulator validation and CI compile matrix are not yet in place.</li>
+<li>Mobile primitives shipped in <code>SastrugiUI</code>; iOS sample project targets <code>net10.0-ios</code> but device/simulator validation and CI compile matrix are not yet in place.</li>
 <li>No CI gate or published NuGet package (local feed only).</li>
 <li>Grid lacks many enterprise features (resize, multi-select, grouping, in-grid filter, etc.).</li>
 <li>Legacy <code>Spotify*</code> resource aliases remain during 1.x — see <a href="legacy-sunset.html">legacy-sunset.md</a>.</li>
 </ul>
 <h2 id="recent-stability-improvements">Recent stability improvements</h2>
 <ul>
-<li><strong><code>SkyActionSheet</code></strong> — completes when dismissed via scrim/close; serializes concurrent shows per host; UI-thread-safe cancellation.</li>
+<li><strong><code>SastrugiActionSheet</code></strong> — completes when dismissed via scrim/close; serializes concurrent shows per host; UI-thread-safe cancellation.</li>
 <li><strong><code>CheckedListBox</code></strong> — preserves row selection across <code>RebuildAll</code>; unsubscribes collection handlers on detach; drag-reorder handles capture loss.</li>
-<li><strong><code>SkyKeyboardInset</code> / <code>SkySafeArea</code></strong> — reset padding on detach; react to runtime property changes.</li>
-<li><strong><code>SkySheetHost</code></strong> — disposes animation cancellation tokens between transitions.</li>
+<li><strong><code>SastrugiKeyboardInset</code> / <code>SastrugiSafeArea</code></strong> — reset padding on detach; react to runtime property changes.</li>
+<li><strong><code>SastrugiSheetHost</code></strong> — disposes animation cancellation tokens between transitions.</li>
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

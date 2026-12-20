@@ -1,7 +1,7 @@
-using SkyUI.Samples.Infrastructure.Mvvm;
-using SkyUI.Samples.ThemeBuilderApp.Services;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Samples.ThemeBuilderApp.Services;
 
-namespace SkyUI.Samples.ThemeBuilderApp.ViewModels;
+namespace SastrugiUI.Samples.ThemeBuilderApp.ViewModels;
 
 public sealed class MainViewModel : ViewModelBase
 {

@@ -1,0 +1,10 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.MergedDictionaries>
+    <ResourceInclude Source="avares://SastrugiUI.Core/Themes/SastrugiTokens.axaml" />
+    <ResourceInclude Source="avares://SastrugiUI.Core/Themes/SastrugiDensityTokens.axaml" />
+    <ResourceInclude Source="avares://SastrugiUI.Fonts/Themes/SastrugiTypographyResources.axaml" />
+    <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiThemeEffects.axaml" />
+    <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiLegacyBrushAliases.axaml" />
+  </ResourceDictionary.MergedDictionaries>
+</ResourceDictionary>

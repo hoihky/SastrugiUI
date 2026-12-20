@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:icons="using:SastrugiUI.Icons"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.PrimitivesDemo"
+             x:DataType="vm:PrimitivesDemoViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24" MaxWidth="640">
+                <TextBlock Classes="sastrugi-feature-heading" Text="Primitives" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="Tooltip, popover, loading button state, and consistent disabled opacity via SastrugiDisabledOpacity." />
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Tooltips" />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Classes="sastrugi sastrugi-outlined"
+                                Content="Hover me"
+                                sastrugi:SastrugiTooltipProperties.Tip="Quick action description" />
+                        <Button Classes="sastrugi sastrugi-subtle"
+                                Content="Rich tip"
+                                icons:SastrugiIconProperties.Icon="Settings">
+                            <ToolTip.Tip>
+                                <sastrugi:SastrugiTooltip>
+                                    <TextBlock Text="SastrugiTooltip supports any content, not only plain strings."
+                                               TextWrapping="Wrap"
+                                               MaxWidth="220" />
+                                </sastrugi:SastrugiTooltip>
+                            </ToolTip.Tip>
+                        </Button>
+                    </StackPanel>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Popover" />
+                    <Button Classes="sastrugi sastrugi-primary" Content="Open popover">
+                        <Button.Flyout>
+                            <sastrugi:SastrugiPopover Placement="Bottom">
+                                <StackPanel Spacing="8" MinWidth="220">
+                                    <TextBlock Classes="sastrugi-section-title" Text="Playlist options" />
+                                    <TextBlock Classes="sastrugi-body-secondary"
+                                               TextWrapping="Wrap"
+                                               Text="SastrugiPopover is for lightweight panels. Use SastrugiMenuFlyout for command menus." />
+                                    <Button Classes="sastrugi sastrugi-outlined"
+                                            Content="Got it"
+                                            HorizontalAlignment="Left" />
+                                </StackPanel>
+                            </sastrugi:SastrugiPopover>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Loading button" />
+                    <Button Classes="sastrugi sastrugi-primary"
+                            Content="Save changes"
+                            Command="{Binding SaveCommand}"
+                            sastrugi:SastrugiButtonProperties.IsLoading="{Binding IsSaving}"
+                            HorizontalAlignment="Left" />
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Disabled consistency" />
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               Text="All sastrugi controls use SastrugiDisabledOpacity (0.45) and Arrow cursor where applicable." />
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <Button Classes="sastrugi" Content="Disabled" IsEnabled="False" />
+                        <Button Classes="sastrugi sastrugi-primary" Content="Disabled" IsEnabled="False" />
+                        <Button Classes="sastrugi sastrugi-outlined" Content="Disabled" IsEnabled="False" />
+                    </StackPanel>
+                </StackPanel>
+
+                <TextBlock Classes="sastrugi-body"
+                           Text="{Binding Status}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

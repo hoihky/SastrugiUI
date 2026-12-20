@@ -1,0 +1,60 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="ToolTip.sastrugi">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MaxWidth" Value="280" />
+  </Style>
+
+  <Style Selector="FlyoutPresenter.sastrugi">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="12" />
+    <Setter Property="MinWidth" Value="200" />
+    <Setter Property="MaxWidth" Value="360" />
+  </Style>
+
+  <Style Selector="Button.sastrugi.sastrugi-loading:disabled, Button.spotify.sastrugi-loading:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+
+  <Style Selector="controls|SastrugiExpander:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiCard:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDatePicker:disabled, controls|SastrugiTimePicker:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+
+  <Style Selector="controls|SastrugiSlider:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiSearchBox:disabled, controls|SastrugiPasswordBox:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+</Styles>

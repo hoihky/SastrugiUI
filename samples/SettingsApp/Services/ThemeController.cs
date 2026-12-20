@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Styling;
-using SkyUI.Core;
-using SkyUI.Core.Theming;
-using SkyUI.Themes.Sky;
+using SastrugiUI.Core;
+using SastrugiUI.Core.Theming;
+using SastrugiUI.Themes.Sastrugi;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 public sealed class ThemeController : IThemeController
 {
@@ -17,7 +17,7 @@ public sealed class ThemeController : IThemeController
         app.RequestedThemeVariant = variantName switch
         {
             "Light" => ThemeVariant.Light,
-            "HighContrast" => SkyThemeVariants.HighContrast,
+            "HighContrast" => SastrugiThemeVariants.HighContrast,
             _ => ThemeVariant.Dark,
         };
     }
@@ -28,13 +28,13 @@ public sealed class ThemeController : IThemeController
             return;
 
         var density = densityName == "Compact"
-            ? SkyDensity.Compact
-            : SkyDensity.Comfortable;
+            ? SastrugiDensity.Compact
+            : SastrugiDensity.Comfortable;
 
-        SkyThemeProperties.SetDensity(app, density);
-        SkyTheme.Apply(app, new SkyThemeOptions
+        SastrugiThemeProperties.SetDensity(app, density);
+        SastrugiTheme.Apply(app, new SastrugiThemeOptions
         {
-            AccentColor = SkyThemeProperties.GetAccentOverride(app),
+            AccentColor = SastrugiThemeProperties.GetAccentOverride(app),
             Density = density,
         });
     }
@@ -47,11 +47,11 @@ public sealed class ThemeController : IThemeController
         if (!Color.TryParse(hexColor, out var color))
             return;
 
-        SkyThemeProperties.SetAccentOverride(app, color);
-        SkyTheme.Apply(app, new SkyThemeOptions
+        SastrugiThemeProperties.SetAccentOverride(app, color);
+        SastrugiTheme.Apply(app, new SastrugiThemeOptions
         {
             AccentColor = color,
-            Density = SkyThemeProperties.GetDensity(app),
+            Density = SastrugiThemeProperties.GetDensity(app),
         });
     }
 }

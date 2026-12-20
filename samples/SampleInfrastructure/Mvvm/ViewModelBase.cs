@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
-namespace SkyUI.Samples.Infrastructure.Mvvm;
+namespace SastrugiUI.Samples.Infrastructure.Mvvm;
 
 /// <summary>Base class for view models with change notification.</summary>
 public abstract class ViewModelBase : INotifyPropertyChanged

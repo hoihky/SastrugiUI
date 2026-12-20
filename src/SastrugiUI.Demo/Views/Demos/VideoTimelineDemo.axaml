@@ -1,0 +1,94 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:sastrugi="using:SastrugiUI.Controls"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="700"
+             x:Class="SastrugiUI.Demo.Views.Demos.VideoTimelineDemo"
+             x:DataType="vm:VideoTimelineDemoViewModel">
+  <StackPanel Spacing="16">
+    <TextBlock Classes="sastrugi-section-title" Text="Video timeline" />
+    <TextBlock Classes="sastrugi-body-secondary"
+               TextWrapping="Wrap"
+               Text="Sprite timeline + compositor preview (Tier 4). PreviewFrameChanged drives the panel beside the timeline." />
+
+    <WrapPanel Orientation="Horizontal">
+      <Button Classes="sastrugi sastrugi-primary" Content="Play" Command="{Binding PlayCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Stop" Command="{Binding StopCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Add sprite layer" Command="{Binding AddSpriteTrackCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Add cel at playhead" Command="{Binding AddClipCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Reload sample" Command="{Binding LoadSampleCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Export JSON" Command="{Binding ExportJsonCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Import JSON" Command="{Binding ImportJsonCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Zoom to fit" Command="{Binding ZoomToFitCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Zoom to selection" Command="{Binding ZoomToSelectionCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Hold +1 frame" Command="{Binding ExtendHoldCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Hold −1 frame" Command="{Binding ShrinkHoldCommand}" Margin="0,0,8,8" />
+      <Button Classes="sastrugi" Content="Opacity keyframe" Command="{Binding AddOpacityKeyframeCommand}" Margin="0,0,8,8" />
+    </WrapPanel>
+
+    <WrapPanel Orientation="Horizontal">
+      <CheckBox Classes="sastrugi"
+                Content="Magnetic snap"
+                IsChecked="{Binding MagneticSnap}"
+                Margin="0,0,16,8" />
+      <CheckBox Classes="sastrugi"
+                Content="Loop time range"
+                IsChecked="{Binding LoopTimeRange}"
+                Margin="0,0,16,8" />
+      <CheckBox Classes="sastrugi"
+                Content="Onion skin"
+                IsChecked="{Binding OnionSkinEnabled}"
+                Margin="0,0,16,8" />
+      <CheckBox Classes="sastrugi"
+                Content="Timecode ruler"
+                IsChecked="{Binding PreferTimecodeLabels}"
+                Margin="0,0,16,8" />
+      <TextBlock Classes="sastrugi-body-secondary"
+                 VerticalAlignment="Center"
+                 Text="{Binding PlayheadReadout}" />
+    </WrapPanel>
+
+    <TextBlock Classes="sastrugi-feature-heading"
+               Text="{Binding PreviewSummary}"
+               TextWrapping="Wrap" />
+
+    <Grid ColumnDefinitions="220,*" ColumnSpacing="12">
+      <Border Grid.Column="0" Classes="sastrugi-card" Padding="12" MinHeight="320">
+        <StackPanel Spacing="8">
+          <TextBlock Classes="sastrugi-feature-heading" Text="Compositor preview" />
+          <ItemsControl ItemsSource="{Binding PreviewLayers}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:SpritePreviewLayerViewModel">
+                <Grid ColumnDefinitions="32,*" Margin="0,4">
+                  <Image Grid.Column="0"
+                         Width="28"
+                         Height="28"
+                         Source="{Binding CelImage}" />
+                  <StackPanel Grid.Column="1" Margin="8,0,0,0">
+                    <TextBlock Classes="sastrugi-body-secondary" Text="{Binding LayerName}" FontSize="11" />
+                    <TextBlock Text="{Binding CelName}" FontSize="12" />
+                  </StackPanel>
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="1" Classes="sastrugi-card" Padding="12">
+        <sastrugi:VideoTimeline x:Name="Timeline"
+                           Height="320"
+                           Duration="5"
+                           Fps="24"
+                           PixelsPerSecond="48" />
+      </Border>
+    </Grid>
+
+    <TextBlock Classes="sastrugi-feature-heading" Text="Event log" />
+    <ListBox Classes="sastrugi"
+             MinHeight="120"
+             MaxHeight="200"
+             ItemsSource="{Binding LogItems}" />
+  </StackPanel>
+</UserControl>

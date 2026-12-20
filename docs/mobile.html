@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mobile primitives · SkyUI</title>
+  <title>Mobile primitives · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Mobile primitives</h1>
           </header>
-          <div class="doc-body"><p>Early mobile primitives live in <code>SkyUI.Controls</code> (not a separate <code>SkyUI.Mobile</code> package yet). They target phone and tablet layouts on Avalonia iOS/Android while remaining usable on desktop for development and testing.</p>
+          <div class="doc-body"><p>Early mobile primitives live in <code>SastrugiUI.Controls</code> (not a separate <code>SastrugiUI.Mobile</code> package yet). They target phone and tablet layouts on Avalonia iOS/Android while remaining usable on desktop for development and testing.</p>
 <h2 id="controls-and-apis">Controls and APIs</h2>
 <table class="table">
 <thead>
@@ -137,79 +137,79 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SkySafeArea</code></td>
+<td><code>SastrugiSafeArea</code></td>
 <td>Content control that applies <code>IInsetsManager</code> safe-area padding (per-edge toggles)</td>
 </tr>
 <tr>
-<td><code>SkyKeyboardInset</code></td>
+<td><code>SastrugiKeyboardInset</code></td>
 <td>Adds bottom padding when <code>IInputPane</code> reports an open soft keyboard</td>
 </tr>
 <tr>
-<td><code>SkyTouchTarget</code></td>
+<td><code>SastrugiTouchTarget</code></td>
 <td>Attached property <code>EnsureTouchTarget</code> — enforces 44×44 pt minimum hit size</td>
 </tr>
 <tr>
-<td><code>SkySheetHost</code></td>
+<td><code>SastrugiSheetHost</code></td>
 <td>Bottom sheet host with scrim and slide animation (shared with desktop feedback)</td>
 </tr>
 <tr>
-<td><code>SkyActionSheet</code></td>
-<td>Static <code>ShowAsync</code> — iOS-style action list over <code>SkySheetHost</code></td>
+<td><code>SastrugiActionSheet</code></td>
+<td>Static <code>ShowAsync</code> — iOS-style action list over <code>SastrugiSheetHost</code></td>
 </tr>
 <tr>
-<td><code>SkyFab</code></td>
+<td><code>SastrugiFab</code></td>
 <td>Floating action button with icon, optional extended label, safe-area margins</td>
 </tr>
 <tr>
-<td><code>SkyPullToRefresh</code></td>
+<td><code>SastrugiPullToRefresh</code></td>
 <td>Wraps a <code>ScrollViewer</code>; bind <code>IsRefreshing</code> + <code>RefreshCommand</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="skysafearea">SkySafeArea</h2>
-<pre><code class="language-xml">&lt;sky:SkySafeArea&gt;
+<h2 id="skysafearea">SastrugiSafeArea</h2>
+<pre><code class="language-xml">&lt;sastrugi:SastrugiSafeArea&gt;
   &lt;Grid RowDefinitions="Auto,*"&gt;
     &lt;!-- content respects notch / home indicator when insets are available --&gt;
   &lt;/Grid&gt;
-&lt;/sky:SkySafeArea&gt;
+&lt;/sastrugi:SastrugiSafeArea&gt;
 </code></pre>
 <p>Per-edge toggles: <code>ApplyTop</code>, <code>ApplyBottom</code>, <code>ApplyLeft</code>, <code>ApplyRight</code> (all default to <code>true</code>). On desktop, insets are typically zero.</p>
-<h2 id="skytouchtarget">SkyTouchTarget</h2>
-<pre><code class="language-xml">&lt;Button Classes="sky sky-subtle"
+<h2 id="skytouchtarget">SastrugiTouchTarget</h2>
+<pre><code class="language-xml">&lt;Button Classes="sastrugi sastrugi-subtle"
 Content="Delete"
-sky:SkyTouchTarget.EnsureTouchTarget="True" /&gt;
+sastrugi:SastrugiTouchTarget.EnsureTouchTarget="True" /&gt;
 </code></pre>
-<p>Optional <code>SkyTouchTarget.MinTouchSize</code> overrides the default <strong>44</strong> pt recommendation.</p>
-<h2 id="skyactionsheet">SkyActionSheet</h2>
-<p>Attach a <code>SkySheetHost</code> once (usually at the root of the page), then show actions from code:</p>
-<pre><code class="language-csharp">SkyActionSheet.Attach(SheetHost);
+<p>Optional <code>SastrugiTouchTarget.MinTouchSize</code> overrides the default <strong>44</strong> pt recommendation.</p>
+<h2 id="skyactionsheet">SastrugiActionSheet</h2>
+<p>Attach a <code>SastrugiSheetHost</code> once (usually at the root of the page), then show actions from code:</p>
+<pre><code class="language-csharp">SastrugiActionSheet.Attach(SheetHost);
 
-var index = await SkyActionSheet.ShowAsync([
-    new SkyActionSheetItem { Title = "Share" },
-    new SkyActionSheetItem { Title = "Delete", IsDestructive = true },
+var index = await SastrugiActionSheet.ShowAsync([
+    new SastrugiActionSheetItem { Title = "Share" },
+    new SastrugiActionSheetItem { Title = "Delete", IsDestructive = true },
 ], title: "Actions");
 
 if (index is int selected)
     // user picked items[selected]
 </code></pre>
 <p><code>ShowAsync</code> returns <code>null</code> when the user cancels, taps the scrim, or closes the sheet with the header close button. Pass <code>sheetHost:</code> explicitly if you do not call <code>Attach</code>. Concurrent calls on the same host are serialized (queued) so only one sheet is active at a time.</p>
-<h2 id="skykeyboardinset">SkyKeyboardInset</h2>
+<h2 id="skykeyboardinset">SastrugiKeyboardInset</h2>
 <p>Wrap scrollable form content so the bottom clears the soft keyboard on mobile:</p>
-<pre><code class="language-xml">&lt;sky:SkyKeyboardInset&gt;
+<pre><code class="language-xml">&lt;sastrugi:SastrugiKeyboardInset&gt;
   &lt;ScrollViewer&gt;
     &lt;StackPanel&gt;
-      &lt;sky:SkyFormField Label="Notes"&gt;
-        &lt;TextBox Classes="sky" /&gt;
-      &lt;/sky:SkyFormField&gt;
+      &lt;sastrugi:SastrugiFormField Label="Notes"&gt;
+        &lt;TextBox Classes="sastrugi" /&gt;
+      &lt;/sastrugi:SastrugiFormField&gt;
     &lt;/StackPanel&gt;
   &lt;/ScrollViewer&gt;
-&lt;/sky:SkyKeyboardInset&gt;
+&lt;/sastrugi:SastrugiKeyboardInset&gt;
 </code></pre>
-<h2 id="skyfab">SkyFab</h2>
+<h2 id="skyfab">SastrugiFab</h2>
 <p>Place in a <code>Grid</code> above scrollable content (bottom-right by default):</p>
 <pre><code class="language-xml">&lt;Grid&gt;
-  &lt;sky:SkyPullToRefresh&gt;...&lt;/sky:SkyPullToRefresh&gt;
-  &lt;sky:SkyFab Icon="Add"
+  &lt;sastrugi:SastrugiPullToRefresh&gt;...&lt;/sastrugi:SastrugiPullToRefresh&gt;
+  &lt;sastrugi:SastrugiFab Icon="Add"
               Label="Compose"
               IsExtended="True"
               Command="{Binding AddCommand}" /&gt;
@@ -220,19 +220,19 @@ if (index is int selected)
 <li><code>HonorSafeArea</code> (default <code>true</code>) and <code>EdgeMargin</code> — keeps the FAB above home indicator / notch</li>
 <li><code>IsExtended</code> + <code>Label</code> — pill-shaped extended FAB</li>
 </ul>
-<h2 id="skypulltorefresh">SkyPullToRefresh</h2>
+<h2 id="skypulltorefresh">SastrugiPullToRefresh</h2>
 <p>Content must be a <code>ScrollViewer</code>:</p>
-<pre><code class="language-xml">&lt;sky:SkyPullToRefresh IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
+<pre><code class="language-xml">&lt;sastrugi:SastrugiPullToRefresh IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
                       RefreshCommand="{Binding RefreshCommand}"&gt;
   &lt;ScrollViewer&gt;
     &lt;ItemsControl ItemsSource="{Binding Items}" /&gt;
   &lt;/ScrollViewer&gt;
-&lt;/sky:SkyPullToRefresh&gt;
+&lt;/sastrugi:SastrugiPullToRefresh&gt;
 </code></pre>
 <p>The view model sets <code>IsRefreshing = true</code> when refresh starts and <code>false</code> when async work completes. <code>RefreshRequested</code> is raised for code-behind handlers without a command.</p>
 <h2 id="desktop-testing-without-iosandroid">Desktop testing (without iOS/Android)</h2>
-<p>When device hosts are unavailable, use <strong><code>SkyUI.Demo</code> → Mobile</strong> page:</p>
-<pre><code class="language-bash">dotnet run --project src/SkyUI.Demo
+<p>When device hosts are unavailable, use <strong><code>SastrugiUI.Demo</code> → Mobile</strong> page:</p>
+<pre><code class="language-bash">dotnet run --project src/SastrugiUI.Demo
 </code></pre>
 <table class="table">
 <thead>
@@ -244,34 +244,34 @@ if (index is int selected)
 </thead>
 <tbody>
 <tr>
-<td><code>SkyPullToRefresh</code></td>
+<td><code>SastrugiPullToRefresh</code></td>
 <td>Yes</td>
 <td>Mouse drag at scroll top (same pointer pipeline as touch)</td>
 </tr>
 <tr>
-<td><code>SkyFab</code></td>
+<td><code>SastrugiFab</code></td>
 <td>Yes</td>
 <td>Click, extended label, <code>Command</code> binding</td>
 </tr>
 <tr>
-<td><code>SkyTouchTarget</code></td>
+<td><code>SastrugiTouchTarget</code></td>
 <td>Yes</td>
 <td>Min 44×44 pt hit area is visible in layout</td>
 </tr>
 <tr>
-<td><code>SkyActionSheet</code></td>
+<td><code>SastrugiActionSheet</code></td>
 <td>Yes</td>
-<td>Full sheet flow via <code>SkySheetHost</code></td>
+<td>Full sheet flow via <code>SastrugiSheetHost</code></td>
 </tr>
 <tr>
-<td><code>SkySheetHost</code></td>
+<td><code>SastrugiSheetHost</code></td>
 <td>Yes</td>
 <td>Bottom sheet + scrim</td>
 </tr>
 <tr>
-<td><code>SkyNavigationView</code> (bottom)</td>
+<td><code>SastrugiNavigationView</code> (bottom)</td>
 <td>Yes</td>
-<td><strong>Phone preview</strong> tab embeds <code>SkyUI.Demo.Mobile</code> shell</td>
+<td><strong>Phone preview</strong> tab embeds <code>SastrugiUI.Demo.Mobile</code> shell</td>
 </tr>
 <tr>
 <td>Tabs, breadcrumbs, alerts, snackbars</td>
@@ -279,24 +279,24 @@ if (index is int selected)
 <td>Inside phone preview sections</td>
 </tr>
 <tr>
-<td><code>SkyFormPage</code> / mobile forms layout</td>
+<td><code>SastrugiFormPage</code> / mobile forms layout</td>
 <td>Yes</td>
 <td>Layout only in phone preview</td>
 </tr>
 <tr>
-<td><code>SkySafeArea</code></td>
+<td><code>SastrugiSafeArea</code></td>
 <td>No*</td>
 <td><code>IInsetsManager</code> padding is usually zero on desktop</td>
 </tr>
 <tr>
-<td><code>SkyKeyboardInset</code></td>
+<td><code>SastrugiKeyboardInset</code></td>
 <td>No*</td>
 <td>Soft keyboard / <code>IInputPane</code> not active on desktop</td>
 </tr>
 </tbody>
 </table>
 <p>*Safe-area and keyboard inset still run without errors; they simply have no visible effect until you run on iOS or Android.</p>
-<p>The <strong>Interactive</strong> tab exercises PTR, FAB, touch targets, action sheets, and filter sheets directly. The <strong>Phone preview</strong> tab hosts the shared <code>MobileAppView</code> in a 390×780 frame (same content as <code>SkyUI.Demo.Mobile</code>).</p>
+<p>The <strong>Interactive</strong> tab exercises PTR, FAB, touch targets, action sheets, and filter sheets directly. The <strong>Phone preview</strong> tab hosts the shared <code>MobileAppView</code> in a 390×780 frame (same content as <code>SastrugiUI.Demo.Mobile</code>).</p>
 <h2 id="sample-apps">Sample apps</h2>
 <table class="table">
 <thead>
@@ -307,32 +307,32 @@ if (index is int selected)
 </thead>
 <tbody>
 <tr>
-<td><code>SkyUI.Demo</code> → <strong>Mobile</strong> page</td>
+<td><code>SastrugiUI.Demo</code> → <strong>Mobile</strong> page</td>
 <td>Desktop testing: interactive tab + phone preview</td>
 </tr>
 <tr>
-<td><code>SkyUI.Demo.Mobile</code></td>
+<td><code>SastrugiUI.Demo.Mobile</code></td>
 <td>Shared mobile shell (bottom nav, four demo sections)</td>
 </tr>
 <tr>
-<td><code>SkyUI.Demo.iOS</code></td>
-<td>iOS host (<code>net10.0-ios</code>) referencing <code>SkyUI.Demo.Mobile</code></td>
+<td><code>SastrugiUI.Demo.iOS</code></td>
+<td>iOS host (<code>net10.0-ios</code>) referencing <code>SastrugiUI.Demo.Mobile</code></td>
 </tr>
 </tbody>
 </table>
-<pre><code class="language-bash">dotnet run --project src/SkyUI.Demo          # Mobile page — desktop testing
-dotnet build src/SkyUI.Demo.iOS/SkyUI.Demo.iOS.csproj -f net10.0-ios
+<pre><code class="language-bash">dotnet run --project src/SastrugiUI.Demo          # Mobile page — desktop testing
+dotnet build src/SastrugiUI.Demo.iOS/SastrugiUI.Demo.iOS.csproj -f net10.0-ios
 </code></pre>
 <p><code>.NET for iOS</code> requires a compatible Xcode version for your installed workload. See <a href="development-roadmap.html">development-roadmap.md</a> Phase 3 for remaining mobile work.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="layout.html">Layout controls</a> — responsive grids and breakpoints</li>
-<li><a href="design-tokens.html">Design tokens</a> — motion tokens used by <code>SkySheetHost</code></li>
+<li><a href="design-tokens.html">Design tokens</a> — motion tokens used by <code>SastrugiSheetHost</code></li>
 <li><a href="development-roadmap.html">Development roadmap</a> — Phase 3 mobile and adaptive UX</li>
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 
@@ -346,27 +346,27 @@ dotnet build src/SkyUI.Demo.iOS/SkyUI.Demo.iOS.csproj -f net10.0-ios
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skysafearea">SkySafeArea</a>
+                          <a href="#skysafearea">SastrugiSafeArea</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skytouchtarget">SkyTouchTarget</a>
+                          <a href="#skytouchtarget">SastrugiTouchTarget</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyactionsheet">SkyActionSheet</a>
+                          <a href="#skyactionsheet">SastrugiActionSheet</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skykeyboardinset">SkyKeyboardInset</a>
+                          <a href="#skykeyboardinset">SastrugiKeyboardInset</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyfab">SkyFab</a>
+                          <a href="#skyfab">SastrugiFab</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skypulltorefresh">SkyPullToRefresh</a>
+                          <a href="#skypulltorefresh">SastrugiPullToRefresh</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -1,6 +1,6 @@
-using SkyUI.Samples.SettingsApp.Models;
+using SastrugiUI.Samples.SettingsApp.Models;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 /// <summary>Persists the settings document (repository abstraction).</summary>
 public interface ISettingsStore

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net9.0</TargetFrameworks>
+    <RootNamespace>SastrugiUI.Demo.Mobile</RootNamespace>
+    <AssemblyName>SastrugiUI.Demo.Mobile</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SastrugiUI.Core\SastrugiUI.Core.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Fonts\SastrugiUI.Fonts.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Icons\SastrugiUI.Icons.csproj" />
+    <ProjectReference Include="..\SastrugiUI\SastrugiUI.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Themes.Sastrugi\SastrugiUI.Themes.Sastrugi.csproj" />
+  </ItemGroup>
+
+</Project>

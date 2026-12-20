@@ -1,38 +1,38 @@
 ---
-title: Sky design tokens
+title: Sastrugi design tokens
 order: 40
 ---
 
-SkyUI separates **palette** (theme-specific colors), **semantic tokens** (stable public names), **visual presets** (control chrome), and **legacy aliases** (pre-rename resource keys and style classes).
+SastrugiUI separates **palette** (theme-specific colors), **semantic tokens** (stable public names), **visual presets** (control chrome), and **legacy aliases** (pre-rename resource keys and style classes).
 
-## Naming (public brand: Sky)
+## Naming (public brand: Sastrugi)
 
 | Layer | Path / ID | Purpose |
 |-------|-----------|---------|
-| **Brand** | `sky` style classes, `Sky*` brushes | Public API — use in apps and docs |
-| **Theme resources** | `Themes/SkyDark/` | Palettes, themed dictionaries, control templates |
-| **Default preset** | `Presets/ContentFirstDark/` (`SkyPresetIds.ContentFirstDark`) | Content-first dark primitives (pill buttons, immersive surfaces) |
-| **Legacy shims** | `Themes/Sky/` | Redirects old `avares://…/Themes/Sky/…` URIs |
-| **Legacy brushes** | `SkyLegacyBrushAliases.axaml` | `Spotify*` keys → `SkyPalette*` (deprecated) |
-| **Legacy classes** | `spotify*` | Aliased in primitives; use `sky*` in new code |
+| **Brand** | `sastrugi` style classes, `Sastrugi*` brushes | Public API — use in apps and docs |
+| **Theme resources** | `Themes/SastrugiDark/` | Palettes, themed dictionaries, control templates |
+| **Default preset** | `Presets/ContentFirstDark/` (`SastrugiPresetIds.ContentFirstDark`) | Content-first dark primitives (pill buttons, immersive surfaces) |
+| **Legacy shims** | `Themes/Sastrugi/` | Redirects old `avares://…/Themes/Sastrugi/…` URIs |
+| **Legacy brushes** | `SastrugiLegacyBrushAliases.axaml` | `Spotify*` keys → `SastrugiPalette*` (deprecated) |
+| **Legacy classes** | `spotify*` | Aliased in primitives; use `sastrugi*` in new code |
 
 See [rename-strategy.md](rename-strategy.md) for migration notes.
 
 ## Layering
 
 ```text
-Themes/SkyDark/SkyPalette.{Dark|Light|HighContrast}.axaml  →  SkyPalette* slots
+Themes/SastrugiDark/SastrugiPalette.{Dark|Light|HighContrast}.axaml  →  SastrugiPalette* slots
         ↓
-SkyResources.Themed.axaml + SkyResources.Variant.axaml
+SastrugiResources.Themed.axaml + SastrugiResources.Variant.axaml
         ↓
-SkyTokens.axaml + SkyDensityTokens.axaml  →  Sky* semantic brushes, spacing, density
+SastrugiTokens.axaml + SastrugiDensityTokens.axaml  →  Sastrugi* semantic brushes, spacing, density
         ↓
-SkyLegacyBrushAliases.axaml  →  Spotify* brush aliases (backward compatible)
+SastrugiLegacyBrushAliases.axaml  →  Spotify* brush aliases (backward compatible)
         ↓
-Presets/ContentFirstDark/SkyPreset.Primitives + Focus  →  Control styles (WCAG focus rings)
+Presets/ContentFirstDark/SastrugiPreset.Primitives + Focus  →  Control styles (WCAG focus rings)
 ```
 
-Load order is in `SkyResources.Themed.axaml`, included by **`ContentFirstDark.axaml`** (default via `Themes/SkyTheme.axaml`).
+Load order is in `SastrugiResources.Themed.axaml`, included by **`ContentFirstDark.axaml`** (default via `Themes/SastrugiTheme.axaml`).
 
 Set `Application.RequestedThemeVariant` to `Dark`, `Light`, or `HighContrast` to swap palette brush sets.
 
@@ -40,30 +40,30 @@ Set `Application.RequestedThemeVariant` to `Dark`, `Light`, or `HighContrast` to
 
 | Type | Purpose |
 |------|---------|
-| `SkyPresetIds` | Preset identifiers (`ContentFirstDark`) |
-| `SkyPaletteKeys` | Resource key names for palette slots |
-| `SkyTokenKeys` | Resource key names for semantic tokens |
-| `SkyTokenUris` | `avares://` URI for `SkyTokens.axaml` |
-| `SkyPresetUris` | `Theme` (default), `ContentFirstDark`; use `RequestedThemeVariant` for Light / HC |
-| `SkyThemeClasses` | Style class names (`sky`, `sky-primary`, …) |
-| `SkyThemeUris` | App style includes (`Theme`, `ContentFirstDark`, `ThemeWithData`, …) |
-| `ISkyColorPalette` | Strategy contract; `SkyDarkColorPalette`, `SkyLightColorPalette`, `SkyHighContrastColorPalette` |
-| `SkyContrast` | WCAG contrast helpers (used by palette unit tests) |
-| `SkyThemeVariants` | `SkyThemeVariants.HighContrast` custom variant for `RequestedThemeVariant` |
-| `SkyDensity` / `SkyDensityKeys` | Comfortable vs compact control metrics |
-| `SkyTokenKeys.Motion` | Shared duration keys for enter/exit transitions |
-| `SkyMotionDurations` / `ISkyMotionAnimator` | C# motion helpers used by dialog, snackbar, sheet, navigation |
-| `SkyResourceKeys` | Obsolete-friendly aliases over `SkyTokenKeys.Brush` |
+| `SastrugiPresetIds` | Preset identifiers (`ContentFirstDark`) |
+| `SastrugiPaletteKeys` | Resource key names for palette slots |
+| `SastrugiTokenKeys` | Resource key names for semantic tokens |
+| `SastrugiTokenUris` | `avares://` URI for `SastrugiTokens.axaml` |
+| `SastrugiPresetUris` | `Theme` (default), `ContentFirstDark`; use `RequestedThemeVariant` for Light / HC |
+| `SastrugiThemeClasses` | Style class names (`sastrugi`, `sastrugi-primary`, …) |
+| `SastrugiThemeUris` | App style includes (`Theme`, `ContentFirstDark`, `ThemeWithData`, …) |
+| `ISastrugiColorPalette` | Strategy contract; `SastrugiDarkColorPalette`, `SastrugiLightColorPalette`, `SastrugiHighContrastColorPalette` |
+| `SastrugiContrast` | WCAG contrast helpers (used by palette unit tests) |
+| `SastrugiThemeVariants` | `SastrugiThemeVariants.HighContrast` custom variant for `RequestedThemeVariant` |
+| `SastrugiDensity` / `SastrugiDensityKeys` | Comfortable vs compact control metrics |
+| `SastrugiTokenKeys.Motion` | Shared duration keys for enter/exit transitions |
+| `SastrugiMotionDurations` / `ISastrugiMotionAnimator` | C# motion helpers used by dialog, snackbar, sheet, navigation |
+| `SastrugiResourceKeys` | Obsolete-friendly aliases over `SastrugiTokenKeys.Brush` |
 
 ## XAML
 
-**Recommended (default Sky theme):**
+**Recommended (default Sastrugi theme):**
 
 ```xml
-xmlns:sky="https://skyui.dev"
-<Application sky:SkyThemeProperties.AccentOverride="#1ED760">
+xmlns:sastrugi="https://sastrugiui.dev"
+<Application sastrugi:SastrugiThemeProperties.AccentOverride="#1ED760">
   <Application.Styles>
-    <StyleInclude Source="avares://SkyUI.Themes.Sky/Themes/SkyTheme.axaml" />
+    <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiTheme.axaml" />
   </Application.Styles>
 </Application>
 ```
@@ -71,64 +71,64 @@ xmlns:sky="https://skyui.dev"
 **Explicit preset include:**
 
 ```xml
-<StyleInclude Source="avares://SkyUI.Themes.Sky/Themes/SkyDark/Presets/ContentFirstDark/ContentFirstDark.axaml" />
+<StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ContentFirstDark/ContentFirstDark.axaml" />
 ```
 
 **With data controls (grid, filter):**
 
 ```xml
-<StyleInclude Source="avares://SkyUI.Data/Themes/SkyTheme.WithData.axaml" />
+<StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
 ```
 
 **Code:**
 
 ```csharp
-SkyTheme.Apply(application, new SkyThemeOptions { AccentColor = Color.Parse("#1ED760") });
-SkyTheme.Apply(application, new SkyThemeOptions { Density = SkyDensity.Compact });
+SastrugiTheme.Apply(application, new SastrugiThemeOptions { AccentColor = Color.Parse("#1ED760") });
+SastrugiTheme.Apply(application, new SastrugiThemeOptions { Density = SastrugiDensity.Compact });
 ```
 
-Constants: `SkyTheme.IncludeUri`, `SkyPresetUris.ContentFirstDark`, `SkyThemeUris.Theme`, `SkyThemeUris.ThemeWithData`.
+Constants: `SastrugiTheme.IncludeUri`, `SastrugiPresetUris.ContentFirstDark`, `SastrugiThemeUris.Theme`, `SastrugiThemeUris.ThemeWithData`.
 
-**On controls:** `Classes="sky sky-primary"` (legacy `spotify` classes still styled).
+**On controls:** `Classes="sastrugi sastrugi-primary"` (legacy `spotify` classes still styled).
 
-**Resources:** `{DynamicResource SkyTextPrimaryBrush}` (legacy `{DynamicResource SpotifyTextPrimaryBrush}` still works).
+**Resources:** `{DynamicResource SastrugiTextPrimaryBrush}` (legacy `{DynamicResource SpotifyTextPrimaryBrush}` still works).
 
-## Typography (`SkyUI.Fonts`)
+## Typography (`SastrugiUI.Fonts`)
 
 1. Register fonts before the app starts:
 
 ```csharp
 AppBuilder.Configure<App>()
-    .ConfigureSkyFonts(); // Inter + embedded Noto Sans SC
+    .ConfigureSastrugiFonts(); // Inter + embedded Noto Sans SC
 ```
 
-2. Theme preset merges `SkyTypographyResources.axaml` (Inter / Noto stacks on `SkyFontFamilyUi` / `SkyFontFamilyTitle`).
-3. Use role classes: `sky-section-title`, `sky-body`, `sky-button-label-upper`, `sky-nav-link-bold`, etc. (see `SkyTypographyClasses`).
+2. Theme preset merges `SastrugiTypographyResources.axaml` (Inter / Noto stacks on `SastrugiFontFamilyUi` / `SastrugiFontFamilyTitle`).
+3. Use role classes: `sastrugi-section-title`, `sastrugi-body`, `sastrugi-button-label-upper`, `sastrugi-nav-link-bold`, etc. (see `SastrugiTypographyClasses`).
 
 ## Motion tokens
 
-Durations live in `SkyTokens.axaml` (`SkyMotionDurationFast`, `Enter`, `Exit`, …) and are consumed by:
+Durations live in `SastrugiTokens.axaml` (`SastrugiMotionDurationFast`, `Enter`, `Exit`, …) and are consumed by:
 
-- `SkyDialogHost` — scrim fade + dialog scale
-- `SkySnackbarHost` — slide-up enter / fade exit
-- `SkySheetHost` — bottom sheet slide
-- `SkyNavigationView` — content cross-fade on selection change
+- `SastrugiDialogHost` — scrim fade + dialog scale
+- `SastrugiSnackbarHost` — slide-up enter / fade exit
+- `SastrugiSheetHost` — bottom sheet slide
+- `SastrugiNavigationView` — content cross-fade on selection change
 
 Override durations in a merged resource dictionary if your product needs slower or faster motion.
 
 ## High contrast / forced colors
 
-- Set `RequestedThemeVariant` to `SkyThemeVariants.HighContrast` for the WCAG-oriented palette.
-- `SkyFeedbackBorderThickness` increases to **2** in the HighContrast theme dictionary (dialogs, snackbars, sheets).
-- `SkyFocusRingThickness` increases to **3** for stronger keyboard focus rings.
-- `SkyScrimBrush` is palette-driven (no hard-coded overlay hex).
+- Set `RequestedThemeVariant` to `SastrugiThemeVariants.HighContrast` for the WCAG-oriented palette.
+- `SastrugiFeedbackBorderThickness` increases to **2** in the HighContrast theme dictionary (dialogs, snackbars, sheets).
+- `SastrugiFocusRingThickness` increases to **3** for stronger keyboard focus rings.
+- `SastrugiScrimBrush` is palette-driven (no hard-coded overlay hex).
 
 See [legacy-sunset.md](legacy-sunset.md) for Spotify alias removal timeline.
 
 ## Extending palettes
 
-1. Add or adjust `Themes/SkyDark/SkyPalette.*.axaml` with the same `SkyPaletteKeys` slots (keep `SkyPaletteContrastTests` passing).
-2. Register the palette in `SkyResources.Themed.axaml` `ThemeDictionaries` if adding a new variant.
-3. Extend semantics in `SkyTokens.axaml` only when adding new cross-theme roles.
+1. Add or adjust `Themes/SastrugiDark/SastrugiPalette.*.axaml` with the same `SastrugiPaletteKeys` slots (keep `SastrugiPaletteContrastTests` passing).
+2. Register the palette in `SastrugiResources.Themed.axaml` `ThemeDictionaries` if adding a new variant.
+3. Extend semantics in `SastrugiTokens.axaml` only when adding new cross-theme roles.
 
-Visual reference for the ContentFirstDark preset: `src/SkyUI.Themes.Sky/DESIGN.md` (internal content-first dark spec).
+Visual reference for the ContentFirstDark preset: `src/SastrugiUI.Themes.Sastrugi/DESIGN.md` (internal content-first dark spec).

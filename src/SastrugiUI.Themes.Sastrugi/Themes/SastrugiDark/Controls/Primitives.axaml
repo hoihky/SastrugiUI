@@ -1,0 +1,11 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls">
+  <ControlTheme x:Key="{x:Type controls:SastrugiTooltip}"
+                TargetType="controls:SastrugiTooltip"
+                BasedOn="{StaticResource {x:Type ToolTip}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiPopover}"
+                TargetType="controls:SastrugiPopover"
+                BasedOn="{StaticResource {x:Type Flyout}}" />
+</ResourceDictionary>

@@ -1,13 +1,13 @@
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.CrudListDetail.Services;
+namespace SastrugiUI.Samples.CrudListDetail.Services;
 
 public sealed class SnackbarHostAccessor : ISnackbarHostAccessor
 {
-    private SkySnackbarHost? host;
+    private SastrugiSnackbarHost? host;
 
-    public SkySnackbarHost Host =>
+    public SastrugiSnackbarHost Host =>
         host ?? throw new InvalidOperationException("Snackbar host has not been attached.");
 
-    public void Attach(SkySnackbarHost host) => this.host = host;
+    public void Attach(SastrugiSnackbarHost host) => this.host = host;
 }

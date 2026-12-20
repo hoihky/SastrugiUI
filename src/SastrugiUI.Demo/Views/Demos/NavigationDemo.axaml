@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.NavigationDemo">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24">
+                <TextBlock Classes="sastrugi-feature-heading" Text="Navigation" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="SastrugiNavigationView adapts between expanded sidebar, compact icon rail, and bottom bar. SastrugiTabView provides pill tabs; SastrugiBreadcrumb shows an interactive trail." />
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Breadcrumb" />
+                    <sastrugi:SastrugiBreadcrumb Separator="/">
+                        <sastrugi:SastrugiBreadcrumbItem Title="Home" />
+                        <sastrugi:SastrugiBreadcrumbItem Title="Library" />
+                        <sastrugi:SastrugiBreadcrumbItem Title="Now playing" IsCurrent="True" />
+                    </sastrugi:SastrugiBreadcrumb>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Tabs" />
+                    <sastrugi:SastrugiTabView>
+                        <TabItem Header="Overview">
+                            <TextBlock Classes="sastrugi-body" Text="Summary metrics and quick actions for the current view." />
+                        </TabItem>
+                        <TabItem Header="Details">
+                            <TextBlock Classes="sastrugi-body" Text="Extended metadata, tags, and related items." />
+                        </TabItem>
+                        <TabItem Header="Activity">
+                            <TextBlock Classes="sastrugi-body" Text="Recent edits, comments, and audit events." />
+                        </TabItem>
+                    </sastrugi:SastrugiTabView>
+                </StackPanel>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Navigation view" />
+                    <TextBlock Classes="sastrugi-body-secondary"
+                               Text="Drag the slider to change width. Auto mode switches layout at tablet and desktop breakpoints." />
+                    <Slider x:Name="PreviewWidthSlider"
+                            Minimum="360"
+                            Maximum="1280"
+                            Value="960"
+                            TickFrequency="80"
+                            IsSnapToTickEnabled="True" />
+                    <Border x:Name="PreviewHost"
+                            HorizontalAlignment="Left"
+                            ClipToBounds="True"
+                            BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                            BorderThickness="1"
+                            CornerRadius="8">
+                        <sastrugi:SastrugiNavigationView DisplayMode="Auto"
+                                               Height="360"
+                                               Header="SastrugiUI">
+                            <sastrugi:SastrugiNavigationViewItem Label="Home" IconKind="Home">
+                                <StackPanel Spacing="8" Margin="0,8,0,0">
+                                    <TextBlock Classes="sastrugi-feature-heading" Text="Home" />
+                                    <TextBlock Classes="sastrugi-body-secondary"
+                                               Text="Welcome back. Pick a section from the navigation rail." />
+                                </StackPanel>
+                            </sastrugi:SastrugiNavigationViewItem>
+                            <sastrugi:SastrugiNavigationViewItem Label="Library" IconKind="List">
+                                <StackPanel Spacing="8" Margin="0,8,0,0">
+                                    <TextBlock Classes="sastrugi-feature-heading" Text="Library" />
+                                    <TextBlock Classes="sastrugi-body-secondary" Text="Albums, playlists, and saved collections." />
+                                </StackPanel>
+                            </sastrugi:SastrugiNavigationViewItem>
+                            <sastrugi:SastrugiNavigationViewItem Label="Search" IconKind="Search">
+                                <StackPanel Spacing="8" Margin="0,8,0,0">
+                                    <TextBlock Classes="sastrugi-feature-heading" Text="Search" />
+                                    <TextBlock Classes="sastrugi-body-secondary" Text="Find tracks, artists, and podcasts." />
+                                </StackPanel>
+                            </sastrugi:SastrugiNavigationViewItem>
+                            <sastrugi:SastrugiNavigationViewItem Label="Settings" IconKind="Sliders">
+                                <StackPanel Spacing="8" Margin="0,8,0,0">
+                                    <TextBlock Classes="sastrugi-feature-heading" Text="Settings" />
+                                    <TextBlock Classes="sastrugi-body-secondary" Text="Theme, density, and account preferences." />
+                                </StackPanel>
+                            </sastrugi:SastrugiNavigationViewItem>
+                        </sastrugi:SastrugiNavigationView>
+                    </Border>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,73 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:SastrugiUI.Demo.Models"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             x:Class="SastrugiUI.Demo.Views.Demos.CheckedListBoxDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <Grid RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
+            <StackPanel Grid.Row="0" Spacing="8">
+                <TextBlock Classes="sastrugi-feature-heading" Text="CheckedListBox" />
+                <TextBlock TextWrapping="Wrap" MaxWidth="720"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                           Text="Hierarchical checkboxes with expand/collapse, tri-state parents, sibling sorting, row selection (Single / Multiple with Ctrl), custom ItemTemplate, and VirtualizingStackPanel. Use the expand chevron (›) to show children. Events append to the log below." />
+            </StackPanel>
+
+            <Border Grid.Row="1" Classes="sastrugi-card" Padding="12">
+                <StackPanel Spacing="10">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <TextBlock Text="Selection" VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                            <ComboBox x:Name="SelectionModeCombo" Classes="sastrugi" Width="160" MinHeight="40" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="CascadeToggle" Classes="sastrugi" Content="Cascade to children" IsChecked="True" />
+                        <ToggleSwitch x:Name="ThreeStateToggle" Classes="sastrugi" Content="Tri-state parents" IsChecked="True" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <ToggleSwitch x:Name="SortToggle" Classes="sastrugi" Content="Sort siblings (A–Z)" IsChecked="False" />
+                        <ToggleSwitch x:Name="ReorderToggle" Classes="sastrugi" Content="Drag reorder" IsChecked="True" />
+                        <ToggleSwitch x:Name="InlineEditToggle" Classes="sastrugi" Content="Inline edit" IsChecked="True" />
+                        <ToggleSwitch x:Name="RowActionsToggle" Classes="sastrugi" Content="Row actions" IsChecked="True" />
+                        <Button x:Name="AddRootButton" Classes="sastrugi sastrugi-outlined" Content="Add root node" />
+                        <Button x:Name="ClearLogButton" Classes="sastrugi sastrugi-subtle" Content="Clear log" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,320" ColumnSpacing="16">
+                <sastrugi:CheckedListBox x:Name="TreeList"
+                                    Grid.Column="0"
+                                    MinHeight="280"
+                                    MaxHeight="360"
+                                    SelectionMode="Multiple"
+                                    Indent="20"
+                                    CascadeToChildren="True"
+                                    UseThreeStateForParents="True"
+                                    AllowReorder="True"
+                                    AllowInlineEdit="True">
+                    <sastrugi:CheckedListBox.ItemTemplate>
+                        <DataTemplate x:DataType="models:DemoCheckedListNode">
+                            <TextBlock Text="{Binding Title}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource SastrugiTextPrimaryBrush}" />
+                        </DataTemplate>
+                    </sastrugi:CheckedListBox.ItemTemplate>
+                </sastrugi:CheckedListBox>
+                <Border Grid.Column="1" Classes="sastrugi-card" Padding="10" MinHeight="120">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <TextBlock x:Name="EventLog"
+                                   TextWrapping="Wrap"
+                                   FontSize="12"
+                                   Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                    </ScrollViewer>
+                </Border>
+            </Grid>
+
+            <TextBlock Grid.Row="3"
+                       TextWrapping="Wrap"
+                       Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Opacity="0.9"
+                       Text="Tip: drag a row label to reorder siblings (not on checkbox/expander). Expand regions to reorder cities. Double-click to rename when inline edit is on." />
+        </Grid>
+    </Border>
+</UserControl>

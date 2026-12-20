@@ -1,11 +1,11 @@
-using SkyUI.Controls;
+using SastrugiUI.Controls;
 
-namespace SkyUI.Samples.SettingsApp.Services;
+namespace SastrugiUI.Samples.SettingsApp.Services;
 
 /// <summary>Provides the snackbar host after the shell window is created.</summary>
 public interface ISnackbarHostAccessor
 {
-    SkySnackbarHost Host { get; }
+    SastrugiSnackbarHost Host { get; }
 
-    void Attach(SkySnackbarHost host);
+    void Attach(SastrugiSnackbarHost host);
 }

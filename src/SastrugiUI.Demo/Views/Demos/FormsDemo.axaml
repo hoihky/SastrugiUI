@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:sastrugi="https://sastrugiui.dev"
+             xmlns:vm="using:SastrugiUI.Demo.ViewModels"
+             x:Class="SastrugiUI.Demo.Views.Demos.FormsDemo"
+             x:DataType="vm:FormsDemoViewModel">
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+        <Border Classes="sastrugi-demo-panel">
+            <StackPanel Spacing="24" MaxWidth="560">
+                <TextBlock Classes="sastrugi-feature-heading" Text="Forms" />
+                <TextBlock Classes="sastrugi-body-secondary"
+                           TextWrapping="Wrap"
+                           Text="SastrugiFormField wraps inputs with label, hint, and validation. New controls include autocomplete, masked input, numeric stepper, date range, validation summary, and empty states." />
+
+                <sastrugi:SastrugiValidationSummary x:Name="ValidationSummary" />
+
+                <sastrugi:SastrugiFormField x:Name="EmailField"
+                                  Label="Email"
+                                  Hint="Used for account recovery"
+                                  IsRequired="True"
+                                  ErrorMessage="{Binding EmailError}"
+                                  Validator="{Binding EmailValidator}">
+                    <TextBox Classes="sastrugi"
+                             Text="{Binding Email}"
+                             PlaceholderText="name@example.com"
+                             HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <Button Classes="sastrugi sastrugi-primary"
+                            Content="Validate form"
+                            Click="OnValidateFormClick" />
+                    <Button Classes="sastrugi sastrugi-outlined"
+                            Content="Clear errors"
+                            Command="{Binding ClearErrorsCommand}" />
+                </StackPanel>
+
+                <sastrugi:SastrugiFormField Label="City"
+                                  Hint="Typeahead with async provider">
+                    <sastrugi:SastrugiAutocomplete Text="{Binding CityText}"
+                                         SelectedItem="{Binding SelectedCity}"
+                                         Provider="{Binding CityProvider}"
+                                         PlaceholderText="Search cities"
+                                         HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiComboBoxField Label="Role"
+                                      Hint="Styled combo with validation"
+                                      PlaceholderText="Select a role"
+                                      ItemsSource="{Binding RoleOptions}"
+                                      SelectedItem="{Binding SelectedRole}" />
+
+                <sastrugi:SastrugiFormField Label="Quantity"
+                                  Hint="Min 1, max 99, integer stepper">
+                    <sastrugi:SastrugiNumericUpDown Value="{Binding Quantity}"
+                                          Minimum="1"
+                                          Maximum="99"
+                                          Step="1"
+                                          IsInteger="True"
+                                          HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiFormField Label="Reporting period"
+                                  Hint="Presets: today, this week, or custom">
+                    <sastrugi:SastrugiDateRangePicker StartDate="{Binding RangeStart}"
+                                            EndDate="{Binding RangeEnd}"
+                                            SelectedPreset="{Binding RangePreset}"
+                                            HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiFormField Label="Phone"
+                                  Hint="Masked phone input">
+                    <sastrugi:SastrugiMaskedTextBox MaskKind="Phone"
+                                          RawText="{Binding PhoneRaw}"
+                                          HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiFormField Label="Search"
+                                  Hint="Filter library items">
+                    <sastrugi:SastrugiSearchBox Text="{Binding SearchQuery}"
+                                      PlaceholderText="Search tracks, albums, artists"
+                                      HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <sastrugi:SastrugiFormField Label="Password"
+                                  Hint="At least 8 characters recommended">
+                    <sastrugi:SastrugiPasswordBox Text="{Binding Password}"
+                                        PlaceholderText="Enter password"
+                                        HorizontalAlignment="Stretch" />
+                </sastrugi:SastrugiFormField>
+
+                <StackPanel Spacing="8">
+                    <TextBlock Classes="sastrugi-section-title" Text="Theme" />
+                    <sastrugi:SastrugiRadioGroup SelectedValue="{Binding Theme}">
+                        <sastrugi:SastrugiRadioGroupItem Label="Dark" Value="dark" />
+                        <sastrugi:SastrugiRadioGroupItem Label="Light" Value="light" />
+                        <sastrugi:SastrugiRadioGroupItem Label="High contrast" Value="hc" />
+                    </sastrugi:SastrugiRadioGroup>
+                </StackPanel>
+
+                <sastrugi:SastrugiSlider Label="Volume"
+                               Minimum="0"
+                               Maximum="100"
+                               Value="{Binding Volume}"
+                               TickFrequency="10"
+                               IsSnapToTickEnabled="True"
+                               ValueFormat="{}{0:0}%" />
+
+                <StackPanel Spacing="8">
+                    <StackPanel Orientation="Horizontal" Spacing="12">
+                        <TextBlock Classes="sastrugi-section-title" Text="Empty state" VerticalAlignment="Center" />
+                        <Button Classes="sastrugi sastrugi-outlined"
+                                Content="Toggle"
+                                Command="{Binding ToggleEmptyStateCommand}" />
+                    </StackPanel>
+                    <sastrugi:SastrugiEmptyState Title="No items yet"
+                                       Description="Create your first item to populate this list."
+                                       IconKind="Search"
+                                       ActionText="Create item"
+                                       ActionCommand="{Binding CreateItemCommand}"
+                                       IsVisible="{Binding ShowEmptyState}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </ScrollViewer>
+</UserControl>

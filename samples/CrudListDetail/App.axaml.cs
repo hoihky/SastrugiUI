@@ -2,15 +2,15 @@ using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Microsoft.Extensions.DependencyInjection;
-using SkyUI.Core;
-using SkyUI.Core.Theming;
-using SkyUI.Samples.CrudListDetail.Composition;
-using SkyUI.Samples.CrudListDetail.Services;
-using SkyUI.Samples.CrudListDetail.ViewModels;
-using SkyUI.Samples.CrudListDetail.Views;
-using SkyUI.Themes.Sky;
+using SastrugiUI.Core;
+using SastrugiUI.Core.Theming;
+using SastrugiUI.Samples.CrudListDetail.Composition;
+using SastrugiUI.Samples.CrudListDetail.Services;
+using SastrugiUI.Samples.CrudListDetail.ViewModels;
+using SastrugiUI.Samples.CrudListDetail.Views;
+using SastrugiUI.Themes.Sastrugi;
 
-namespace SkyUI.Samples.CrudListDetail;
+namespace SastrugiUI.Samples.CrudListDetail;
 
 public partial class App : Application
 {
@@ -23,10 +23,10 @@ public partial class App : Application
 
     public override void OnFrameworkInitializationCompleted()
     {
-        SkyTheme.Apply(this, new SkyThemeOptions
+        SastrugiTheme.Apply(this, new SastrugiThemeOptions
         {
-            AccentColor = SkyThemeProperties.GetAccentOverride(this),
-            Density = SkyThemeProperties.GetDensity(this),
+            AccentColor = SastrugiThemeProperties.GetAccentOverride(this),
+            Density = SastrugiThemeProperties.GetDensity(this),
         });
 
         var services = new ServiceCollection();

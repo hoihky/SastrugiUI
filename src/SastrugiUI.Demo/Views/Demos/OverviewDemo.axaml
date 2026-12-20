@@ -1,0 +1,11 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SastrugiUI.Demo.Views.Demos.OverviewDemo">
+    <StackPanel Spacing="12" MaxWidth="560">
+        <TextBlock Classes="sastrugi-section-title" Text="SastrugiUI theme preset" />
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}" LineHeight="22"
+                   Text="This demo app uses a master-detail layout. Pick a control on the left to see its samples. Use Theme, Density, and Accent above the component list: switch Dark, Light, or High contrast; choose Comfortable or Compact density; or type any accent hex (e.g. #7C3AED) to drive buttons, links, and selection via sastrugi:SastrugiThemeProperties.AccentOverride. Use Classes=&quot;sastrugi&quot; on standard controls (legacy &quot;spotify&quot; classes still work via ContentFirstDark preset)." />
+        <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                   Text="See src/SastrugiUI.Themes.Sastrugi/DESIGN.md for the Sastrugi dark preset visual specification." />
+    </StackPanel>
+</UserControl>

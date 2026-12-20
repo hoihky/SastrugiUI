@@ -1,8 +1,8 @@
-using SkyUI.Samples.Infrastructure.Mvvm;
-using SkyUI.Samples.Infrastructure.Navigation;
-using SkyUI.Samples.SettingsApp.Models;
+using SastrugiUI.Samples.Infrastructure.Mvvm;
+using SastrugiUI.Samples.Infrastructure.Navigation;
+using SastrugiUI.Samples.SettingsApp.Models;
 
-namespace SkyUI.Samples.SettingsApp.ViewModels;
+namespace SastrugiUI.Samples.SettingsApp.ViewModels;
 
 public sealed class NotificationSettingsViewModel : ViewModelBase, INavigationPage
 {

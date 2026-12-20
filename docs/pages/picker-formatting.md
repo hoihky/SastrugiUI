@@ -3,41 +3,41 @@ title: Picker culture formatting
 order: 70
 ---
 
-SkyUI pickers use .NET `CultureInfo` for date patterns, first day of week, and 12/24-hour clocks.
+SastrugiUI pickers use .NET `CultureInfo` for date patterns, first day of week, and 12/24-hour clocks.
 
 ## Controls
 
 | Control | Use for |
 |---------|---------|
-| `SkyDatePicker` | Text field with calendar dropdown (`CalendarDatePicker`) |
-| `SkyCalendar` | Inline month grid |
-| `SkyTimePicker` | Hour/minute selection with culture-aware clock |
+| `SastrugiDatePicker` | Text field with calendar dropdown (`CalendarDatePicker`) |
+| `SastrugiCalendar` | Inline month grid |
+| `SastrugiTimePicker` | Hour/minute selection with culture-aware clock |
 
 Set `Culture` on any picker to override the thread culture:
 
 ```xml
-<sky:SkyDatePicker SelectedDate="{Binding DueDate}"
+<sastrugi:SastrugiDatePicker SelectedDate="{Binding DueDate}"
                    Culture="{Binding AppCulture}" />
 ```
 
 When `Culture` is null, `CultureInfo.CurrentCulture` is used.
 
-## Formatting (`SkyPickerFormat`)
+## Formatting (`SastrugiPickerFormat`)
 
 ```csharp
-var shortDate = SkyPickerFormat.FormatDate(date, culture);
-var longDate = SkyPickerFormat.FormatLongDate(date, culture);
-var time = SkyPickerFormat.FormatTime(timeSpan, culture);
+var shortDate = SastrugiPickerFormat.FormatDate(date, culture);
+var longDate = SastrugiPickerFormat.FormatLongDate(date, culture);
+var time = SastrugiPickerFormat.FormatTime(timeSpan, culture);
 
-SkyPickerFormat.ApplyCulture(datePicker, culture);
-SkyPickerFormat.ApplyCulture(calendar, culture);
-SkyPickerFormat.ApplyCulture(timePicker, culture);
+SastrugiPickerFormat.ApplyCulture(datePicker, culture);
+SastrugiPickerFormat.ApplyCulture(calendar, culture);
+SastrugiPickerFormat.ApplyCulture(timePicker, culture);
 ```
 
 For bindings:
 
 ```xml
-<TextBlock Text="{Binding DueDate, Converter={x:Static sky:SkyPickerFormatConverter.DateInstance}, ConverterParameter={Binding AppCulture}}" />
+<TextBlock Text="{Binding DueDate, Converter={x:Static sastrugi:SastrugiPickerFormatConverter.DateInstance}, ConverterParameter={Binding AppCulture}}" />
 ```
 
 ## What culture changes
@@ -55,7 +55,7 @@ For bindings:
 ```csharp
 public CultureInfo AppCulture { get; set; } = new CultureInfo("de-DE");
 public DateTime? DueDate { get; set; }
-public string DueDateLabel => SkyPickerFormat.FormatDate(DueDate, AppCulture);
+public string DueDateLabel => SastrugiPickerFormat.FormatDate(DueDate, AppCulture);
 ```
 
 ## Related

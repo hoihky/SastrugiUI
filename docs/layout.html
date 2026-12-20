@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Layout controls · SkyUI</title>
+  <title>Layout controls · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Layout controls</h1>
           </header>
-          <div class="doc-body"><p>SkyUI layout primitives for cards, dividers, expanders, and responsive grids.</p>
+          <div class="doc-body"><p>SastrugiUI layout primitives for cards, dividers, expanders, and responsive grids.</p>
 <h2 id="controls">Controls</h2>
 <table class="table">
 <thead>
@@ -137,48 +137,48 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SkyCard</code></td>
+<td><code>SastrugiCard</code></td>
 <td>Elevated surface with optional header/footer</td>
 </tr>
 <tr>
-<td><code>SkyDivider</code></td>
+<td><code>SastrugiDivider</code></td>
 <td>Horizontal or vertical separator with optional label</td>
 </tr>
 <tr>
-<td><code>SkyExpander</code></td>
+<td><code>SastrugiExpander</code></td>
 <td>Single collapsible section</td>
 </tr>
 <tr>
-<td><code>SkyResponsiveGrid</code></td>
+<td><code>SastrugiResponsiveGrid</code></td>
 <td>Auto-column <code>UniformGrid</code> driven by width</td>
 </tr>
 <tr>
-<td><code>SkyGridLayout</code></td>
+<td><code>SastrugiGridLayout</code></td>
 <td>Attached properties for responsive <code>Grid</code> columns</td>
 </tr>
 </tbody>
 </table>
-<h2 id="skycard">SkyCard</h2>
-<pre><code class="language-xml">&lt;sky:SkyCard Header="Title"
+<h2 id="skycard">SastrugiCard</h2>
+<pre><code class="language-xml">&lt;sastrugi:SastrugiCard Header="Title"
              Footer="Optional actions"
              IsHoverable="True"&gt;
   &lt;TextBlock Text="Content" /&gt;
-&lt;/sky:SkyCard&gt;
+&lt;/sastrugi:SastrugiCard&gt;
 </code></pre>
-<p><code>Border Classes="sky-card"</code> remains supported for simple containers.</p>
-<h2 id="skydivider">SkyDivider</h2>
-<pre><code class="language-xml">&lt;sky:SkyDivider /&gt;
-&lt;sky:SkyDivider Text="Section" /&gt;
-&lt;sky:SkyDivider Orientation="Vertical" Height="48" /&gt;
+<p><code>Border Classes="sastrugi-card"</code> remains supported for simple containers.</p>
+<h2 id="skydivider">SastrugiDivider</h2>
+<pre><code class="language-xml">&lt;sastrugi:SastrugiDivider /&gt;
+&lt;sastrugi:SastrugiDivider Text="Section" /&gt;
+&lt;sastrugi:SastrugiDivider Orientation="Vertical" Height="48" /&gt;
 </code></pre>
-<h2 id="skyexpander">SkyExpander</h2>
-<pre><code class="language-xml">&lt;sky:SkyExpander Header="Details" IsExpanded="True"&gt;
+<h2 id="skyexpander">SastrugiExpander</h2>
+<pre><code class="language-xml">&lt;sastrugi:SastrugiExpander Header="Details" IsExpanded="True"&gt;
   &lt;TextBlock Text="Hidden until expanded." /&gt;
-&lt;/sky:SkyExpander&gt;
+&lt;/sastrugi:SastrugiExpander&gt;
 </code></pre>
-<p>Use <code>SkyAccordion</code> when stacking multiple expandable sections.</p>
+<p>Use <code>SastrugiAccordion</code> when stacking multiple expandable sections.</p>
 <h2 id="responsive-grids">Responsive grids</h2>
-<p>Breakpoints align with <code>SkyBreakpoint</code> / <code>DESIGN.md</code>:</p>
+<p>Breakpoints align with <code>SastrugiBreakpoint</code> / <code>DESIGN.md</code>:</p>
 <table class="table">
 <thead>
 <tr>
@@ -217,28 +217,28 @@
 </tr>
 </tbody>
 </table>
-<h3 id="skyresponsivegrid">SkyResponsiveGrid</h3>
-<pre><code class="language-xml">&lt;sky:SkyResponsiveGrid&gt;
-  &lt;Border Classes="sky-card" /&gt;
-  &lt;Border Classes="sky-card" /&gt;
-&lt;/sky:SkyResponsiveGrid&gt;
+<h3 id="skyresponsivegrid">SastrugiResponsiveGrid</h3>
+<pre><code class="language-xml">&lt;sastrugi:SastrugiResponsiveGrid&gt;
+  &lt;Border Classes="sastrugi-card" /&gt;
+  &lt;Border Classes="sastrugi-card" /&gt;
+&lt;/sastrugi:SastrugiResponsiveGrid&gt;
 </code></pre>
-<h3 id="skygridlayout-attached">SkyGridLayout (attached)</h3>
-<pre><code class="language-xml">&lt;Grid sky:SkyGridLayout.IsResponsive="True"
-      sky:SkyGridLayout.AutoPlaceChildren="True"&gt;
+<h3 id="skygridlayout-attached">SastrugiGridLayout (attached)</h3>
+<pre><code class="language-xml">&lt;Grid sastrugi:SastrugiGridLayout.IsResponsive="True"
+      sastrugi:SastrugiGridLayout.AutoPlaceChildren="True"&gt;
   &lt;Border /&gt;
   &lt;Border /&gt;
 &lt;/Grid&gt;
 </code></pre>
-<p>Custom column counts via <code>SkyResponsiveColumnProfile</code> on <code>SkyResponsiveGrid.ColumnProfile</code> or <code>sky:SkyGridLayout.ColumnProfile</code>.</p>
+<p>Custom column counts via <code>SastrugiResponsiveColumnProfile</code> on <code>SastrugiResponsiveGrid.ColumnProfile</code> or <code>sastrugi:SastrugiGridLayout.ColumnProfile</code>.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="development-roadmap.html">Development roadmap</a> — Layout sprint</li>
-<li><code>SkyBreakpoint</code> — shared width tokens for navigation and grids</li>
+<li><code>SastrugiBreakpoint</code> — shared width tokens for navigation and grids</li>
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 
@@ -252,15 +252,15 @@
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skycard">SkyCard</a>
+                          <a href="#skycard">SastrugiCard</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skydivider">SkyDivider</a>
+                          <a href="#skydivider">SastrugiDivider</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyexpander">SkyExpander</a>
+                          <a href="#skyexpander">SastrugiExpander</a>
                         </li>
                         
                         <li class="toc-h2">
@@ -268,11 +268,11 @@
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#skyresponsivegrid">SkyResponsiveGrid</a>
+                          <a href="#skyresponsivegrid">SastrugiResponsiveGrid</a>
                         </li>
                         
                         <li class="toc-h3">
-                          <a href="#skygridlayout-attached">SkyGridLayout (attached)</a>
+                          <a href="#skygridlayout-attached">SastrugiGridLayout (attached)</a>
                         </li>
                         
                         <li class="toc-h2">

@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>SastrugiUI.Data</RootNamespace>
+    <AssemblyName>SastrugiUI.Data</AssemblyName>
+    <Description>SastrugiUI data controls: virtual grid and filter editor.</Description>
+    <IsPackable>true</IsPackable>
+    <PackageId>SastrugiUI.Data</PackageId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SastrugiUI.Core\SastrugiUI.Core.csproj" />
+    <ProjectReference Include="..\SastrugiUI\SastrugiUI.csproj" />
+    <ProjectReference Include="..\SastrugiUI.Themes.Sastrugi\SastrugiUI.Themes.Sastrugi.csproj" />
+  </ItemGroup>
+
+</Project>

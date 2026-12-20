@@ -1,0 +1,47 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="controls|SastrugiCard.sastrugi-card-hoverable:pointerover /template/ Border#PART_Root">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardMidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDivider:horizontal /template/ Grid#PART_HorizontalRoot">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+  <Style Selector="controls|SastrugiDivider:horizontal /template/ Border#PART_VerticalRoot">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="controls|SastrugiDivider:vertical /template/ Grid#PART_HorizontalRoot">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector="controls|SastrugiDivider:vertical /template/ Border#PART_VerticalRoot">
+    <Setter Property="IsVisible" Value="True" />
+    <Setter Property="MinHeight" Value="48" />
+  </Style>
+
+  <Style Selector="controls|SastrugiExpander">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardGradientBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="MinHeight" Value="44" />
+  </Style>
+  <Style Selector="controls|SastrugiExpander /template/ ToggleButton#PART_ToggleButton">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="14,12" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="controls|SastrugiExpander /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+
+  <Style Selector="controls|SastrugiResponsiveGrid">
+    <Setter Property="Margin" Value="0" />
+  </Style>
+</Styles>

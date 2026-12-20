@@ -1,4 +1,4 @@
-namespace SkyUI.Samples.CrudListDetail.Models;
+namespace SastrugiUI.Samples.CrudListDetail.Models;
 
 public sealed class Customer
 {

@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="using:SastrugiUI.Controls">
+  <ControlTheme x:Key="{x:Type controls:SastrugiContextMenu}"
+                TargetType="controls:SastrugiContextMenu"
+                BasedOn="{StaticResource {x:Type ContextMenu}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiMenuFlyout}"
+                TargetType="controls:SastrugiMenuFlyout"
+                BasedOn="{StaticResource {x:Type MenuFlyout}}" />
+
+  <ControlTheme x:Key="{x:Type controls:SastrugiMenuBar}"
+                TargetType="controls:SastrugiMenuBar"
+                BasedOn="{StaticResource {x:Type Menu}}" />
+</ResourceDictionary>

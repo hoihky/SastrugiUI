@@ -1,0 +1,17 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <Style Selector="controls|SastrugiKpiTile.sastrugi-kpi-tile-delta-positive /template/ TextBlock#PART_Delta">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiKpiTile.sastrugi-kpi-tile-delta-negative /template/ TextBlock#PART_Delta">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDangerBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiKpiTile.sastrugi-kpi-tile-delta-neutral /template/ TextBlock#PART_Delta">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiLoadingOverlay.sastrugi-loading-overlay-active /template/ Panel#PART_Overlay">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+</Styles>

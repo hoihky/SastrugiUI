@@ -1,0 +1,152 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls">
+  <!-- Date picker field -->
+  <Style Selector="CalendarDatePicker.sastrugi, CalendarDatePicker.spotify, controls|SastrugiDatePicker">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusPill}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityPickerPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityPickerMinHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="controls|SastrugiDatePicker /template/ TextBox#PART_TextBox,
+                   CalendarDatePicker.sastrugi /template/ TextBox#PART_TextBox">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="controls|SastrugiDatePicker /template/ TextBox#PART_TextBox /template/ TextBlock#PART_Placeholder,
+                   CalendarDatePicker.sastrugi /template/ TextBox#PART_TextBox /template/ TextBlock#PART_Placeholder">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="controls|SastrugiDatePicker /template/ Button#PART_Button,
+                   CalendarDatePicker.sastrugi /template/ Button#PART_Button">
+    <Setter Property="Margin" Value="4,0,12,0" />
+    <Setter Property="Width" Value="24" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="CalendarDatePicker.sastrugi:pointerover, CalendarDatePicker.spotify:pointerover, controls|SastrugiDatePicker:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+  <Style Selector="CalendarDatePicker.sastrugi:focus, CalendarDatePicker.spotify:focus, controls|SastrugiDatePicker:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="CalendarDatePicker.sastrugi:disabled, CalendarDatePicker.spotify:disabled, controls|SastrugiDatePicker:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDatePicker /template/ Calendar,
+                   CalendarDatePicker.sastrugi /template/ Calendar">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+
+  <!-- Time picker field -->
+  <Style Selector="TimePicker.sastrugi, TimePicker.spotify, controls|SastrugiTimePicker">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusPill}" />
+    <Setter Property="Padding" Value="4,4" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityPickerMinHeight}" />
+    <Setter Property="MinWidth" Value="0" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+  </Style>
+  <Style Selector="controls|SastrugiTimePicker /template/ TextBlock#PART_HourTextBlock,
+                   controls|SastrugiTimePicker /template/ TextBlock#PART_MinuteTextBlock,
+                   controls|SastrugiTimePicker /template/ TextBlock#PART_PeriodTextBlock,
+                   TimePicker.sastrugi /template/ TextBlock#PART_HourTextBlock,
+                   TimePicker.sastrugi /template/ TextBlock#PART_MinuteTextBlock,
+                   TimePicker.sastrugi /template/ TextBlock#PART_PeriodTextBlock">
+    <Setter Property="Padding" Value="18,12" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TimePicker.sastrugi:pointerover, TimePicker.spotify:pointerover, controls|SastrugiTimePicker:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+  <Style Selector="TimePicker.sastrugi:focus, TimePicker.spotify:focus, controls|SastrugiTimePicker:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="TimePicker.sastrugi:disabled, TimePicker.spotify:disabled, controls|SastrugiTimePicker:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+
+  <!-- Inline calendar month view -->
+  <Style Selector="Calendar.sastrugi, Calendar.spotify, controls|SastrugiCalendar">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusComfortable}" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarDayButton, Calendar.spotify CalendarDayButton, controls|SastrugiCalendar CalendarDayButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="MinWidth" Value="36" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="FontSize" Value="14" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarDayButton:pointerover, Calendar.spotify CalendarDayButton:pointerover, controls|SastrugiCalendar CalendarDayButton:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarDayButton:selected, Calendar.spotify CalendarDayButton:selected, controls|SastrugiCalendar CalendarDayButton:selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarDayButton.today, Calendar.spotify CalendarDayButton.today, controls|SastrugiCalendar CalendarDayButton.today">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarItem, Calendar.spotify CalendarItem, controls|SastrugiCalendar CalendarItem">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarButton, Calendar.spotify CalendarButton, controls|SastrugiCalendar CalendarButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="8,4" />
+  </Style>
+  <Style Selector="Calendar.sastrugi CalendarButton:pointerover, Calendar.spotify CalendarButton:pointerover, controls|SastrugiCalendar CalendarButton:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+
+  <!-- Form field error state -->
+  <Style Selector="controls|SastrugiFormField:error controls|SastrugiDatePicker">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDangerBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="controls|SastrugiFormField:error controls|SastrugiTimePicker">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDangerBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+</Styles>

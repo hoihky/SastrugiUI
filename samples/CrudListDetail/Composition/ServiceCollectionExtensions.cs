@@ -1,9 +1,9 @@
 using Microsoft.Extensions.DependencyInjection;
-using SkyUI.Samples.CrudListDetail.Data;
-using SkyUI.Samples.CrudListDetail.Services;
-using SkyUI.Samples.CrudListDetail.ViewModels;
+using SastrugiUI.Samples.CrudListDetail.Data;
+using SastrugiUI.Samples.CrudListDetail.Services;
+using SastrugiUI.Samples.CrudListDetail.ViewModels;
 
-namespace SkyUI.Samples.CrudListDetail.Composition;
+namespace SastrugiUI.Samples.CrudListDetail.Composition;
 
 public static class ServiceCollectionExtensions
 {

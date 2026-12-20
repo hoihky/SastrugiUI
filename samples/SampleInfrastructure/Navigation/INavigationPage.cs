@@ -1,4 +1,4 @@
-namespace SkyUI.Samples.Infrastructure.Navigation;
+namespace SastrugiUI.Samples.Infrastructure.Navigation;
 
 /// <summary>Marker for a navigable settings or shell page view model.</summary>
 public interface INavigationPage

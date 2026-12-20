@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Virtual tree view · SkyUI</title>
+  <title>Virtual tree view · SastrugiUI</title>
   <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +15,10 @@
   <div class="site">
     <header class="topbar">
       <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
-      <a href="index.html" class="brand">SkyUI</a>
+      <a href="index.html" class="brand">SastrugiUI</a>
       <nav class="topbar-nav" aria-label="Primary">
         <a href="index.html">Home</a>
-        <a href="https://github.com/hoihky/skyui" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
       </nav>
       <div class="search-wrap">
         <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
@@ -59,7 +59,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="design-tokens.html" class="nav-link">Sky design tokens</a>
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
                             
                         </li>
                         
@@ -107,7 +107,7 @@
                         
                         <li class="nav-item depth-0">
                           
-                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sky brand)</a>
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
                             
                         </li>
                         
@@ -126,7 +126,7 @@
           <header class="doc-header">
             <h1>Virtual tree view</h1>
           </header>
-          <div class="doc-body"><p><code>SkyVirtualTreeView</code> is a themed hierarchical list with UI virtualization and optional checkboxes. It reuses the same flattening, adapter, and selection infrastructure as <code>CheckedListBox</code>.</p>
+          <div class="doc-body"><p><code>SastrugiVirtualTreeView</code> is a themed hierarchical list with UI virtualization and optional checkboxes. It reuses the same flattening, adapter, and selection infrastructure as <code>CheckedListBox</code>.</p>
 <h2 id="controls">Controls</h2>
 <table class="table">
 <thead>
@@ -137,7 +137,7 @@
 </thead>
 <tbody>
 <tr>
-<td><code>SkyVirtualTreeView</code></td>
+<td><code>SastrugiVirtualTreeView</code></td>
 <td>Explorer-style tree (checkboxes off by default)</td>
 </tr>
 <tr>
@@ -149,16 +149,16 @@
 <p>Both use <code>VirtualizingStackPanel</code> to recycle row visuals for expanded nodes.</p>
 <h2 id="mvvm">MVVM</h2>
 <p>Implement <code>ICheckedListBoxItem</code> on your node type, or supply a custom <code>ICheckedListItemAdapter</code>:</p>
-<pre><code class="language-xml">&lt;sky:SkyVirtualTreeView ItemsSource="{Binding Folders}"
+<pre><code class="language-xml">&lt;sastrugi:SastrugiVirtualTreeView ItemsSource="{Binding Folders}"
                        SelectionMode="Single"
                        ShowCheckBoxes="{Binding AllowChecks}"
                        Indent="20"&gt;
-  &lt;sky:SkyVirtualTreeView.ItemTemplate&gt;
+  &lt;sastrugi:SastrugiVirtualTreeView.ItemTemplate&gt;
     &lt;DataTemplate x:DataType="vm:FolderNode"&gt;
       &lt;TextBlock Text="{Binding Name}" /&gt;
     &lt;/DataTemplate&gt;
-  &lt;/sky:SkyVirtualTreeView.ItemTemplate&gt;
-&lt;/sky:SkyVirtualTreeView&gt;
+  &lt;/sastrugi:SastrugiVirtualTreeView.ItemTemplate&gt;
+&lt;/sastrugi:SastrugiVirtualTreeView&gt;
 </code></pre>
 <h3 id="node-contract-icheckedlistboxitem">Node contract (<code>ICheckedListBoxItem</code>)</h3>
 <table class="table">
@@ -186,7 +186,7 @@
 <h2 id="selection">Selection</h2>
 <p><code>CheckedListBoxSelectionMode</code>: <code>None</code>, <code>Single</code>, <code>Multiple</code> (Ctrl+click for multi-select).</p>
 <h2 id="checkboxes">Checkboxes</h2>
-<p>Set <code>ShowCheckBoxes="True"</code> on <code>SkyVirtualTreeView</code> to enable tri-state parent aggregation via <code>CascadeToChildren</code> and <code>UseThreeStateForParents</code> (inherited from <code>CheckedListBox</code>).</p>
+<p>Set <code>ShowCheckBoxes="True"</code> on <code>SastrugiVirtualTreeView</code> to enable tri-state parent aggregation via <code>CascadeToChildren</code> and <code>UseThreeStateForParents</code> (inherited from <code>CheckedListBox</code>).</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="development-roadmap.html">Development roadmap</a> — Lists sprint</li>
@@ -194,7 +194,7 @@
 </ul>
 </div>
           <footer class="doc-footer">
-            <p>SkyUI documentation · <a href="https://github.com/hoihky/skyui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
           </footer>
         </article>
 

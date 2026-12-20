@@ -1,0 +1,123 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- DESIGN.md typography hierarchy (legacy spotify-* aliases included). -->
+
+  <Style Selector="TextBlock.sastrugi-section-title, TextBlock.spotify-section-title">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyTitle}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeSectionTitle}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightSectionTitle}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-feature-heading, TextBlock.spotify-feature-heading">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeFeatureHeading}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightSemiBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightTight}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-body, TextBlock.spotify-body">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeBody}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightNormal}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-body-bold, TextBlock.spotify-body-bold">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeBody}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightNormal}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-body-secondary, TextBlock.spotify-body-secondary">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeCaption}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightCaption}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-button-label, TextBlock.spotify-button-label">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="LetterSpacing" Value="{DynamicResource SastrugiLetterSpacingButton}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightButton}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-button-label-upper, TextBlock.spotify-button-label-upper">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightSemiBold}" />
+    <Setter Property="LetterSpacing" Value="{DynamicResource SastrugiLetterSpacingButtonUpper}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightButton}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-nav-link, TextBlock.spotify-nav-link">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightButton}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-nav-link-bold, TextBlock.spotify-nav-link-bold">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightButton}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-caption, TextBlock.spotify-caption">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeCaption}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightCaption}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-caption-bold, TextBlock.spotify-caption-bold">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeCaption}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightCaption}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-small, TextBlock.spotify-small">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightSmall}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-small-bold, TextBlock.spotify-small-bold">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeSmall}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightBold}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightSmall}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-badge-text, TextBlock.spotify-badge-text">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeBadge}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightSemiBold}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightBadge}" />
+  </Style>
+
+  <Style Selector="TextBlock.sastrugi-micro, TextBlock.spotify-micro">
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeMicro}" />
+    <Setter Property="FontWeight" Value="{DynamicResource SastrugiFontWeightRegular}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SastrugiLineHeightMicro}" />
+  </Style>
+</Styles>

@@ -1,6 +1,6 @@
 using System.Windows.Input;
 
-namespace SkyUI.Samples.Infrastructure.Mvvm;
+namespace SastrugiUI.Samples.Infrastructure.Mvvm;
 
 /// <summary>Synchronous command with optional execution gate.</summary>
 public sealed class RelayCommand : ICommand

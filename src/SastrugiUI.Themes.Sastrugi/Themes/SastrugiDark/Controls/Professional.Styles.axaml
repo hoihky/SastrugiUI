@@ -1,0 +1,141 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls.Professional">
+  <Style Selector="controls|SastrugiDockManager">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager Border.sastrugi-dock-shell">
+    <Setter Property="CornerRadius" Value="8" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager:dock-dragging Border.sastrugi-dock-shell">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab">
+    <Setter Property="CornerRadius" Value="6,6,0,0" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1,1,1,0" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab:pointerover:not(.selected)">
+    <Setter Property="Background" Value="{DynamicResource SastrugiHoverTintBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab">
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab.selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+  <Style Selector="controls|SastrugiDocumentWell Border.sastrugi-document-tab.selected TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-tab">
+    <Setter Property="CornerRadius" Value="6,6,0,0" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1,1,1,0" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Background" Value="Transparent" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-tab:pointerover:not(.selected)">
+    <Setter Property="Background" Value="{DynamicResource SastrugiHoverTintBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-tab.selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-tab TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="Regular" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-tab.selected TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Button.sastrugi-dock-tab.selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+  </Style>
+
+  <Style Selector="Border.sastrugi-dock-tab-strip">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Border.sastrugi-dock-zone">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="CornerRadius" Value="0" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel Grid.sastrugi-dock-content-host">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDockManager Border.sastrugi-dock-drop-target">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="2" />
+    <Setter Property="CornerRadius" Value="10" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager Border.sastrugi-dock-drop-target.active">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager TextBlock.sastrugi-dock-drop-glyph">
+    <Setter Property="FontSize" Value="28" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager Border.sastrugi-dock-drop-target.active TextBlock.sastrugi-dock-drop-glyph">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+  </Style>
+
+  <Style Selector="controls|SastrugiDockFloatWindow.sastrugi-dock-float-window">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="controls|SastrugiDockFloatWindow Grid.sastrugi-dock-float-titlebar">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="controls|SastrugiDockFloatWindow Border.sastrugi-dock-float-body">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager:dock-dragging">
+    <Setter Property="Cursor" Value="SizeAll" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel controls|SastrugiDockResizeGrip.sastrugi-dock-resize-grip">
+    <Setter Property="Opacity" Value="0.35" />
+    <Setter Property="Cursor" Value="SizeWestEast" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel[Zone=Bottom] controls|SastrugiDockResizeGrip.sastrugi-dock-resize-grip">
+    <Setter Property="Cursor" Value="SizeNorthSouth" />
+  </Style>
+  <Style Selector="controls|SastrugiDockPanel controls|SastrugiDockResizeGrip.sastrugi-dock-resize-grip:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+    <Setter Property="Opacity" Value="0.85" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager controls|SastrugiDockPanel">
+    <Setter Property="VerticalAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager controls|SastrugiDocumentWell">
+    <Setter Property="MinHeight" Value="0" />
+    <Setter Property="Margin" Value="0" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager controls|SastrugiDocumentWell /template/ Border.sastrugi-document-well-chrome">
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiDockManager controls|SastrugiDocumentWell /template/ Border.sastrugi-card">
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+</Styles>

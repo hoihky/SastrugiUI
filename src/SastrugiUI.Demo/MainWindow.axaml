@@ -1,0 +1,83 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="using:SastrugiUI.Demo.Models"
+        xmlns:icons="using:SastrugiUI.Icons"
+        xmlns:views="using:SastrugiUI.Demo.Views"
+        xmlns:sastrugi="https://sastrugiui.dev"
+        mc:Ignorable="d" d:DesignWidth="960" d:DesignHeight="640"
+        x:Class="SastrugiUI.Demo.MainWindow"
+        Title="SastrugiUI demo"
+        Width="980" Height="680"
+        MinWidth="640" MinHeight="480"
+        Background="{DynamicResource SastrugiBackgroundBrush}"
+        FontFamily="{DynamicResource SastrugiFontFamilyUi}">
+    <Panel>
+        <Grid ColumnDefinitions="240,*">
+            <Border Grid.Column="0"
+                    Background="{DynamicResource SastrugiSurfaceBrush}"
+                    BorderBrush="{DynamicResource SastrugiBorderBrush}"
+                    BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <Grid DockPanel.Dock="Top"
+                          ColumnDefinitions="*,Auto"
+                          Margin="12,12,12,8">
+                        <TextBlock Grid.Column="0"
+                                   Text="Components"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                                   VerticalAlignment="Center" />
+                        <Button Grid.Column="1"
+                                Classes="sastrugi sastrugi-subtle"
+                                Padding="8"
+                                ToolTip.Tip="Appearance"
+                                Click="OnOpenSettingsDrawer">
+                            <icons:SastrugiIcon Kind="Settings" Size="Medium" />
+                        </Button>
+                    </Grid>
+                    <ListBox x:Name="NavList"
+                             Classes="sastrugi sastrugi-nav"
+                             Margin="8,0,8,12"
+                             BorderThickness="0"
+                             Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate x:DataType="models:DemoItem">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <icons:SastrugiIcon Kind="{Binding Icon}"
+                                                   Size="Medium"
+                                                   VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding Title}"
+                                               Classes="sastrugi-nav-link"
+                                               Padding="0,2"
+                                               VerticalAlignment="Center" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </DockPanel>
+            </Border>
+            <ScrollViewer Grid.Column="1"
+                          HorizontalScrollBarVisibility="Disabled"
+                          VerticalScrollBarVisibility="Auto"
+                          Background="{DynamicResource SastrugiBackgroundBrush}">
+                <ContentControl x:Name="DetailHost"
+                                Padding="28,24"
+                                HorizontalContentAlignment="Stretch"
+                                VerticalContentAlignment="Top" />
+            </ScrollViewer>
+        </Grid>
+
+        <sastrugi:SastrugiDrawer x:Name="SettingsDrawer"
+                       HorizontalAlignment="Stretch"
+                       VerticalAlignment="Stretch"
+                       Title="Appearance"
+                       Placement="Right"
+                       DrawerWidth="300">
+            <sastrugi:SastrugiDrawer.DrawerContent>
+                <views:AppearanceSettingsPanel />
+            </sastrugi:SastrugiDrawer.DrawerContent>
+        </sastrugi:SastrugiDrawer>
+    </Panel>
+</Window>

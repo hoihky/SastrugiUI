@@ -1,4 +1,4 @@
-namespace SkyUI.Samples.SettingsApp.Models;
+namespace SastrugiUI.Samples.SettingsApp.Models;
 
 /// <summary>Aggregate settings persisted by the sample application.</summary>
 public sealed class SettingsDocument
@@ -12,7 +12,7 @@ public sealed class SettingsDocument
 
 public sealed class ProfileSettings
 {
-    public string DisplayName { get; set; } = "SkyUI User";
+    public string DisplayName { get; set; } = "SastrugiUI User";
 
     public string Email { get; set; } = "user@example.com";
 

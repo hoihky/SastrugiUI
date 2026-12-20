@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:icons="using:SastrugiUI.Icons"
+             x:Class="SastrugiUI.Demo.Views.Demos.ButtonsDemo">
+    <Border Classes="sastrugi-demo-panel">
+        <StackPanel Spacing="16">
+            <TextBlock Classes="sastrugi-feature-heading" Text="Buttons" />
+            <TextBlock TextWrapping="Wrap" Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                       Text="Use Classes=&quot;sastrugi&quot;, plus sastrugi-outlined or sastrugi-subtle for variants. Attach icons with icons:SastrugiIconProperties.Icon (16px default on buttons)." />
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Classes="sastrugi" Content="Contained" icons:SastrugiIconProperties.Icon="Add" />
+                <Button Classes="sastrugi sastrugi-outlined" Content="Search" icons:SastrugiIconProperties.Icon="Search" />
+                <Button Classes="sastrugi sastrugi-subtle" Content="Remove" icons:SastrugiIconProperties.Icon="Remove" />
+                <Button Classes="sastrugi" Content="Disabled" IsEnabled="False" icons:SastrugiIconProperties.Icon="Check" />
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <Button Classes="sastrugi sastrugi-primary" Content="Play" icons:SastrugiIconProperties.Icon="Play" />
+                <Button Classes="sastrugi sastrugi-play"
+                        icons:SastrugiIconProperties.Icon="Play"
+                        icons:SastrugiIconProperties.IconSize="Large"
+                        Content="" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

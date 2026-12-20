@@ -1,8 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
-using SkyUI.Samples.ThemeBuilderApp.Services;
-using SkyUI.Samples.ThemeBuilderApp.ViewModels;
+using SastrugiUI.Samples.ThemeBuilderApp.Services;
+using SastrugiUI.Samples.ThemeBuilderApp.ViewModels;
 
-namespace SkyUI.Samples.ThemeBuilderApp.Composition;
+namespace SastrugiUI.Samples.ThemeBuilderApp.Composition;
 
 public static class ServiceCollectionExtensions
 {
