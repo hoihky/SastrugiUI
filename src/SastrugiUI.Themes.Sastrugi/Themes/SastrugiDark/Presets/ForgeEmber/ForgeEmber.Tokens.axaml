@@ -1,0 +1,29 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=netstandard">
+  <!-- IDE geometry: 6–10px control radii (not consumer pills). Keep Pill/Circle for chips only. -->
+  <CornerRadius x:Key="SastrugiRadiusMinimal">2</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusSubtle">4</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusStandard">8</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusComfortable">8</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusMedium">10</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusLarge">10</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusPill">9999</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusFull">8</CornerRadius>
+  <CornerRadius x:Key="SastrugiRadiusCircle">9999</CornerRadius>
+
+  <!-- Quiet elevation — no violet glow. -->
+  <BoxShadows x:Key="SastrugiElevation0">0 0 0 0 #00000000</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevation1">0 2 8 0 #40000000</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevation2">0 6 20 0 #66000000</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevationGlow">0 0 12 0 #40FF6A3D</BoxShadows>
+  <BoxShadows x:Key="SastrugiElevationInsetBorder">0 1 0 0 #14FFFFFF, inset 0 0 0 1 #28FFFFFF</BoxShadows>
+
+  <sys:TimeSpan x:Key="SastrugiMotionDurationFast">0:0:0.14</sys:TimeSpan>
+  <sys:TimeSpan x:Key="SastrugiMotionDurationMedium">0:0:0.16</sys:TimeSpan>
+
+  <sys:Double x:Key="SastrugiFontSizeBody">13</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeButton">13</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeCaption">12</sys:Double>
+  <sys:Double x:Key="SastrugiFontSizeSmall">11</sys:Double>
+</ResourceDictionary>

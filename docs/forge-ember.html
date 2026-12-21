@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ForgeEmber theme · SastrugiUI</title>
+  <meta name="description" content="Cross-platform UI library for .NET on Avalonia">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/atom-one-dark.min.css">
+</head>
+<body>
+  <div class="site">
+    <header class="topbar">
+      <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle navigation">☰</button>
+      <a href="index.html" class="brand">SastrugiUI</a>
+      <nav class="topbar-nav" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/hoihky/sastrugiui" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="search-wrap">
+        <input type="search" id="search" placeholder="Search docs…" autocomplete="off">
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar">
+        <nav class="nav" aria-label="Documentation">
+          <ul class="nav-list">
+            <li class="nav-item depth-0">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
+            
+                        <li class="nav-item depth-0">
+                          
+                            <a href="afire-ai-native.html" class="nav-link">afire ai native</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="legacy-sunset.html" class="nav-link">legacy sunset</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="current-state.html" class="nav-link">Current state</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="gap-analysis.html" class="nav-link">Gap analysis</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="development-roadmap.html" class="nav-link">Development roadmap</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0 is-active">
+                          
+                            <a href="forge-ember.html" class="nav-link">ForgeEmber theme</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="layout.html" class="nav-link">Layout controls</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="mobile.html" class="nav-link">Mobile primitives</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="video-timeline-roadmap.html" class="nav-link">Video timeline roadmap</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="menu-accelerators.html" class="nav-link">Menu keyboard accelerators</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="picker-formatting.html" class="nav-link">Picker culture formatting</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="virtual-tree.html" class="nav-link">Virtual tree view</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="primitives-polish.html" class="nav-link">Primitives polish</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="rename-strategy.html" class="nav-link">Rename strategy (Sastrugi brand)</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="avalonia-12-upgrade.html" class="nav-link">Avalonia 12 upgrade</a>
+                            
+                        </li>
+                        
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <article class="doc">
+          <header class="doc-header">
+            <h1>ForgeEmber theme</h1>
+          </header>
+          <div class="doc-body"><p><strong>ForgeEmber</strong> is the Studio / IDE visual preset for SastrugiUI. It is opt-in: <strong>ContentFirstDark</strong> remains the default for LOB and the public theme include.</p>
+<h2 id="intent">Intent</h2>
+<p>Quiet charcoal chrome, one ember accent, compact density, and 6–10px radii—so tool UIs feel like a game-engine IDE rather than a consumer/music dark app.</p>
+<h2 id="tokens">Tokens</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Slot</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Background</td>
+<td><code>#0E0E10</code></td>
+</tr>
+<tr>
+<td>Surface</td>
+<td><code>#1A1A1F</code></td>
+</tr>
+<tr>
+<td>Elevated / card</td>
+<td><code>#24242C</code> / <code>#2C2C36</code></td>
+</tr>
+<tr>
+<td>Text primary / muted</td>
+<td><code>#FAFAF8</code> / <code>#B8B0A8</code></td>
+</tr>
+<tr>
+<td>Border / strong</td>
+<td><code>#3A3A44</code> / <code>#4A4A54</code></td>
+</tr>
+<tr>
+<td>Accent / pressed / on-accent</td>
+<td><code>#FF6A3D</code> / <code>#E85A30</code> / <code>#FFFFFF</code></td>
+</tr>
+<tr>
+<td>Focus ring</td>
+<td>ember ~60% opacity</td>
+</tr>
+<tr>
+<td>Control radius</td>
+<td>8px (chips may use pill)</td>
+</tr>
+<tr>
+<td>Density</td>
+<td>Compact (~28px fields/buttons)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="include">Include</h2>
+<pre><code class="language-xml">&lt;FluentTheme /&gt;
+&lt;StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.axaml" /&gt;
+&lt;StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiDataTheme.axaml" /&gt;
+</code></pre>
+<p>Constants: <code>SastrugiPresetIds.ForgeEmber</code>, <code>SastrugiPresetUris.ForgeEmber</code>, <code>SastrugiThemeUris.ForgeEmber</code>.</p>
+<p>Do <strong>not</strong> use <code>SastrugiTheme.WithData.axaml</code> when you want ForgeEmber—that include always loads ContentFirstDark.</p>
+<h2 id="demo">Demo</h2>
+<p>In <code>SastrugiUI.Demo</code>, open <strong>Appearance</strong> → <strong>Visual preset</strong> → <strong>ForgeEmber (Studio / IDE)</strong>. The gallery swaps style includes at runtime.</p>
+<h2 id="design-references">Design references</h2>
+<p>Mockups and the implementation plan live under <a href="design/forge-ember/"><code>docs/design/forge-ember/</code></a>:</p>
+<p><img src="design/forge-ember/forge-ember-studio-shell.jpg" class="img-fluid" alt="Studio shell mockup"></p>
+<p><img src="design/forge-ember/forge-ember-controls.jpg" class="img-fluid" alt="Control chrome mockup"></p>
+<p><img src="design/forge-ember/compare-aurora-vs-forge-ember.jpg" class="img-fluid" alt="Aurora vs ForgeEmber"></p>
+<p>Also: <a href="design/forge-ember/ForgeEmber.md">ForgeEmber.md</a>, <a href="design/forge-ember/PLAN.md">PLAN.md</a>.</p>
+<h2 id="related">Related</h2>
+<ul>
+<li><a href="design-tokens.html">Design tokens</a> — palette / semantic layering</li>
+<li>Product intro — <code>#forge-ember</code> section in <a href="index.html">index.html</a></li>
+</ul>
+</div>
+          <footer class="doc-footer">
+            <p>SastrugiUI documentation · <a href="https://github.com/hoihky/sastrugiui">GitHub</a> · Generated with <a href="https://github.com/hoihky/MDWeb">MDWeb</a></p>
+          </footer>
+        </article>
+
+        
+                <aside class="toc" aria-label="On this page">
+                  <p class="toc-title">On this page</p>
+                  <ul>
+                    
+                        <li class="toc-h2">
+                          <a href="#intent">Intent</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#tokens">Tokens</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#include">Include</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#demo">Demo</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#design-references">Design references</a>
+                        </li>
+                        
+                        <li class="toc-h2">
+                          <a href="#related">Related</a>
+                        </li>
+                        
+                  </ul>
+                </aside>
+                
+      </main>
+    </div>
+  </div>
+  <script src="assets/vendor/mermaid.min.js"></script>
+  <script src="assets/vendor/highlight.min.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

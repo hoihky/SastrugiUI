@@ -66,6 +66,8 @@ public partial class MainWindow : Window
             detailCache[item.Title] = view;
         }
 
+        // Clear first so a cached Control is detached before re-parenting into the host.
+        DetailHost.Content = null;
         DetailHost.Content = view;
     }
 

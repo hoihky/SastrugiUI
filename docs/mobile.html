@@ -35,6 +35,12 @@
             
                         <li class="nav-item depth-0">
                           
+                            <a href="afire-ai-native.html" class="nav-link">afire ai native</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
                             <a href="legacy-sunset.html" class="nav-link">legacy sunset</a>
                             
                         </li>
@@ -60,6 +66,12 @@
                         <li class="nav-item depth-0">
                           
                             <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="forge-ember.html" class="nav-link">ForgeEmber theme</a>
                             
                         </li>
                         
@@ -166,7 +178,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="skysafearea">SastrugiSafeArea</h2>
+<h2 id="sastrugisafearea">SastrugiSafeArea</h2>
 <pre><code class="language-xml">&lt;sastrugi:SastrugiSafeArea&gt;
   &lt;Grid RowDefinitions="Auto,*"&gt;
     &lt;!-- content respects notch / home indicator when insets are available --&gt;
@@ -174,13 +186,13 @@
 &lt;/sastrugi:SastrugiSafeArea&gt;
 </code></pre>
 <p>Per-edge toggles: <code>ApplyTop</code>, <code>ApplyBottom</code>, <code>ApplyLeft</code>, <code>ApplyRight</code> (all default to <code>true</code>). On desktop, insets are typically zero.</p>
-<h2 id="skytouchtarget">SastrugiTouchTarget</h2>
+<h2 id="sastrugitouchtarget">SastrugiTouchTarget</h2>
 <pre><code class="language-xml">&lt;Button Classes="sastrugi sastrugi-subtle"
 Content="Delete"
 sastrugi:SastrugiTouchTarget.EnsureTouchTarget="True" /&gt;
 </code></pre>
 <p>Optional <code>SastrugiTouchTarget.MinTouchSize</code> overrides the default <strong>44</strong> pt recommendation.</p>
-<h2 id="skyactionsheet">SastrugiActionSheet</h2>
+<h2 id="sastrugiactionsheet">SastrugiActionSheet</h2>
 <p>Attach a <code>SastrugiSheetHost</code> once (usually at the root of the page), then show actions from code:</p>
 <pre><code class="language-csharp">SastrugiActionSheet.Attach(SheetHost);
 
@@ -193,7 +205,7 @@ if (index is int selected)
     // user picked items[selected]
 </code></pre>
 <p><code>ShowAsync</code> returns <code>null</code> when the user cancels, taps the scrim, or closes the sheet with the header close button. Pass <code>sheetHost:</code> explicitly if you do not call <code>Attach</code>. Concurrent calls on the same host are serialized (queued) so only one sheet is active at a time.</p>
-<h2 id="skykeyboardinset">SastrugiKeyboardInset</h2>
+<h2 id="sastrugikeyboardinset">SastrugiKeyboardInset</h2>
 <p>Wrap scrollable form content so the bottom clears the soft keyboard on mobile:</p>
 <pre><code class="language-xml">&lt;sastrugi:SastrugiKeyboardInset&gt;
   &lt;ScrollViewer&gt;
@@ -205,7 +217,7 @@ if (index is int selected)
   &lt;/ScrollViewer&gt;
 &lt;/sastrugi:SastrugiKeyboardInset&gt;
 </code></pre>
-<h2 id="skyfab">SastrugiFab</h2>
+<h2 id="sastrugifab">SastrugiFab</h2>
 <p>Place in a <code>Grid</code> above scrollable content (bottom-right by default):</p>
 <pre><code class="language-xml">&lt;Grid&gt;
   &lt;sastrugi:SastrugiPullToRefresh&gt;...&lt;/sastrugi:SastrugiPullToRefresh&gt;
@@ -220,7 +232,7 @@ if (index is int selected)
 <li><code>HonorSafeArea</code> (default <code>true</code>) and <code>EdgeMargin</code> — keeps the FAB above home indicator / notch</li>
 <li><code>IsExtended</code> + <code>Label</code> — pill-shaped extended FAB</li>
 </ul>
-<h2 id="skypulltorefresh">SastrugiPullToRefresh</h2>
+<h2 id="sastrugipulltorefresh">SastrugiPullToRefresh</h2>
 <p>Content must be a <code>ScrollViewer</code>:</p>
 <pre><code class="language-xml">&lt;sastrugi:SastrugiPullToRefresh IsRefreshing="{Binding IsRefreshing, Mode=TwoWay}"
                       RefreshCommand="{Binding RefreshCommand}"&gt;
@@ -346,27 +358,27 @@ dotnet build src/SastrugiUI.Demo.iOS/SastrugiUI.Demo.iOS.csproj -f net10.0-ios
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skysafearea">SastrugiSafeArea</a>
+                          <a href="#sastrugisafearea">SastrugiSafeArea</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skytouchtarget">SastrugiTouchTarget</a>
+                          <a href="#sastrugitouchtarget">SastrugiTouchTarget</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyactionsheet">SastrugiActionSheet</a>
+                          <a href="#sastrugiactionsheet">SastrugiActionSheet</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skykeyboardinset">SastrugiKeyboardInset</a>
+                          <a href="#sastrugikeyboardinset">SastrugiKeyboardInset</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skyfab">SastrugiFab</a>
+                          <a href="#sastrugifab">SastrugiFab</a>
                         </li>
                         
                         <li class="toc-h2">
-                          <a href="#skypulltorefresh">SastrugiPullToRefresh</a>
+                          <a href="#sastrugipulltorefresh">SastrugiPullToRefresh</a>
                         </li>
                         
                         <li class="toc-h2">

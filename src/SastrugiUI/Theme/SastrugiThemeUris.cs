@@ -15,6 +15,10 @@ public static class SastrugiThemeUris
     public const string ContentFirstDark =
         "avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ContentFirstDark/ContentFirstDark.axaml";
 
+    /// <summary>ForgeEmber Studio / IDE chrome preset.</summary>
+    public const string ForgeEmber =
+        "avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.axaml";
+
     /// <summary>Same as <see cref="Theme"/>.</summary>
     public const string PresetDark = Theme;
 

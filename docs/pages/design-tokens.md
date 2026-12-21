@@ -12,6 +12,7 @@ SastrugiUI separates **palette** (theme-specific colors), **semantic tokens** (s
 | **Brand** | `sastrugi` style classes, `Sastrugi*` brushes | Public API — use in apps and docs |
 | **Theme resources** | `Themes/SastrugiDark/` | Palettes, themed dictionaries, control templates |
 | **Default preset** | `Presets/ContentFirstDark/` (`SastrugiPresetIds.ContentFirstDark`) | Content-first dark primitives (pill buttons, immersive surfaces) |
+| **Studio preset** | `Presets/ForgeEmber/` (`SastrugiPresetIds.ForgeEmber`) | Charcoal + ember IDE chrome (6–10px radii, compact density) |
 | **Legacy shims** | `Themes/Sastrugi/` | Redirects old `avares://…/Themes/Sastrugi/…` URIs |
 | **Legacy brushes** | `SastrugiLegacyBrushAliases.axaml` | `Spotify*` keys → `SastrugiPalette*` (deprecated) |
 | **Legacy classes** | `spotify*` | Aliased in primitives; use `sastrugi*` in new code |
@@ -29,12 +30,13 @@ SastrugiTokens.axaml + SastrugiDensityTokens.axaml  →  Sastrugi* semantic brus
         ↓
 SastrugiLegacyBrushAliases.axaml  →  Spotify* brush aliases (backward compatible)
         ↓
-Presets/ContentFirstDark/SastrugiPreset.Primitives + Focus  →  Control styles (WCAG focus rings)
+Presets/ContentFirstDark/…  →  LOB control styles (default)
+Presets/ForgeEmber/…         →  Studio / IDE styles (opt-in; own palette + density/radius)
 ```
 
-Load order is in `SastrugiResources.Themed.axaml`, included by **`ContentFirstDark.axaml`** (default via `Themes/SastrugiTheme.axaml`).
+Load order for the default preset is in `SastrugiResources.Themed.axaml`, included by **`ContentFirstDark.axaml`** (via `Themes/SastrugiTheme.axaml`). ForgeEmber uses `ForgeEmber.Resources.Themed.axaml` instead.
 
-Set `Application.RequestedThemeVariant` to `Dark`, `Light`, or `HighContrast` to swap palette brush sets.
+Set `Application.RequestedThemeVariant` to `Dark`, `Light`, or `HighContrast` to swap palette brush sets within a preset. See [ForgeEmber theme](forge-ember.md).
 
 ## C# API
 

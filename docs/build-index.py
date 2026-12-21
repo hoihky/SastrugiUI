@@ -50,6 +50,7 @@ toc = """
           <li class="toc-h3"><a href="#prog-mobile">Mobile primitives</a></li>
           <li class="toc-h3"><a href="#prog-data">Data grid &amp; filter</a></li>
           <li><a href="#testing">Testing</a></li>
+          <li><a href="#forge-ember">ForgeEmber theme</a></li>
           <li><a href="#demo">Demo gallery</a></li>
           <li class="toc-h3"><a href="#showcase">Screenshots</a></li>
           <li><a href="#docs">Further reading</a></li>
@@ -78,6 +79,7 @@ html = f"""<!DOCTYPE html>
         <a href="#quick-start">Quick start</a>
         <a href="#packages">Architecture</a>
         <a href="#catalog-essentials">Controls</a>
+        <a href="#forge-ember">ForgeEmber</a>
         <a href="#showcase">Screenshots</a>
         <a href="#prog-theme">Programming</a>
         <a href="#docs">Docs</a>

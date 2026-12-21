@@ -35,6 +35,12 @@
             
                         <li class="nav-item depth-0">
                           
+                            <a href="afire-ai-native.html" class="nav-link">afire ai native</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
                             <a href="legacy-sunset.html" class="nav-link">legacy sunset</a>
                             
                         </li>
@@ -60,6 +66,12 @@
                         <li class="nav-item depth-0">
                           
                             <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="forge-ember.html" class="nav-link">ForgeEmber theme</a>
                             
                         </li>
                         
@@ -316,7 +328,59 @@ SastrugiUI.Diagram  → Core, SastrugiUI
 </tr>
 </tbody>
 </table>
-<p>Docking (<code>SastrugiDockManager</code>, <code>SastrugiDockPanel</code>, <code>SastrugiDocumentWell</code>) is <strong>not</strong> implemented — planned in Phase 2.6.</p>
+<h3 id="docking-phase-2.6-in-progress">Docking (Phase 2.6 — in progress)</h3>
+<p>Namespace <code>SastrugiUI.Controls.Professional</code> under <code>src/SastrugiUI/Controls/Professional/Docking/</code>. Theme: <code>Professional.axaml</code> + <code>Professional.Styles.axaml</code>.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Control</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SastrugiDocumentWell</code></td>
+<td>Tab strip, dirty suffix, close (cancelable), tab reorder; <code>ISastrugiDocument</code> + <code>SastrugiDocument</code> model; <code>SastrugiDocumentWellController</code> for testable domain logic</td>
+</tr>
+<tr>
+<td><code>SastrugiDockManager</code></td>
+<td>Centers <code>SastrugiDocumentWell</code>; side/bottom document zones; drag document tabs to dock/float; <code>ToolPanes</code> in left/right/bottom/float; <code>CaptureLayoutJson</code> / <code>TryRestoreLayoutJson</code></td>
+</tr>
+<tr>
+<td><code>SastrugiDockPanel</code></td>
+<td>Per-zone tab strip, content host, resize grip; driven by <code>SastrugiDockManagerController</code></td>
+</tr>
+</tbody>
+</table>
+<p>Dock drag-drop: drag tool/document tabs to labeled edge/center drop targets (left/right/bottom/float). Float panes use <code>SastrugiDockFloatWindow</code> (title drag to re-dock, dock-back, close). Layout JSON stores tool zones, float geometry, and document <code>ShellPlacement</code>. Side/bottom columns collapse when empty. Future: cross-window float, split editors.</p>
+<h3 id="command-surfaces-tier-b-wave-3b">Command surfaces (Tier B — wave 3B)</h3>
+<p>Namespace <code>SastrugiUI.Controls</code> in <code>src/SastrugiUI/Controls/Commands/</code>. Theme: <code>Themes/SastrugiDark/Controls/Commands.axaml</code>.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Control</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SastrugiCommandPalette</code></td>
+<td>Searchable overlay; <code>ICommandPaletteFilter</code> strategy; <code>ItemsSource</code> / <code>Execute</code></td>
+</tr>
+<tr>
+<td><code>SastrugiSplitButton</code></td>
+<td>Primary command + drop-down menu (<code>SastrugiDropDownButtonBase</code>)</td>
+</tr>
+<tr>
+<td><code>SastrugiDropDownButton</code></td>
+<td>Single anchor opens <code>SastrugiMenuFlyout</code></td>
+</tr>
+<tr>
+<td><code>SastrugiNotificationCenter</code></td>
+<td>Persistent notifications, unread badge, panel toggle</td>
+</tr>
+</tbody>
+</table>
 <h3 id="mobile-primitives-early">Mobile primitives (early)</h3>
 <table class="table">
 <thead>
@@ -385,7 +449,7 @@ SastrugiUI.Diagram  → Core, SastrugiUI
 <li>Interaction on <code>DiagramSurface</code>: move, resize, connect, reconnect, clipboard.</li>
 </ul>
 <h2 id="demo-gallery-pages">Demo gallery pages</h2>
-<p>Overview, Buttons, Avatar, Chip, Badge, Text field, Checkbox &amp; Switch, Select, List, Accordion, Placeholder, Diagram, CheckedListBox, Filter editor, Virtual DataGrid, Video timeline, <strong>Professional</strong> (Tier A property grid, pickers, tree, tags, rich text, stepper, wizard), <strong>Mobile</strong> (safe area, touch targets, action sheet, keyboard inset).</p>
+<p>Overview, Buttons, Avatar, Chip, Badge, Text field, Checkbox &amp; Switch, Select, List, Accordion, Placeholder, Diagram, CheckedListBox, Filter editor, Virtual DataGrid, Video timeline, <strong>Professional</strong> (Tier A), <strong>Command surfaces</strong> (palette, split/drop-down, notifications), <strong>Mobile</strong> (safe area, touch targets, action sheet, keyboard inset).</p>
 <h2 id="architectural-strengths">Architectural strengths</h2>
 <ul>
 <li><strong>Pluggable boundaries</strong> in Diagram and Filter (routers, exporters, presenters, hit testing).</li>
@@ -440,6 +504,14 @@ SastrugiUI.Diagram  → Core, SastrugiUI
                         
                         <li class="toc-h3">
                           <a href="#professional-controls-tier-a-phase-25">Professional controls (Tier A — Phase 2.5)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#docking-phase-26-in-progress">Docking (Phase 2.6 — in progress)</a>
+                        </li>
+                        
+                        <li class="toc-h3">
+                          <a href="#command-surfaces-tier-b-wave-3b">Command surfaces (Tier B — wave 3B)</a>
                         </li>
                         
                         <li class="toc-h3">

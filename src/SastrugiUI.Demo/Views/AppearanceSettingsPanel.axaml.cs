@@ -6,16 +6,20 @@ using Avalonia.Media;
 using Avalonia.Styling;
 using SastrugiUI.Core;
 using SastrugiUI.Core.Theming;
+using SastrugiUI.Demo.Services;
 using SastrugiUI.Themes.Sastrugi;
 
 namespace SastrugiUI.Demo.Views;
 
 public partial class AppearanceSettingsPanel : UserControl
 {
+    private bool _suppressPresetChange;
+
     public AppearanceSettingsPanel()
     {
         InitializeComponent();
 
+        PresetCombo.SelectionChanged += (_, _) => ApplyVisualPreset();
         ThemeCombo.SelectionChanged += (_, _) => ApplyThemeVariant();
         DensityCombo.SelectionChanged += (_, _) => ApplyDensity();
         AccentHexBox.LostFocus += (_, _) => TryApplyAccentFromHex();
@@ -27,9 +31,49 @@ public partial class AppearanceSettingsPanel : UserControl
 
         if (Application.Current is { } app)
         {
+            SyncPresetFromApp();
             SyncThemeComboFromApp(app);
             SyncDensityFromApp(app);
             SyncAccentFromApp(app);
+        }
+    }
+
+    private void ApplyVisualPreset()
+    {
+        if (_suppressPresetChange)
+            return;
+        if (PresetCombo.SelectedItem is not ComboBoxItem { Tag: string tag })
+            return;
+        if (Application.Current is not Application app)
+            return;
+
+        DemoThemePresetApplier.Apply(app, tag);
+
+        _suppressPresetChange = true;
+        try
+        {
+            SyncThemeComboFromApp(app);
+            SyncDensityFromApp(app);
+            SyncAccentFromApp(app);
+        }
+        finally
+        {
+            _suppressPresetChange = false;
+        }
+    }
+
+    private void SyncPresetFromApp()
+    {
+        _suppressPresetChange = true;
+        try
+        {
+            PresetCombo.SelectedIndex = DemoThemePresetApplier.CurrentPresetId == SastrugiPresetIds.ForgeEmber
+                ? 1
+                : 0;
+        }
+        finally
+        {
+            _suppressPresetChange = false;
         }
     }
 

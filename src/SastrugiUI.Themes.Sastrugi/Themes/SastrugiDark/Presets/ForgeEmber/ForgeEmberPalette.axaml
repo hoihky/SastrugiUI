@@ -1,0 +1,34 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <!-- ForgeEmber — charcoal IDE surfaces, ember accent (Studio / tool chrome). -->
+  <Color x:Key="SastrugiPaletteBackground">#0E0E10</Color>
+  <Color x:Key="SastrugiPaletteSurface">#1A1A1F</Color>
+  <Color x:Key="SastrugiPaletteSurfaceElevated">#24242C</Color>
+  <Color x:Key="SastrugiPaletteCard">#24242C</Color>
+  <Color x:Key="SastrugiPaletteCardMid">#2C2C36</Color>
+  <Color x:Key="SastrugiPaletteTextPrimary">#FAFAF8</Color>
+  <Color x:Key="SastrugiPaletteTextSecondary">#B8B0A8</Color>
+  <Color x:Key="SastrugiPaletteTextSecondaryBright">#D4CDC6</Color>
+  <Color x:Key="SastrugiPaletteTextLight">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteAccent">#FF6A3D</Color>
+  <Color x:Key="SastrugiPaletteAccentPressed">#E85A30</Color>
+  <Color x:Key="SastrugiPaletteOnAccent">#FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteDanger">#E85D6A</Color>
+  <Color x:Key="SastrugiPaletteWarning">#D4A84B</Color>
+  <Color x:Key="SastrugiPaletteInfo">#5B9FD4</Color>
+  <Color x:Key="SastrugiPaletteBorder">#3A3A44</Color>
+  <Color x:Key="SastrugiPaletteBorderStrong">#4A4A54</Color>
+  <Color x:Key="SastrugiPaletteSeparator">#3A3A44</Color>
+  <Color x:Key="SastrugiPaletteLightPill">#F5F0EB</Color>
+  <Color x:Key="SastrugiPaletteLightPillText">#1A1A1F</Color>
+  <Color x:Key="SastrugiPaletteHoverTint">#26FF6A3D</Color>
+  <Color x:Key="SastrugiPaletteListHover">#22FFFFFF</Color>
+  <Color x:Key="SastrugiPaletteSelectedTint">#4DFF6A3D</Color>
+  <Color x:Key="SastrugiPaletteSelectedBorder">#99FF6A3D</Color>
+  <Color x:Key="SastrugiPaletteDisabledForeground">#6E6A64</Color>
+  <Color x:Key="SastrugiPaletteDisabledBorder">#2E2E36</Color>
+  <Color x:Key="SastrugiPaletteAvatarFallback">#3A3A44</Color>
+  <Color x:Key="SastrugiPaletteBadgeNeutral">#2C2C36</Color>
+  <Color x:Key="SastrugiPaletteFocusRing">#99FF6A3D</Color>
+  <Color x:Key="SastrugiPaletteScrim">#CC0E0E10</Color>
+</ResourceDictionary>

@@ -7,6 +7,8 @@
 
     <Application.Styles>
         <FluentTheme />
-        <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiTheme.WithData.axaml" />
+        <!-- Preset + data kept separate so Appearance can swap ContentFirstDark ↔ ForgeEmber. -->
+        <StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ContentFirstDark/ContentFirstDark.axaml" />
+        <StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiDataTheme.axaml" />
     </Application.Styles>
 </Application>

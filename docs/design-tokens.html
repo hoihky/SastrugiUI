@@ -35,6 +35,12 @@
             
                         <li class="nav-item depth-0">
                           
+                            <a href="afire-ai-native.html" class="nav-link">afire ai native</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
                             <a href="legacy-sunset.html" class="nav-link">legacy sunset</a>
                             
                         </li>
@@ -60,6 +66,12 @@
                         <li class="nav-item depth-0 is-active">
                           
                             <a href="design-tokens.html" class="nav-link">Sastrugi design tokens</a>
+                            
+                        </li>
+                        
+                        <li class="nav-item depth-0">
+                          
+                            <a href="forge-ember.html" class="nav-link">ForgeEmber theme</a>
                             
                         </li>
                         
@@ -153,6 +165,11 @@
 <td>Content-first dark primitives (pill buttons, immersive surfaces)</td>
 </tr>
 <tr>
+<td><strong>Studio preset</strong></td>
+<td><code>Presets/ForgeEmber/</code> (<code>SastrugiPresetIds.ForgeEmber</code>)</td>
+<td>Charcoal + ember IDE chrome (6–10px radii, compact density)</td>
+</tr>
+<tr>
 <td><strong>Legacy shims</strong></td>
 <td><code>Themes/Sastrugi/</code></td>
 <td>Redirects old <code>avares://…/Themes/Sastrugi/…</code> URIs</td>
@@ -179,10 +196,11 @@ SastrugiTokens.axaml + SastrugiDensityTokens.axaml  →  Sastrugi* semantic brus
         ↓
 SastrugiLegacyBrushAliases.axaml  →  Spotify* brush aliases (backward compatible)
         ↓
-Presets/ContentFirstDark/SastrugiPreset.Primitives + Focus  →  Control styles (WCAG focus rings)
+Presets/ContentFirstDark/…  →  LOB control styles (default)
+Presets/ForgeEmber/…         →  Studio / IDE styles (opt-in; own palette + density/radius)
 </code></pre>
-<p>Load order is in <code>SastrugiResources.Themed.axaml</code>, included by <strong><code>ContentFirstDark.axaml</code></strong> (default via <code>Themes/SastrugiTheme.axaml</code>).</p>
-<p>Set <code>Application.RequestedThemeVariant</code> to <code>Dark</code>, <code>Light</code>, or <code>HighContrast</code> to swap palette brush sets.</p>
+<p>Load order for the default preset is in <code>SastrugiResources.Themed.axaml</code>, included by <strong><code>ContentFirstDark.axaml</code></strong> (via <code>Themes/SastrugiTheme.axaml</code>). ForgeEmber uses <code>ForgeEmber.Resources.Themed.axaml</code> instead.</p>
+<p>Set <code>Application.RequestedThemeVariant</code> to <code>Dark</code>, <code>Light</code>, or <code>HighContrast</code> to swap palette brush sets within a preset. See <a href="forge-ember.html">ForgeEmber theme</a>.</p>
 <h2 id="c-api">C# API</h2>
 <table class="table">
 <thead>

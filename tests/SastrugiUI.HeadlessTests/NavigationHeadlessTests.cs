@@ -8,13 +8,25 @@ public class NavigationHeadlessTests
     public void SastrugiNavigationView_selected_item_sets_content()
     {
         var nav = new SastrugiNavigationView();
-        var item = new SastrugiNavigationViewItem { Label = "Home", Content = "Home page" };
+        var home = new SastrugiNavigationViewItem { Label = "Home", Content = "Home page" };
+        var library = new SastrugiNavigationViewItem { Label = "Library", Content = "Library page" };
+        nav.Items.Add(home);
+        nav.Items.Add(library);
 
-        nav.SelectedItem = item;
+        nav.SelectedItem = home;
 
-        Assert.Equal(item, nav.SelectedItem);
+        Assert.Equal(home, nav.SelectedItem);
         Assert.Equal("Home page", nav.Content);
+        Assert.Equal(0, nav.SelectedIndex);
+
+        nav.SelectedIndex = 1;
+        Assert.Equal(library, nav.SelectedItem);
+        Assert.Equal("Library page", nav.Content);
     }
+
+    [Fact]
+    public void SastrugiNavigationViewItem_is_not_a_control() =>
+        Assert.False(typeof(Avalonia.Controls.Control).IsAssignableFrom(typeof(SastrugiNavigationViewItem)));
 
     [Fact]
     public void SastrugiBreadcrumb_separator_defaults_to_slash()

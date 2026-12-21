@@ -1,0 +1,396 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:SastrugiUI.Controls"
+        xmlns:icons="using:SastrugiUI.Icons">
+  <!-- ForgeEmber primitives — IDE density, 8px radii; legacy "spotify"/"sky" classes alias "sastrugi". -->
+  <!-- Default tool button -->
+  <Style Selector="Button.sastrugi, Button.spotify, Button.sky">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityButtonPadding}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityButtonMinHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+  </Style>
+  <Style Selector="Button.sastrugi:pointerover, Button.spotify:pointerover, Button.sky:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardMidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+  <Style Selector="Button.sastrugi:pressed, Button.spotify:pressed, Button.sky:pressed">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardBrush}" />
+  </Style>
+
+  <!-- Primary CTA — solid ember (flat, not consumer gradient pill) -->
+  <Style Selector="Button.sastrugi.sastrugi-primary, Button.spotify.spotify-primary, Button.sky.sastrugi-primary">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-primary:pointerover, Button.spotify.spotify-primary:pointerover, Button.sky.sastrugi-primary:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentPressedBrush}" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-primary:pressed, Button.spotify.spotify-primary:pressed, Button.sky.sastrugi-primary:pressed">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentPressedBrush}" />
+  </Style>
+
+  <!-- Toolbar / nav button (rounded rect, not pill) -->
+  <Style Selector="Button.sastrugi.sastrugi-nav-pill, Button.spotify.spotify-nav-pill">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityNavPillPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityNavPillMinHeight}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-nav-pill:pointerover, Button.spotify.spotify-nav-pill:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+  </Style>
+
+  <!-- Outlined pill — accent-tinted border -->
+  <Style Selector="Button.sastrugi.sastrugi-outlined, Button.spotify.spotify-outlined">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiSelectedBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1.5" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-outlined:pointerover, Button.spotify.spotify-outlined:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiHoverTintBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+
+  <!-- Light pill (marketing / rare) -->
+  <Style Selector="Button.sastrugi.sastrugi-light, Button.spotify.spotify-light">
+    <Setter Property="Background" Value="{DynamicResource SastrugiLightPillBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiLightPillTextBrush}" />
+  </Style>
+
+  <!-- Text-style (minimal) on dark -->
+  <Style Selector="Button.sastrugi.sastrugi-subtle, Button.spotify.spotify-subtle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="2" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-subtle:pointerover, Button.spotify.spotify-subtle:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+
+  <!-- Compact icon / play control -->
+  <Style Selector="Button.sastrugi.sastrugi-play, Button.spotify.spotify-play">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityPlayPadding}" />
+    <Setter Property="MinWidth" Value="{DynamicResource SastrugiDensityPlaySize}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityPlaySize}" />
+    <Setter Property="Width" Value="{DynamicResource SastrugiDensityPlaySize}" />
+    <Setter Property="Height" Value="{DynamicResource SastrugiDensityPlaySize}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-play:pointerover, Button.spotify.spotify-play:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentPressedBrush}" />
+  </Style>
+
+  <Style Selector="Button.sastrugi.sastrugi-primary icons|SastrugiIcon, Button.spotify.spotify-primary icons|SastrugiIcon">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-play icons|SastrugiIcon, Button.spotify.spotify-play icons|SastrugiIcon">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+  </Style>
+
+  <Style Selector="Button.sastrugi.sastrugi-fab-button">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="12,0" />
+    <Setter Property="MinHeight" Value="40" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-fab-button:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentPressedBrush}" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-fab-button icons|SastrugiIcon">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiOnAccentBrush}" />
+  </Style>
+  <Style Selector="controls|SastrugiFab[IsExtended=True] Button.sastrugi.sastrugi-fab-button">
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+  </Style>
+
+  <Style Selector="Button.sastrugi:disabled, Button.spotify:disabled, Button.sky:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+    <Setter Property="Cursor" Value="Arrow" />
+  </Style>
+  <Style Selector="Button.sastrugi.sastrugi-outlined:disabled, Button.spotify.spotify-outlined:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+  </Style>
+
+  <!-- Flat tool field -->
+  <Style Selector="TextBox.sastrugi, TextBox.spotify, TextBox.sky">
+    <Setter Property="Background" Value="{DynamicResource SastrugiBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityFieldPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityFieldMinHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="CaretBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="SelectionBrush" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+  </Style>
+  <Style Selector="TextBox.sastrugi:pointerover, TextBox.spotify:pointerover, TextBox.sky:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+  <Style Selector="TextBox.sastrugi:focus, TextBox.spotify:focus, TextBox.sky:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="TextBox.sastrugi:disabled, TextBox.spotify:disabled, TextBox.sky:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+  <Style Selector="TextBox.sastrugi.sastrugi-search, TextBox.spotify.sastrugi-search">
+    <Setter Property="Padding" Value="32,4,8,4" />
+  </Style>
+  <Style Selector="TextBox.sastrugi.sastrugi-password, TextBox.spotify.sastrugi-password">
+    <Setter Property="Padding" Value="8,4,32,4" />
+  </Style>
+
+  <Style Selector="RadioButton.sastrugi, RadioButton.spotify">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="Padding" Value="4,6" />
+  </Style>
+  <Style Selector="RadioButton.sastrugi:disabled, RadioButton.spotify:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <Style Selector="Slider.sastrugi, Slider.spotify">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="MinHeight" Value="28" />
+  </Style>
+  <Style Selector="Slider.sastrugi:disabled, Slider.spotify:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <Style Selector="CheckBox.sastrugi, CheckBox.spotify">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+  </Style>
+  <Style Selector="CheckBox.sastrugi:checked, CheckBox.spotify:checked">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+  <Style Selector="CheckBox.sastrugi:disabled, CheckBox.spotify:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <Style Selector="ToggleSwitch.sastrugi, ToggleSwitch.spotify">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityToggleMinHeight}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="ToggleSwitch.sastrugi:checked, ToggleSwitch.spotify:checked">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ToggleSwitch.sastrugi:disabled, ToggleSwitch.spotify:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+  <Style Selector="ToggleSwitch.sastrugi /template/ Border#SwitchTrack">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ToggleSwitch.sastrugi:checked /template/ Border#SwitchTrack">
+    <Setter Property="Background" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+  <Style Selector="ToggleSwitch.sastrugi /template/ Border#SwitchKnob">
+    <Setter Property="Background" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+
+  <Style Selector="ComboBox.sastrugi, ComboBox.spotify, ComboBox.sky">
+    <Setter Property="Background" Value="{DynamicResource SastrugiBackgroundBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityComboPadding}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityComboMinHeight}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ComboBox.sastrugi:pointerover, ComboBox.spotify:pointerover, ComboBox.sky:pointerover">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+  <Style Selector="ComboBox.sastrugi:focus, ComboBox.spotify:focus, ComboBox.sky:focus">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+  </Style>
+  <Style Selector="ComboBox.sastrugi:disabled, ComboBox.spotify:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiDisabledBorderBrush}" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+  </Style>
+
+  <Style Selector="ComboBox.sastrugi /template/ Popup, ComboBox.spotify /template/ Popup">
+    <Setter Property="MaxHeight" Value="320" />
+  </Style>
+  <Style Selector="ComboBox.sastrugi /template/ Border#PopupBorder, ComboBox.spotify /template/ Border#PopupBorder">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="BoxShadow" Value="{DynamicResource SastrugiElevation2}" />
+    <Setter Property="Padding" Value="2" />
+  </Style>
+
+  <Style Selector="ComboBoxItem">
+    <Setter Property="Padding" Value="8,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+    <Setter Property="MinHeight" Value="24" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+  </Style>
+  <Style Selector="ComboBoxItem:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+  <Style Selector="ComboBoxItem:selected">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+
+  <Style Selector="ListBox.sastrugi, ListBox.spotify, ListBox.sky">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityListBoxPadding}" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi ListBoxItem, ListBox.spotify ListBoxItem, ListBox.sky ListBoxItem">
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityListItemPadding}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+    <Setter Property="MinHeight" Value="{DynamicResource SastrugiDensityListItemMinHeight}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="BorderThickness" Value="0,0,0,0" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="FontWeight" Value="Regular" />
+  </Style>
+  <Style Selector="ListBox.sastrugi ListBoxItem:pointerover:not(:selected), ListBox.spotify ListBoxItem:pointerover:not(:selected), ListBox.sky ListBoxItem:pointerover:not(:selected)">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi ListBoxItem:selected, ListBox.spotify ListBoxItem:selected, ListBox.sky ListBoxItem:selected">
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSelectedTintBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="CornerRadius" Value="2" />
+  </Style>
+  <Style Selector="ListBox.sastrugi ListBoxItem:disabled, ListBox.spotify ListBoxItem:disabled">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiDisabledForegroundBrush}" />
+  </Style>
+
+  <!-- Sidebar nav: inactive silver, active white bold -->
+  <Style Selector="ListBox.sastrugi-nav, ListBox.spotify-nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="FontSize" Value="{DynamicResource SastrugiFontSizeButton}" />
+    <Setter Property="FontFamily" Value="{DynamicResource SastrugiFontFamilyUi}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem, ListBox.spotify-nav ListBoxItem">
+    <Setter Property="Padding" Value="{DynamicResource SastrugiDensityNavItemPadding}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+    <Setter Property="FontWeight" Value="Regular" />
+    <Setter Property="BorderThickness" Value="0" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem:pointerover:not(:selected), ListBox.spotify-nav ListBoxItem:pointerover:not(:selected)">
+    <Setter Property="Background" Value="{DynamicResource SastrugiListHoverBrush}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem:selected, ListBox.spotify-nav ListBoxItem:selected">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="BorderThickness" Value="3,0,0,0" />
+    <Setter Property="CornerRadius" Value="6" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem:selected TextBlock.sastrugi-nav-link, ListBox.spotify-nav ListBoxItem:selected TextBlock.sastrugi-nav-link">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextPrimaryBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem TextBlock.sastrugi-nav-link, ListBox.spotify-nav ListBoxItem TextBlock.sastrugi-nav-link">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem icons|SastrugiIcon, ListBox.spotify-nav ListBoxItem icons|SastrugiIcon">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiTextSecondaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.sastrugi-nav ListBoxItem:selected icons|SastrugiIcon, ListBox.spotify-nav ListBoxItem:selected icons|SastrugiIcon">
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+  </Style>
+
+  <!-- Card container -->
+  <Style Selector="Border.sastrugi-card, Border.spotify-card">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BoxShadow" Value="{DynamicResource SastrugiElevation0}" />
+  </Style>
+  <Style Selector="Border.sastrugi-card:pointerover, Border.spotify-card:pointerover">
+    <Setter Property="Background" Value="{DynamicResource SastrugiCardMidBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderStrongBrush}" />
+  </Style>
+
+  <!-- Typography helpers moved to SastrugiUI.Fonts/Themes/SastrugiTypographyStyles.axaml -->
+
+  <Style Selector="ProgressBar.sastrugi, ProgressBar.spotify">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceElevatedBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource SastrugiAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusSubtle}" />
+    <Setter Property="MinHeight" Value="4" />
+  </Style>
+  <Style Selector="ProgressBar.sastrugi:disabled, ProgressBar.spotify:disabled">
+    <Setter Property="Opacity" Value="{DynamicResource SastrugiDisabledOpacity}" />
+  </Style>
+
+  <!-- Demo / docs sample panels -->
+  <Style Selector="Border.sastrugi-demo-panel">
+    <Setter Property="Background" Value="{DynamicResource SastrugiSurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource SastrugiBorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource SastrugiRadiusStandard}" />
+    <Setter Property="Padding" Value="16" />
+    <Setter Property="BoxShadow" Value="{DynamicResource SastrugiElevation0}" />
+  </Style>
+</Styles>

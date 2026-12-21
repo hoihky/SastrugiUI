@@ -5,7 +5,25 @@
                   VerticalScrollBarVisibility="Auto">
         <StackPanel Spacing="20">
             <StackPanel Spacing="6">
-                <TextBlock Text="Theme"
+                <TextBlock Text="Visual preset"
+                           FontSize="12"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
+                <ComboBox x:Name="PresetCombo"
+                          Classes="sastrugi"
+                          HorizontalAlignment="Stretch"
+                          SelectedIndex="0">
+                    <ComboBoxItem Content="ContentFirstDark (LOB)" Tag="ContentFirstDark" />
+                    <ComboBoxItem Content="ForgeEmber (Studio / IDE)" Tag="ForgeEmber" />
+                </ComboBox>
+                <TextBlock TextWrapping="Wrap"
+                           FontSize="11"
+                           LineHeight="16"
+                           Foreground="{DynamicResource SastrugiTextSecondaryBrush}"
+                           Text="Swaps StyleInclude at runtime. ForgeEmber uses charcoal + ember accent and compact density." />
+            </StackPanel>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Theme variant"
                            FontSize="12"
                            Foreground="{DynamicResource SastrugiTextSecondaryBrush}" />
                 <ComboBox x:Name="ThemeCombo"
@@ -55,6 +73,13 @@
                             Tag="#9333EA"
                             Click="OnAccentSwatchClick">
                         <Border Width="18" Height="18" CornerRadius="9" Background="#9333EA" />
+                    </Button>
+                    <Button Classes="sastrugi sastrugi-subtle"
+                            Width="28" Height="28" Padding="0" Margin="0,0,6,6"
+                            ToolTip.Tip="Forge ember"
+                            Tag="#FF6A3D"
+                            Click="OnAccentSwatchClick">
+                        <Border Width="18" Height="18" CornerRadius="9" Background="#FF6A3D" />
                     </Button>
                     <Button Classes="sastrugi sastrugi-subtle"
                             Width="28" Height="28" Padding="0" Margin="0,0,6,6"

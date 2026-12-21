@@ -57,9 +57,11 @@
           </div>
         </div>
         <p>
-          The default visual preset is <strong>ContentFirstDark</strong>: near-black surfaces
-          (<code>#121212</code>–<code>#212121</code>) so content and album-art-style imagery stay primary,
-          with functional accent green (<code>#1ed760</code>) for CTAs and selection—not decoration.
+          The default visual preset is <strong>ContentFirstDark</strong> (LOB / immersive): deep surfaces with
+          Aurora violet accents and pill-shaped primitives. A second preset, <strong>ForgeEmber</strong>, targets
+          Studio / IDE chrome—neutral charcoal (<code>#0E0E10</code>–<code>#24242C</code>), ember accent
+          (<code>#FF6A3D</code>, and 6–10px radii. Switch presets in the demo Appearance drawer or include
+          <code>SastrugiPresetUris.ForgeEmber</code> explicitly.
         </p>
         <div class="sdk-callout">
           <p><strong>Two ways to consume controls:</strong> use typed <code>Sastrugi*</code> controls
@@ -106,7 +108,7 @@ SastrugiUI.Fonts         Inter + Noto Sans SC, typography role styles
 SastrugiUI.Icons         Icon font, SastrugiIconProperties (attach icons to buttons)
      │
 SastrugiUI               Essentials controls + SastrugiThemeUris
-     ├─► SastrugiUI.Themes.Sastrugi   Palettes, ContentFirstDark preset, primitive styles
+     ├─► SastrugiUI.Themes.Sastrugi   Palettes, ContentFirstDark + ForgeEmber presets, primitive styles
      ├─► SastrugiUI.Data         Virtual grid, FilterEditor (+ theme overlay)
      └─► SastrugiUI.Diagram      DiagramSurface, edge routing contracts
         </div>
@@ -131,27 +133,28 @@ SastrugiUI               Essentials controls + SastrugiThemeUris
         <p>Styles are merged in a fixed order so palette colors resolve before semantic brushes and control templates.</p>
         <div class="sdk-diagram">
 SastrugiTheme.axaml
-  └─ ContentFirstDark.axaml
-       ├─ SastrugiResources.Themed.axaml     (palette per RequestedThemeVariant)
-       ├─ SastrugiDark/Controls/*.axaml      (ControlTheme templates)
-       ├─ SastrugiDark/Controls/*.Styles.axaml (interaction selectors)
-       ├─ SastrugiPreset.Primitives.axaml    (Button.sastrugi, TextBox.sastrugi, ListBox…)
-       ├─ SastrugiPreset.Focus.axaml         (:focus-visible rings)
-       ├─ SastrugiIconStyles.axaml
-       └─ SastrugiTypographyStyles.axaml
+  └─ ContentFirstDark.axaml          (default LOB)
+       ├─ SastrugiResources.Themed.axaml
+       ├─ Controls + Preset.Primitives / Focus
+       └─ Icons + Typography
+
+ForgeEmber.axaml                     (Studio / IDE opt-in)
+  ├─ ForgeEmber.Resources.Themed     (charcoal palette + density/radius overrides)
+  ├─ Shared Controls/*.axaml
+  ├─ ForgeEmber.Primitives / Professional / Focus
+  └─ Icons + Typography
 
 Token layering:
-  SastrugiPalette.{Dark|Light|HighContrast}.axaml  → palette slots
-  SastrugiTokens.axaml + SastrugiDensityTokens.axaml    → semantic brushes &amp; metrics
-  SastrugiLegacyBrushAliases.axaml                 → Spotify* backward-compat keys
+  Palette slots → SastrugiTokens + Density → Legacy Spotify* aliases → Preset styles
         </div>
         <h3>URI constants</h3>
         <table>
           <thead><tr><th>Constant</th><th>Include</th></tr></thead>
           <tbody>
             <tr><td><code>SastrugiThemeUris.Theme</code></td><td>Default preset (ContentFirstDark)</td></tr>
-            <tr><td><code>SastrugiThemeUris.ThemeWithData</code></td><td>Preset + grid/filter templates</td></tr>
-            <tr><td><code>SastrugiThemeUris.ContentFirstDark</code></td><td>Explicit preset path</td></tr>
+            <tr><td><code>SastrugiThemeUris.ThemeWithData</code></td><td>ContentFirstDark + grid/filter templates</td></tr>
+            <tr><td><code>SastrugiThemeUris.ContentFirstDark</code></td><td>Explicit LOB preset path</td></tr>
+            <tr><td><code>SastrugiThemeUris.ForgeEmber</code></td><td>Studio / IDE preset path</td></tr>
             <tr><td><code>SastrugiTheme.IncludeUri</code></td><td>Same as <code>SastrugiThemeUris.Theme</code></td></tr>
           </tbody>
         </table>
@@ -586,9 +589,50 @@ doc.RootGroup.AddCondition(new FilterConditionNode { ... });</code></pre>
         <pre><code>dotnet test</code></pre>
       </section>
 
+      <section id="forge-ember">
+        <h2>ForgeEmber design theme</h2>
+        <p>
+          <strong>ForgeEmber</strong> is the Studio / IDE visual preset: quiet charcoal chrome, a single ember accent
+          (<code>#FF6A3D</code>), compact density, and 6–10px control radii (not consumer pills). Use it for tool
+          surfaces such as Afire Studio; keep <strong>ContentFirstDark</strong> for LOB and marketing-style apps.
+        </p>
+        <table>
+          <thead><tr><th>Token</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Background / Surface / Elevated</td><td><code>#0E0E10</code> / <code>#1A1A1F</code> / <code>#24242C</code></td></tr>
+            <tr><td>Accent / pressed</td><td><code>#FF6A3D</code> / <code>#E85A30</code></td></tr>
+            <tr><td>Control radius</td><td>8px standard (chips may stay pill)</td></tr>
+            <tr><td>Density</td><td>Compact IDE (~28px fields/buttons)</td></tr>
+            <tr><td>Include</td><td><code>SastrugiThemeUris.ForgeEmber</code> / <code>SastrugiPresetUris.ForgeEmber</code></td></tr>
+          </tbody>
+        </table>
+        <pre><code>&lt;StyleInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.axaml" /&gt;
+&lt;!-- Prefer SastrugiDataTheme.axaml instead of ThemeWithData when opting into ForgeEmber --&gt;
+&lt;StyleInclude Source="avares://SastrugiUI.Data/Themes/SastrugiDataTheme.axaml" /&gt;</code></pre>
+        <p>
+          In <code>SastrugiUI.Demo</code>, open the Appearance drawer and set <strong>Visual preset</strong> to
+          <em>ForgeEmber (Studio / IDE)</em> to live-swap styles. Design notes and mockups live under
+          <code>docs/design/forge-ember/</code> — also see <a href="forge-ember.html">ForgeEmber theme docs</a>.
+        </p>
+        <div class="showcase-grid" aria-label="ForgeEmber design mockups">
+          <figure class="showcase-card showcase-card-wide">
+            <img src="design/forge-ember/forge-ember-studio-shell.jpg" alt="ForgeEmber Studio shell mockup — charcoal chrome, ember accent, docked panes" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>Studio shell</strong> Charcoal IDE chrome with ember selection cues and viewport-first layout.</figcaption>
+          </figure>
+          <figure class="showcase-card">
+            <img src="design/forge-ember/forge-ember-controls.jpg" alt="ForgeEmber control chrome mockup — buttons, fields, tabs at 8px radius" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>Controls</strong> Flat fields and 8px radii — dense tool UI, not pill marketing chrome.</figcaption>
+          </figure>
+          <figure class="showcase-card">
+            <img src="design/forge-ember/compare-aurora-vs-forge-ember.jpg" alt="Comparison of ContentFirstDark Aurora purple vs ForgeEmber charcoal and ember" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption><strong>vs ContentFirstDark</strong> Aurora violet / pills (left) vs ForgeEmber charcoal / ember (right).</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <section id="demo">
         <h2>Demo gallery</h2>
-        <p><code>SastrugiUI.Demo</code> is a master-detail gallery. <code>MainWindow</code> provides theme variant, density, and accent controls; the left nav loads cached demo pages.</p>
+        <p><code>SastrugiUI.Demo</code> is a master-detail gallery. The Appearance drawer switches <strong>visual preset</strong> (ContentFirstDark / ForgeEmber), theme variant, density, and accent; the left nav loads cached demo pages.</p>
 
         <div id="showcase" class="showcase-grid" aria-label="Demo screenshots">
           <figure class="showcase-card">
@@ -621,7 +665,7 @@ doc.RootGroup.AddCondition(new FilterConditionNode { ... });</code></pre>
           </figure>
           <figure class="showcase-card showcase-card-wide">
             <img src="media/showcase-08.png" alt="Video timeline with appearance drawer — theme and accent controls" width="1280" height="720" loading="lazy" decoding="async">
-            <figcaption><strong>Theme tuning</strong> Appearance drawer: variant, density, and accent override.</figcaption>
+            <figcaption><strong>Theme tuning</strong> Appearance drawer: preset, variant, density, and accent override.</figcaption>
           </figure>
           <figure class="showcase-card">
             <img src="media/showcase-09.png" alt="Feedback demo in dark theme" width="1280" height="720" loading="lazy" decoding="async">
@@ -644,6 +688,7 @@ doc.RootGroup.AddCondition(new FilterConditionNode { ... });</code></pre>
             <tr><td><a href="current-state.html">Current state</a></td><td>Repository inventory and capabilities</td></tr>
             <tr><td><a href="development-roadmap.html">Development roadmap</a></td><td>Phased product plan</td></tr>
             <tr><td><a href="design-tokens.html">Design tokens</a></td><td>Token layering and theme API</td></tr>
+            <tr><td><a href="forge-ember.html">ForgeEmber theme</a></td><td>Studio / IDE preset, mockups, tokens</td></tr>
             <tr><td><a href="gap-analysis.html">Gap analysis</a></td><td>Commercial toolkit comparison</td></tr>
             <tr><td><a href="layout.html">Layout controls</a></td><td>Cards, grids, expanders</td></tr>
             <tr><td><a href="mobile.html">Mobile primitives</a></td><td>Safe area, touch targets, action sheet, keyboard inset</td></tr>
@@ -655,5 +700,6 @@ doc.RootGroup.AddCondition(new FilterConditionNode { ... });</code></pre>
             <tr><td><a href="avalonia-12-upgrade.html">Avalonia 12 upgrade</a></td><td>Migration notes</td></tr>
           </tbody>
         </table>
-        <p>Visual specification: <code>src/SastrugiUI.Themes.Sastrugi/DESIGN.md</code> (ContentFirstDark preset).</p>
+        <p>Visual specifications: <code>src/SastrugiUI.Themes.Sastrugi/DESIGN.md</code> (ContentFirstDark) and
+          <code>docs/design/forge-ember/</code> (ForgeEmber mockups + plan).</p>
       </section>

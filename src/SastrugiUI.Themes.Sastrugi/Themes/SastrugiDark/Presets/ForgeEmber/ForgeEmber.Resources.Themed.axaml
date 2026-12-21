@@ -1,0 +1,42 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sastrugi="using:SastrugiUI.Themes.Sastrugi">
+  <!-- ForgeEmber theme dictionaries: charcoal palette + shared variant + IDE token/density overrides. -->
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Default">
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmberPalette.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Tokens.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Density.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Dark">
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmberPalette.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Tokens.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Density.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="Light">
+      <ResourceDictionary.MergedDictionaries>
+        <!-- Dark-first preset; Light still uses ForgeEmber charcoal until a light Studio palette exists. -->
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmberPalette.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Tokens.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Density.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+    <ResourceDictionary x:Key="{x:Static sastrugi:SastrugiThemeVariants.HighContrast}">
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiPalette.HighContrast.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/SastrugiResources.Variant.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Tokens.axaml" />
+        <ResourceInclude Source="avares://SastrugiUI.Themes.Sastrugi/Themes/SastrugiDark/Presets/ForgeEmber/ForgeEmber.Density.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+      <Thickness x:Key="SastrugiFocusRingThickness">3</Thickness>
+      <Thickness x:Key="SastrugiFeedbackBorderThickness">2</Thickness>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

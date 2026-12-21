@@ -4,6 +4,8 @@ Product and engineering documentation for evolving SastrugiUI into a commercial-
 
 **Start here:** [index.html](./index.html) — SastrugiUI product page with architecture overview, programming guide, and quick start (Spark-style layout).
 
+Before pushing: run [`../tools/check-paths-privacy.sh`](../tools/check-paths-privacy.sh) (see [PATHS_AND_PRIVACY.md](./PATHS_AND_PRIVACY.md)).
+
 ## HTML docs
 
 | Document | Description |
@@ -12,6 +14,7 @@ Product and engineering documentation for evolving SastrugiUI into a commercial-
 | [Gap analysis](./gap-analysis.html) | Commercial toolkit comparison and prioritized gaps. |
 | [Development roadmap](./development-roadmap.html) | Phased plan, exit criteria, package architecture. |
 | [Design tokens](./design-tokens.html) | Palette, semantic resources, legacy aliases. |
+| [ForgeEmber theme](./forge-ember.html) | Studio / IDE preset, mockups, include URIs. |
 | [Layout controls](./layout.html) | Cards, dividers, expanders, responsive grids. |
 | [Mobile primitives](./mobile.html) | Safe area, touch targets, action sheet, keyboard inset, sample apps. |
 | [Menu accelerators](./menu-accelerators.html) | Keyboard shortcuts and platform notes. |
